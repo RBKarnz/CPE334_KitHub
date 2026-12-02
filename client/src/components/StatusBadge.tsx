@@ -20,6 +20,9 @@ const UNIT_STATUS: Record<UnitStatus, { label: string; className: string; icon: 
   RETIRED: { label: "Retired", className: "kh-status-cancelled", icon: "slash-circle" },
 };
 
+/** The badge's word for a unit state, for history sentences such as "On loan → Maintenance" (F-13 4.4). */
+export const unitStatusLabel = (status: UnitStatus): string | undefined => UNIT_STATUS[status]?.label;
+
 export function UnitStatusBadge({ status }: { status: UnitStatus }) {
   const { label, className, icon } = UNIT_STATUS[status];
   return (

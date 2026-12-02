@@ -178,6 +178,14 @@ export function ManageUnitsPage() {
                       <UnitStatusBadge status={u.status} />
                     </td>
                     <td className="text-end kh-nowrap">
+                      {/* F-13 (4.3): every unit's history, whatever its state. */}
+                      <Link
+                        className="btn btn-outline-secondary btn-sm me-2"
+                        to={`/units/${u.id}/history`}
+                        aria-label={`History of ${u.assetTag}`}
+                      >
+                        History
+                      </Link>
                       {u.status === "MAINTENANCE" && (
                         <button
                           type="button"

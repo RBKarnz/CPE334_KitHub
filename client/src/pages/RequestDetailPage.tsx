@@ -212,6 +212,15 @@ export function RequestDetailPage() {
                 {alert}
               </div>
             )}
+            {/* F-13 (4.3, F13-D7): a Custodian opens the Borrower's history from their name. */}
+            {user?.role === "CUSTODIAN" && (
+              <p className="kh-meta">
+                Borrower{" "}
+                <Link to={`/history?borrowerId=${r.borrower.id}`}>
+                  {r.borrower.displayName} ({r.borrower.username})
+                </Link>
+              </p>
+            )}
             <p className="kh-meta">Created {formatDateTime(r.createdAt)}</p>
             {r.loanDays != null && <p className="kh-meta">Loan length: {r.loanDays} day{r.loanDays === 1 ? "" : "s"}</p>}
             {decisionText(r) && <p className="kh-meta">{decisionText(r)}</p>}
@@ -273,7 +282,16 @@ export function RequestDetailPage() {
                   {/* After checkout: the unit's asset tag and the checkout time (contract F-03 4.4). */}
                   {line.loans.map((loan) => (
                     <div key={loan.id} className="small text-body-secondary mt-1">
-                      Unit <span className="kh-tag text-body">{loan.unit.assetTag}</span> ·{" "}
+                      Unit{" "}
+                      {/* F-13 (4.3): a Custodian opens the unit's history from its asset tag. */}
+                      {user?.role === "CUSTODIAN" ? (
+                        <Link className="kh-tag" to={`/units/${loan.unit.id}/history`}>
+                          {loan.unit.assetTag}
+                        </Link>
+                      ) : (
+                        <span className="kh-tag text-body">{loan.unit.assetTag}</span>
+                      )}{" "}
+                      ·{" "}
                       <span>Checked out {formatDateTime(loan.checkedOutAt)}</span>
                       {loan.returnedAt && (
                         <span>

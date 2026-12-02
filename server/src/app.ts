@@ -10,6 +10,7 @@ import { noStore, requestId, requestLogger } from "./core/middleware/request-con
 import { requireJson } from "./core/middleware/require-json.js";
 import { authRouter } from "./features/auth/auth.routes.js";
 import { catalogRouter } from "./features/catalog/catalog.routes.js";
+import { historyRouter } from "./features/history/history.routes.js";
 import { loansRouter } from "./features/loans/loans.routes.js";
 import { reportsRouter } from "./features/reports/reports.routes.js";
 import { requestsRouter } from "./features/requests/requests.routes.js";
@@ -54,6 +55,7 @@ export function createApp({ config, prisma, clientDistDir = DEFAULT_CLIENT_DIST,
   api.use(loansRouter(prisma));
   api.use(unitsRouter(prisma));
   api.use(reportsRouter(prisma));
+  api.use(historyRouter(prisma));
   mountTestRoutes?.(api);
 
   api.use(apiNotFound);

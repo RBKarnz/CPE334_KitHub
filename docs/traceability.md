@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.20 |
+| Version | 1.21 |
 | Date | 2026-12-02 |
 | Source requirements | `docs/srs.md` v1.7 |
-| Features and AC/TEST definitions | `docs/features.md` v1.18 |
+| Features and AC/TEST definitions | `docs/features.md` v1.19 |
 | Feature and SR IDs | Same as `docs/sprints/plan.md` section 3 |
 | Authors | Teerakarn Noiruksa (67070501062), Methipat Mansap (67070501071) |
 
@@ -52,8 +52,8 @@ Sprint 1 rows link to planned AC and tests from `docs/features.md`. Sprint 2 and
 | FR-24 | Add a unit with a unique asset tag | F-09 | 2 | AC-115 to AC-116, AC-121 | TEST-115 to TEST-116, TEST-121 | Verified on `v0.2.0` (`61c521a`); implemented (F-09: RED `567c530`, GREEN `4aec247`) |
 | FR-25 | Set a repaired unit back to available | F-09 | 2 | AC-117, AC-121 | TEST-117, TEST-121 | Verified on `v0.2.0` (`61c521a`); implemented (F-09: RED `567c530`, GREEN `4aec247`) |
 | FR-26 | Retire a unit | F-09 | 2 | AC-118, AC-121 | TEST-118, TEST-121 | Verified on `v0.2.0` (`61c521a`); implemented (F-09: RED `567c530`, GREEN `4aec247`) |
-| FR-27 | History per unit | F-13 | 3 | AC-150, AC-151, AC-155, AC-157 | TEST-150, TEST-151, TEST-155, TEST-157 | Specified (contract #110); tests Planned |
-| FR-28 | History per Borrower | F-13 | 3 | AC-152 to AC-157 | TEST-152 to TEST-157 | Specified (contract #110); tests Planned |
+| FR-27 | History per unit | F-13 | 3 | AC-150, AC-151, AC-155, AC-157 | TEST-150, TEST-151, TEST-155, TEST-157 | Implemented (RED `6128d9c`, GREEN `f947c04`); Verified after the Sprint 3 release |
+| FR-28 | History per Borrower | F-13 | 3 | AC-152 to AC-157 | TEST-152 to TEST-157 | Implemented (RED `6128d9c`, GREEN `f947c04`); Verified after the Sprint 3 release |
 | FR-29 | Inventory summary report | F-14 | 3 | AC-158 to AC-163 | TEST-158 to TEST-163 | Implemented (F-14: RED `bdeffcd`, GREEN `e111146`); Verified after the Sprint 3 release |
 | FR-30 | Custodian lists and filters all requests by state | F-06 | 2 | AC-80 to AC-81, AC-88 | TEST-80 to TEST-81, TEST-88 | Verified on `v0.2.0` (`61c521a`); implemented (F-06: RED `cb800c9`, GREEN `be5e11c`) |
 
@@ -153,3 +153,4 @@ None. Notes on three rows:
 | 2026-12-02 | D2-01 corrected: the U+0002 characters at the end of the AC-141 row (`features.md`) and the BR-14 and BR-15 rows (this file) are removed; `grep -nIP '\x02' -r docs/` gives no output. Sprint 2 statuses brought up to date: FR-05, FR-10 to FR-14, FR-17 to FR-21, FR-23 to FR-26, FR-30, BR-06 to BR-12 and NFR-10 move from Implemented to Verified, and the Sprint 2 AC of BR-01 to BR-05, BR-16 and BR-17 are Verified, on `v0.2.0` (`main` `61c521a`, PR #105): CI run 45837871037 on the release head `a015026` (same tree) passed server 375, client 105 and E2E 5 with 0 failed and 0 skipped; Deploy demo run 45838961525 deployed revision `kithub-00012-5zh`; its 18 post-deploy checks passed. `features.md` v1.16 section 5 marks AC-62 to AC-121 Verified the same way. NFR-06 moves from Planned to Verified with the Lab 5 redeploy, rollback and roll-forward check (`docs/labs/lab-05/deployment.md` 8.2). No AC, test or requirement changes | Deliverable 2 finding D2-01; the "Verified after the Sprint 2 release" rows were never updated after the release | #122 |
 | 2026-12-02 | F-11 AC-140 (#108): TEST-140 fails on the tests-only commit `392a000` (client 8 failed / 114 passed, all assertions: no "Overdue" marker, no `/overdue` page) and passes on `c04cbb5` (client 122 passed; server 411 and E2E 5 passed on the same code). FR-22 moves from partly implemented to Implemented; AC-140 is Implemented in `features.md` v1.17. The Overdue page and nav link follow SDS 5.2; SDS v1.16 5.3 records the "Overdue" chip and the Custodian's two-row navigation bar below 1400 px (seven links). Evidence in `docs/sprints/sprint-3/evidence/F-11/` (`*-ac140.txt`), screenshots in `docs/sprints/sprint-3/img/f11-ac140/` | Last F-11 AC | #108 |
 | 2026-12-02 | F-10 reservation and expiry (#107): AC-122 to AC-131 fail on the tests-only commit `e6ef5f9` (server 20 failed / 412 passed, client 7 failed / 113 passed, all assertions) and pass on `a9ce42c` (code `4ccd16e`; server 432 passed, client 120 passed, E2E 5 passed). FR-15 and BR-13 move to Implemented; BR-01, NFR-05 and NFR-09 keep their status (F-10 adds tests, no change to the earlier ACs). Older tests revised under contract F-10 8.3 (TEST-09, TEST-18, TEST-26, TEST-80 to TEST-86). Evidence in `docs/sprints/sprint-3/evidence/F-10/` | Sprint 3 feature | #107 |
+| 2026-12-02 | F-13 history views (#110): TEST-150 to TEST-157 fail on the tests-only commit `6128d9c` (server 6 failed / 411 passed, every API call `404`; client 11 failed / 122 passed, no History page or links) and pass on `f947c04` (server 417, client 133 and E2E 5 passed). `ebb5969` corrects the TEST-155 check, which read the loan's final condition on its checkout entry too. FR-27 and FR-28 move from Specified to Implemented; AC-150 to AC-157 are Implemented in `features.md` v1.19. F13-D5 (expiry before the Borrower history) is added after F-10 (#107) is merged into the branch (`4f6e872`): the new TEST-152 (F13-D5) case fails on `e8599c8` (server 1 failed / 438 passed) and passes on `73bf551` (server 439, client 140, E2E 5 passed). Evidence in `docs/sprints/sprint-3/evidence/F-13/`, screenshots in `docs/sprints/sprint-3/img/f13/` | Sprint 3 feature for the final release | #110 |
