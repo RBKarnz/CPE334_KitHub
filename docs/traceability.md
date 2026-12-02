@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.18 |
+| Version | 1.19 |
 | Date | 2026-12-02 |
 | Source requirements | `docs/srs.md` v1.7 |
-| Features and AC/TEST definitions | `docs/features.md` v1.16 |
+| Features and AC/TEST definitions | `docs/features.md` v1.17 |
 | Feature and SR IDs | Same as `docs/sprints/plan.md` section 3 |
 | Authors | Teerakarn Noiruksa (67070501062), Methipat Mansap (67070501071) |
 
@@ -31,7 +31,7 @@ Sprint 1 rows link to planned AC and tests from `docs/features.md`. Sprint 2 and
 | FR-03 | Show current user and role | F-01 | 1 | AC-01 | TEST-01 | Verified (`7828473`) |
 | FR-04 | Browse categories and item types with availability | F-02 | 1 | AC-08 | TEST-08 | Verified (`dd36f2e`) |
 | FR-05 | Item type details | F-04 | 2 | AC-62 to AC-63 | TEST-62 to TEST-63 | Implemented (F-04: RED `f67788e`, GREEN `7ba81fb`); Verified after the Sprint 2 release |
-| FR-06 | Search and filter item types | F-12 | 3 | AC-142 to AC-149 | TEST-142 to TEST-149 | Specified (contract #109); tests Planned |
+| FR-06 | Search and filter item types | F-12 | 3 | AC-142 to AC-149 | TEST-142 to TEST-149 | Implemented (F-12: RED `82da7ee`, GREEN `a8a2b09`); Verified after the Sprint 3 release |
 | FR-07 | Borrower requests one unit of one item type | F-02 | 1 | AC-09, AC-34, AC-35, AC-40 | TEST-09, TEST-30, TEST-34, TEST-35, TEST-40 | Verified (TEST-09, TEST-34, TEST-35, TEST-40 on `dd36f2e`, TEST-30 on `16fdb7f`) |
 | FR-08 | Borrower lists and opens own requests | F-02 | 1 | AC-13, AC-26, AC-39 | TEST-13, TEST-26, TEST-30, TEST-39 | Verified (TEST-13, TEST-39 on `dd36f2e`, TEST-26 on `1891aa0`, TEST-30 on `16fdb7f`) |
 | FR-09 | Custodian lists pending requests | F-03 | 1 | AC-18 | TEST-18 | Verified (`1891aa0`) |
@@ -151,3 +151,4 @@ None. Notes on three rows:
 | 2026-11-27 | SR-03 contract v1.0 (#112): AC-164 to AC-171 and TEST-164 to TEST-171 copied to `features.md` 6.6. Q-03 resolved as D-24 (SRS v1.7, SDS v1.15, plan v1.8): NFR-11 is kept, measured on the release image with 500 units and on the deployed service; NFR-11 moves from Planned to Specified. The SR-03 re-checks of NFR-01, NFR-02 and NFR-08 are AC-166 to AC-169 | Sprint 3 contract before code (D2 3.3); Q-03 settled before the measurement | #112 |
 | 2026-11-27 | Review of PR #119: F-10 contract v1.1 (expiry locks with `FOR UPDATE` in ID order before the update; one-statement available count, F10-D10; `GET /api/history` in 3.3), SR-03 contract v1.1 (the deployed measurement allows D-23 expiry writes), SDS v1.15 4.5 matches F-10 3.5; no AC number or requirement link changed | Review | #107, #112 |
 | 2026-12-02 | F-10 reservation and expiry (#107): AC-122 to AC-131 fail on the tests-only commit `e6ef5f9` (server 20 failed / 412 passed, client 7 failed / 113 passed, all assertions) and pass on `a9ce42c` (code `4ccd16e`; server 432 passed, client 120 passed, E2E 5 passed). FR-15 and BR-13 move to Implemented; BR-01, NFR-05 and NFR-09 keep their status (F-10 adds tests, no change to the earlier ACs). Older tests revised under contract F-10 8.3 (TEST-09, TEST-18, TEST-26, TEST-80 to TEST-86). Evidence in `docs/sprints/sprint-3/evidence/F-10/` | Sprint 3 feature | #107 |
+| 2026-12-02 | F-12 search and filter (#109), stacked on F-10 (#107): AC-142 to AC-149 fail on the tests-only commit `82da7ee` (server 13 failed / 432 passed, client 8 failed / 121 passed, all assertions or `404` for the missing route) and pass on `a8a2b09` (server 445 passed, client 129 passed, E2E 5 passed). FR-06 moves to Implemented. Evidence in `docs/sprints/sprint-3/evidence/F-12/` | Sprint 3 feature | #109 |
