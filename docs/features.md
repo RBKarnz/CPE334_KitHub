@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.17 |
+| Version | 1.18 |
 | Date | 2026-12-02 |
 | Source requirements | `docs/srs.md` v1.7 (FR-01 to FR-30, BR-01 to BR-17, NFR-01 to NFR-12) |
 | Traceability | `docs/traceability.md` |
@@ -480,14 +480,14 @@ Copied from the Sprint 3 engineering contracts when each is merged into `staging
 
 | AC | Expected outcome | Requirements | Tests | Status |
 | --- | --- | --- | --- | --- |
-| AC-150 | A Custodian's `GET /api/units/:id/history` returns the unit with its item type and state, every loan of the unit with its request, Borrower and Custodians, and every history entry that names the unit (its creation, each state change and each entry of its loans), newest first, with actor and time; no entry or loan of another unit | FR-27, BR-16, F13-D1, F13-D8 | TEST-150 | Planned |
-| AC-151 | Unit history: a Borrower gets `403 FORBIDDEN`, no session `401`, an unknown unit `404`, `id` `abc` and any query field `400`; no call writes anything | NFR-01, NFR-02, NFR-08 | TEST-151 | Planned |
-| AC-152 | A Borrower's `GET /api/history` returns exactly the `REQUEST` and `LOAN` entries of their own requests, newest first; never a `UNIT` entry and never an entry of another Borrower's request. Their own actions carry their user, Custodian actions `actor: null` with `actorRole: "CUSTODIAN"`, and System entries `actorType: "SYSTEM"` | FR-28, BR-05, NFR-02, F13-D2 | TEST-152 | Planned |
-| AC-153 | A Custodian's `GET /api/history?borrowerId=B` returns the same entries as B sees, with every actor's user; without `borrowerId` it is `400` naming `borrowerId`; a `borrowerId` of an unknown user or of a Custodian is `404` | FR-28, F13-D3 | TEST-153 | Planned |
-| AC-154 | A Borrower who sends `borrowerId` (another Borrower's or their own) gets `400 VALIDATION_FAILED` naming `borrowerId` and no data; no session gets `401`; no call writes anything | BR-05, NFR-01, NFR-02, F13-D3 | TEST-154 | Planned |
-| AC-155 | After one full flow through the real endpoints (unit added, request created, edited, approved, checked out, returned damaged, unit repaired), the unit history and the Borrower history hold exactly the entries of 8.2 TEST-155, in that order | FR-27, FR-28, BR-16, NFR-09 | TEST-155 | Planned |
-| AC-156 | The Borrower History page shows the table of 4.2 with the sentences of 4.4 and "You", "A Custodian" or "System", links each request, and has loading, empty and error states; both roles have a **History** link | FR-28, NFR-12 | TEST-156 | Planned |
-| AC-157 | The Custodian unit history page shows the header, the Loans table and the History table of 4.3; the Borrower history page for `?borrowerId=` shows the Borrower's name; `/history` without it shows the F13-D7 message; a Borrower opening `/units/:id/history` sees the Forbidden page | FR-27, FR-28, NFR-02, NFR-12 | TEST-157 | Planned |
+| AC-150 | A Custodian's `GET /api/units/:id/history` returns the unit with its item type and state, every loan of the unit with its request, Borrower and Custodians, and every history entry that names the unit (its creation, each state change and each entry of its loans), newest first, with actor and time; no entry or loan of another unit | FR-27, BR-16, F13-D1, F13-D8 | TEST-150 | **Implemented**: failed on `6128d9c`, pass on `f947c04` |
+| AC-151 | Unit history: a Borrower gets `403 FORBIDDEN`, no session `401`, an unknown unit `404`, `id` `abc` and any query field `400`; no call writes anything | NFR-01, NFR-02, NFR-08 | TEST-151 | **Implemented**: failed on `6128d9c`, pass on `f947c04` |
+| AC-152 | A Borrower's `GET /api/history` returns exactly the `REQUEST` and `LOAN` entries of their own requests, newest first; never a `UNIT` entry and never an entry of another Borrower's request. Their own actions carry their user, Custodian actions `actor: null` with `actorRole: "CUSTODIAN"`, and System entries `actorType: "SYSTEM"` | FR-28, BR-05, NFR-02, F13-D2 | TEST-152 | **Implemented**: failed on `6128d9c`, pass on `f947c04` |
+| AC-153 | A Custodian's `GET /api/history?borrowerId=B` returns the same entries as B sees, with every actor's user; without `borrowerId` it is `400` naming `borrowerId`; a `borrowerId` of an unknown user or of a Custodian is `404` | FR-28, F13-D3 | TEST-153 | **Implemented**: failed on `6128d9c`, pass on `f947c04` |
+| AC-154 | A Borrower who sends `borrowerId` (another Borrower's or their own) gets `400 VALIDATION_FAILED` naming `borrowerId` and no data; no session gets `401`; no call writes anything | BR-05, NFR-01, NFR-02, F13-D3 | TEST-154 | **Implemented**: failed on `6128d9c`, pass on `f947c04` |
+| AC-155 | After one full flow through the real endpoints (unit added, request created, edited, approved, checked out, returned damaged, unit repaired), the unit history and the Borrower history hold exactly the entries of 8.2 TEST-155, in that order | FR-27, FR-28, BR-16, NFR-09 | TEST-155 | **Implemented**: failed on `6128d9c`, pass on `f947c04` |
+| AC-156 | The Borrower History page shows the table of 4.2 with the sentences of 4.4 and "You", "A Custodian" or "System", links each request, and has loading, empty and error states; both roles have a **History** link | FR-28, NFR-12 | TEST-156 | **Implemented**: failed on `6128d9c`, pass on `f947c04` |
+| AC-157 | The Custodian unit history page shows the header, the Loans table and the History table of 4.3; the Borrower history page for `?borrowerId=` shows the Borrower's name; `/history` without it shows the F13-D7 message; a Borrower opening `/units/:id/history` sees the Forbidden page | FR-27, FR-28, NFR-02, NFR-12 | TEST-157 | **Implemented**: failed on `6128d9c`, pass on `f947c04` |
 
 ### 6.5 F-14 Inventory summary report (contract `docs/sprints/sprint-3/F-14-inventory-report.md` v1.1, #111)
 
