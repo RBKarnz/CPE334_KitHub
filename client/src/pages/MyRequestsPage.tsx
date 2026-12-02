@@ -4,6 +4,7 @@ import { fetchMyRequests } from "../api/requests";
 import { useLoad } from "../api/useLoad";
 import { AsyncState } from "../components/AsyncState";
 import { PageHeader } from "../components/PageHeader";
+import { PickupNote } from "../components/PickupNote";
 import { StatusBadge } from "../components/StatusBadge";
 import { formatDateTime } from "../format";
 
@@ -41,7 +42,11 @@ export function MyRequestsPage() {
                   {r.loanDays != null && ` · ${r.loanDays} day${r.loanDays === 1 ? "" : "s"}`}
                 </small>
               </div>
-              <StatusBadge status={r.status} />
+              {/* F-10 (4.2): the pickup window under the badge. */}
+              <div className="kh-request-state">
+                <StatusBadge status={r.status} />
+                <PickupNote request={r} />
+              </div>
             </Link>
           ))}
         </div>

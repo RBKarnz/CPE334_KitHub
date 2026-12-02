@@ -453,6 +453,23 @@ a.kh-row:focus-visible {
 .kh-request-lines {
   flex: 1;
 }
+.kh-request-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+/* F-10: the pickup window under a status badge (contract F-10 4.2) */
+.kh-pickup {
+  color: var(--kh-ink);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+.kh-pickup.is-expired {
+  color: var(--kh-muted);
+  font-weight: 400;
+}
 .kh-meta {
   color: var(--kh-muted);
   margin: -0.5rem 0 0.25rem;
@@ -741,7 +758,7 @@ fieldset:disabled .kh-chip {
     order: 3;
     flex-basis: 100%;
   }
-  .kh-request-row .kh-status {
+  .kh-request-row .kh-request-state {
     margin-left: auto;
   }
   .kh-card {

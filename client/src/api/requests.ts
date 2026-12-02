@@ -47,6 +47,8 @@ export interface BorrowRequest {
   /** Custodian detail only (F06-D5). */
   history?: HistoryItem[];
   dueAt: string | null;
+  /** F-10 (F10-D3): the pickup window end for APPROVED and EXPIRED requests, else null. */
+  pickupBy?: string | null;
   borrower: UserSummary;
   lines: { id: number; itemType: { id: number; name: string }; quantity: number; loans: LineLoan[] }[];
 }

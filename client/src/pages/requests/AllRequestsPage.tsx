@@ -6,6 +6,7 @@ import { fetchRequests, type RequestStatus } from "../../api/requests";
 import { useLoad } from "../../api/useLoad";
 import { AsyncState } from "../../components/AsyncState";
 import { PageHeader } from "../../components/PageHeader";
+import { PickupNote } from "../../components/PickupNote";
 import { StatusBadge } from "../../components/StatusBadge";
 import { formatDateTime } from "../../format";
 
@@ -77,7 +78,10 @@ export function AllRequestsPage() {
                       ))}
                     </td>
                     <td data-label="State" role="cell">
-                      <StatusBadge status={r.status} />
+                      <div className="kh-request-state align-items-start">
+                        <StatusBadge status={r.status} />
+                        <PickupNote request={r} />
+                      </div>
                     </td>
                     <td data-label="Created" role="cell">
                       {formatDateTime(r.createdAt)}
