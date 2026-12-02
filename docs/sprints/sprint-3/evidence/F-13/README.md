@@ -23,6 +23,20 @@ Commits on `feature/110-history-views`:
 Notes:
 
 - TEST-155 is the one test that changed after RED. On the GREEN code it failed with `5 LOAN CREATED -→ACTIVE DAMAGED` where `5 LOAN CREATED -→ACTIVE` was expected: the test's helper appended `loan.returnCondition` to every `LOAN` entry, but contract 3.4 makes `loan` the loan as it is now, so its checkout entry also carries the final condition `DAMAGED`. The contract's expected list names the condition on the return entry only, so `ebb5969` appends it only when `toStatus` is `RETURNED`. The entries, their order and the count are unchanged. The client uses the return entry's own `details.condition` for "returned, damaged", with the loan's field as a fallback.
-- F13-D5 (apply expiry before the Borrower history is read) is not in this branch: F-10 (#107), which adds `expireEndedRequests`, is not on `staging` yet. It is one call at the start of `GET /api/history`, added when F-10 is merged; no F-13 test depends on it (TEST-152 inserts its System entry directly, as contract 8.1 allows).
+- F13-D5 (apply expiry before the Borrower history is read) was not in the first GREEN commit, because F-10 (#107) was not on the branch. It is added below, after F-10 was merged in.
 - The detail fields for a role-dependent `borrowerId` error are named `query.borrowerId`, as the strict schema names query fields (`query.overdue` in TEST-133). The tests accept `borrowerId` or `query.borrowerId`.
 - Screenshots of `/history` (Borrower and Custodian), `/units/:id/history` and the request detail links at 375, 768 and 1280 px are in `docs/sprints/sprint-3/img/f13/`. Every page has 0 px horizontal overflow at the three widths. The data is local synthetic data on a development database, never production.
+
+## F13-D5 after merging F-10 (#107)
+
+`4f6e872` merges `feature/107-reservation-expiry` into this branch. Conflicts were in the request list rows (the F-11 `kh-badges` span now sits inside the F-10 `kh-request-state` column, so the Overdue marker and "Pick up by …" both show), the request detail (the overdue due line, then the pickup line), `requests.ts` (both `overdue` and `pickupBy`) and the versioned docs. The merged tree passed server 438 and client 140 before any F-13 change.
+
+| File | Commit | What | Result |
+| --- | --- | --- | --- |
+| `red-server-d5.txt` | `e8599c8` (test only) | Server typecheck and whole suite with the new TEST-152 (F13-D5) case | Typecheck clean; 1 failed / 438 passed: the Borrower history had 1 entry where 2 were expected (no System expiry entry) |
+| `green-server-d5.txt` | `73bf551` | Server typecheck and whole suite | Typecheck clean; 439 passed |
+| `green-client-d5.txt` | `73bf551` | Client typecheck and whole suite | 140 passed |
+| `green-e2e-d5.txt` | `73bf551` | Whole E2E suite | 5 passed |
+
+- `GET /api/history` now runs `expireEndedRequests` and the read in one transaction (default isolation, as the F-10 reads). `GET /api/units/:id/history` does not expire anything; the same test checks that the request stays `APPROVED` after it.
+- `docs/sprints/sprint-3/img/f13/merge-*` show My requests and All requests with an overdue request (Checked out + Overdue) and an approved one (Approved, "Pick up by …") at 375, 768 and 1280 px; 0 px horizontal overflow.
