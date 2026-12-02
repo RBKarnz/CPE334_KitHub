@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.19 |
+| Version | 1.20 |
 | Date | 2026-12-02 |
 | Source requirements | `docs/srs.md` v1.7 |
-| Features and AC/TEST definitions | `docs/features.md` v1.17 |
+| Features and AC/TEST definitions | `docs/features.md` v1.18 |
 | Feature and SR IDs | Same as `docs/sprints/plan.md` section 3 |
 | Authors | Teerakarn Noiruksa (67070501062), Methipat Mansap (67070501071) |
 
@@ -85,17 +85,17 @@ A rule enforced by several features is listed once, with the sprint that first e
 
 | Requirement | Summary | Feature or responsibility | Sprint | AC | Tests | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| NFR-01 | Unauthenticated requests rejected without data | F-01; F-02 endpoints in AC-33; F-03 endpoints in AC-41; re-verified by SR-03 | 1 | AC-05, AC-33, AC-41 | TEST-05, TEST-33, TEST-41 | Verified (TEST-05 on `7828473`, TEST-33 on `dd36f2e`, TEST-41 on `1891aa0`) |
-| NFR-02 | Cross-Borrower and cross-role access rejected | F-01, F-02, F-03 (cross-cutting rule); kept by F-06, F-09, F-13; re-verified by SR-03 | 1 | AC-06, AC-14, AC-15 | TEST-06, TEST-14, TEST-15, TEST-32, TEST-41 | Verified (TEST-06 on `7828473`, TEST-14, TEST-15 on `dd36f2e`, TEST-41 on `1891aa0`, TEST-32 on `16fdb7f`) |
+| NFR-01 | Unauthenticated requests rejected without data | F-01; F-02 endpoints in AC-33; F-03 endpoints in AC-41; re-verified by SR-03 | 1 | AC-05, AC-33, AC-41; Sprint 3: AC-166 | TEST-05, TEST-33, TEST-41; Sprint 3: TEST-166 | Verified (TEST-05 on `7828473`, TEST-33 on `dd36f2e`, TEST-41 on `1891aa0`); TEST-166 over every route passes on `64b8e66` |
+| NFR-02 | Cross-Borrower and cross-role access rejected | F-01, F-02, F-03 (cross-cutting rule); kept by F-06, F-09, F-13; re-verified by SR-03 | 1 | AC-06, AC-14, AC-15; Sprint 3: AC-167, AC-168 | TEST-06, TEST-14, TEST-15, TEST-32, TEST-41; Sprint 3: TEST-167, TEST-168 | Verified (TEST-06 on `7828473`, TEST-14, TEST-15 on `dd36f2e`, TEST-41 on `1891aa0`, TEST-32 on `16fdb7f`); TEST-167, TEST-168 pass on `64b8e66` |
 | NFR-03 | Adaptive salted password hashing | F-01 | 1 | AC-07 | TEST-07 | Verified (`7828473`) |
 | NFR-04 | Sign-out invalidates the session; 8-hour expiry (D-18) | F-01 | 1 | AC-03, AC-04 | TEST-03, TEST-04 | Verified (`7828473`) |
 | NFR-05 | Concurrent checkouts give one active loan | F-03; kept by F-07, F-10 | 1 | AC-22 | TEST-22, TEST-52 | Verified (`1891aa0`) |
 | NFR-06 | Data survives restart and redeploy | SR-01 (restart); SR-02 (redeploy, from Lab 5) | 1 | - | TEST-27; redeploy check in Lab 5 | Planned (restart half: TEST-27 passes on `ef7cd71`, PR #29; redeploy check pending) |
 | NFR-07 | All settings from environment; no real secret in the repository | SR-01; SR-02 (Secret Manager) | 1 | - | TEST-28; manual clean-clone check | Verified (`ef7cd71`, PR #29) |
-| NFR-08 | Consistent JSON errors, no stack trace | SR-01; re-verified by SR-03 | 1 | - | TEST-29 | Verified (`ef7cd71`, PR #29) |
+| NFR-08 | Consistent JSON errors, no stack trace | SR-01; re-verified by SR-03 | 1 | Sprint 3: AC-169 | TEST-29; Sprint 3: TEST-169 | Verified (`ef7cd71`, PR #29); TEST-169 for every error status passes on `64b8e66` |
 | NFR-09 | History entry for every state change and request edit | F-02, F-03 (cross-cutting rule); kept by F-05, F-06, F-08, F-10 | 1 | AC-16, AC-23 | TEST-16, TEST-23 | Verified (TEST-16 on `dd36f2e`, TEST-23 on `1891aa0`) |
 | NFR-10 | Request within 3 clicks from the catalog (D-19) | F-04 | 2 | AC-71 | TEST-71 (g) | Implemented (F-04: RED `f67788e`, GREEN `7ba81fb`; 2 clicks from the catalog, F04-D5); Verified after the Sprint 2 release |
-| NFR-11 | Lists within 2 seconds with 500 units (D-24) | SR-03; applies to F-12, F-14 | 3 | AC-164, AC-165 | TEST-164, TEST-165 | Specified (contract #112); measurements Planned |
+| NFR-11 | Lists within 2 seconds with 500 units (D-24) | SR-03; applies to F-12, F-14 | 3 | AC-164, AC-165 | TEST-164, TEST-165 | Specified (contract #112); scripts ready (`64b8e66`), local dry run passed; the measurements on `v1.0.0-rc1` are pending |
 | NFR-12 | Loading, empty and error states in every list | F-02, F-03 (cross-cutting rule) | 1 | AC-17, AC-25 | TEST-17, TEST-25 | Verified (TEST-17 on `dd36f2e`, TEST-25 on `1891aa0`) |
 
 ## 5. Uncovered requirements and approved changes
@@ -152,3 +152,4 @@ None. Notes on three rows:
 | 2026-11-27 | Review of PR #119: F-10 contract v1.1 (expiry locks with `FOR UPDATE` in ID order before the update; one-statement available count, F10-D10; `GET /api/history` in 3.3), SR-03 contract v1.1 (the deployed measurement allows D-23 expiry writes), SDS v1.15 4.5 matches F-10 3.5; no AC number or requirement link changed | Review | #107, #112 |
 | 2026-12-02 | F-10 reservation and expiry (#107): AC-122 to AC-131 fail on the tests-only commit `e6ef5f9` (server 20 failed / 412 passed, client 7 failed / 113 passed, all assertions) and pass on `a9ce42c` (code `4ccd16e`; server 432 passed, client 120 passed, E2E 5 passed). FR-15 and BR-13 move to Implemented; BR-01, NFR-05 and NFR-09 keep their status (F-10 adds tests, no change to the earlier ACs). Older tests revised under contract F-10 8.3 (TEST-09, TEST-18, TEST-26, TEST-80 to TEST-86). Evidence in `docs/sprints/sprint-3/evidence/F-10/` | Sprint 3 feature | #107 |
 | 2026-12-02 | F-12 search and filter (#109), stacked on F-10 (#107): AC-142 to AC-149 fail on the tests-only commit `82da7ee` (server 13 failed / 432 passed, client 8 failed / 121 passed, all assertions or `404` for the missing route) and pass on `a8a2b09` (server 445 passed, client 129 passed, E2E 5 passed). FR-06 moves to Implemented. Evidence in `docs/sprints/sprint-3/evidence/F-12/` | Sprint 3 feature | #109 |
+| 2026-12-02 | SR-03 part of Teerakarn Noiruksa (#112, plan v1.10), stacked on F-12 (#109): access regression with the SR03-D4 route-list guard (TEST-166 to TEST-168) and the error shape suite (TEST-169) pass on `64b8e66` (server 467 passed); the NFR-11 scripts `perf-seed.ts` (refuses a database not ending `_perf`) and `perf-measure.ts` are in, with a dry run on a local build. TEST-164 on the release image and TEST-165 on the deployed revision run at the release candidate. F-13 routes join the route list when #110 merges. Evidence in `docs/sprints/sprint-3/evidence/SR-03/` | Sprint 3 hardening | #112 |

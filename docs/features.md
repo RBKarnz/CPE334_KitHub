@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.17 |
+| Version | 1.18 |
 | Date | 2026-12-02 |
 | Source requirements | `docs/srs.md` v1.7 (FR-01 to FR-30, BR-01 to BR-17, NFR-01 to NFR-12) |
 | Traceability | `docs/traceability.md` |
@@ -504,11 +504,11 @@ TEST-164 and TEST-165 are measurements recorded as evidence files, and TEST-171 
 
 | AC | Expected outcome | Requirements | Tests | Status |
 | --- | --- | --- | --- | --- |
-| AC-164 | With the performance data set (3.2) and the release's Docker image, every endpoint of 3.4 answers `200` with a 95th percentile of 30 calls at most 2,000 ms; the table and JSON are recorded with the image digest and the commit | NFR-11, D-24 | TEST-164 | Planned |
-| AC-165 | On the deployed service, the same endpoints, called with `GET` only, answer `200` with a 95th percentile at most 2,000 ms; the result is recorded with the Cloud Run revision; nothing in the deployed database changes except the measurement's own sessions and the D-23 expiry of requests whose window has ended (`APPROVED` → `EXPIRED`, one System entry each) | NFR-11, D-24, SR03-D3 | TEST-165 | Planned |
-| AC-166 | Every protected API route, without a session, answers `401 UNAUTHENTICATED` and no record data; the guard test fails if a registered route is missing from the route list | NFR-01, SR03-D4 | TEST-166 | Planned |
-| AC-167 | Every route restricted to one role answers `403 FORBIDDEN` to the other role, and nothing changes in the database | NFR-02, BR-17 | TEST-167 | Planned |
-| AC-168 | Every route that returns or acts on a Borrower-owned record answers `404 NOT_FOUND` to another Borrower (detail, edit, cancel), or leaves the record out of the list (requests, loans, overdue, history), with none of its fields | NFR-02, BR-05, DD-06 | TEST-168 | Planned |
-| AC-169 | Every error status the API produces (`400`, `401`, `403`, `404`, `409`, `415`, `500`, and `404` for an unknown `/api` path) has the SR03-D5 shape, the `requestId` of the `X-Request-Id` header, and no internal detail | NFR-08 | TEST-169 | Planned |
+| AC-164 | With the performance data set (3.2) and the release's Docker image, every endpoint of 3.4 answers `200` with a 95th percentile of 30 calls at most 2,000 ms; the table and JSON are recorded with the image digest and the commit | NFR-11, D-24 | TEST-164 | Scripts ready (`64b8e66`); dry run on a local build passed; the measurement on the `v1.0.0-rc1` image is pending |
+| AC-165 | On the deployed service, the same endpoints, called with `GET` only, answer `200` with a 95th percentile at most 2,000 ms; the result is recorded with the Cloud Run revision; nothing in the deployed database changes except the measurement's own sessions and the D-23 expiry of requests whose window has ended (`APPROVED` → `EXPIRED`, one System entry each) | NFR-11, D-24, SR03-D3 | TEST-165 | Script ready (`64b8e66`); runs on the deployed `v1.0.0-rc1` revision |
+| AC-166 | Every protected API route, without a session, answers `401 UNAUTHENTICATED` and no record data; the guard test fails if a registered route is missing from the route list | NFR-01, SR03-D4 | TEST-166 | **Implemented**: pass on `64b8e66` (regression suite, guard included; F-13 routes added when #110 merges) |
+| AC-167 | Every route restricted to one role answers `403 FORBIDDEN` to the other role, and nothing changes in the database | NFR-02, BR-17 | TEST-167 | **Implemented**: pass on `64b8e66` (regression suite, guard included; F-13 routes added when #110 merges) |
+| AC-168 | Every route that returns or acts on a Borrower-owned record answers `404 NOT_FOUND` to another Borrower (detail, edit, cancel), or leaves the record out of the list (requests, loans, overdue, history), with none of its fields | NFR-02, BR-05, DD-06 | TEST-168 | **Implemented**: pass on `64b8e66` (regression suite, guard included; F-13 routes added when #110 merges) |
+| AC-169 | Every error status the API produces (`400`, `401`, `403`, `404`, `409`, `415`, `500`, and `404` for an unknown `/api` path) has the SR03-D5 shape, the `requestId` of the `X-Request-Id` header, and no internal detail | NFR-08 | TEST-169 | **Implemented**: pass on `64b8e66` (regression suite, guard included; F-13 routes added when #110 merges) |
 | AC-170 | In a real browser on the built app: a Borrower searches the catalog and sends a request; a Custodian approves it and sees "Pick up by …", checks it out, opens Overdue (a prepared overdue request is listed), the inventory report and the unit history; the Borrower opens History and sees the steps. The Sprint 3 pages have no page-level horizontal scroll at 320, 768 and 1440 px | FR-06, FR-15, FR-22, FR-27 to FR-29, SDS 5.3 | TEST-170 | Planned |
 | AC-171 | On the final release candidate: the Sprint 3 UAT cases are run (3.7), every High and Medium finding is fixed with a regression test, the whole server, client and E2E suites pass, CI is green, and the post-deploy check (health, ready, sign in as each role, one request from creation to return) passes on the deployed revision; all recorded in the release checklist | NFR-01 to NFR-12 (regression), SR03-D6 to SR03-D8 | TEST-171 | Planned |
