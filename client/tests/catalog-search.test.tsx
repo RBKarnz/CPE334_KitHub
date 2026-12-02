@@ -114,6 +114,35 @@ describe("TEST-148 (AC-148): search, category and available only", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Request Arduino Uno R3" }));
     await waitFor(() => expect(location).toBe("/requests/new?itemTypeId=3"));
   });
+
+  it("TEST-148 (f): a category or Available only chosen within 300 ms of typing is kept when the search timer fires", async () => {
+    renderCatalog("/catalog", {
+      "GET /api/item-types?search=ard": [{ status: 200, body: { items: [arduino] } }],
+      "GET /api/item-types?search=ard&categoryId=2": [{ status: 200, body: { items: [arduino] } }],
+      "GET /api/item-types?search=ardu&categoryId=2": [{ status: 200, body: { items: [arduino] } }],
+      "GET /api/item-types?search=ardu&categoryId=2&available=true": [{ status: 200, body: { items: [arduino] } }],
+    });
+    await screen.findByRole("heading", { name: "Microcontroller boards" });
+    const pastTheTimer = () => new Promise((resolve) => setTimeout(resolve, 400));
+
+    // Type, then pick a category before the 300 ms timer of the typing has fired.
+    fireEvent.change(searchBox(), { target: { value: "ard" } });
+    fireEvent.change(categorySelect(), { target: { value: "2" } });
+    expect(location).toBe("/catalog?q=ard&category=2");
+    await pastTheTimer();
+    expect(location).toBe("/catalog?q=ard&category=2");
+    expect(categorySelect()).toHaveValue("2");
+
+    // The same for Available only.
+    fireEvent.change(searchBox(), { target: { value: "ardu" } });
+    fireEvent.click(availableOnly());
+    expect(location).toBe("/catalog?q=ardu&category=2&available=1");
+    await pastTheTimer();
+    expect(location).toBe("/catalog?q=ardu&category=2&available=1");
+    expect(availableOnly()).toBeChecked();
+    expect(categorySelect()).toHaveValue("2");
+    await waitFor(() => expect(itemTypeCalls().at(-1)).toBe("GET /api/item-types?search=ardu&categoryId=2&available=true"));
+  });
 });
 
 describe("TEST-149 (AC-149): states, Clear filters and invalid URL values", () => {
