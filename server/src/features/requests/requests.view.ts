@@ -1,6 +1,7 @@
 // The request representation shared by every endpoint that returns a request (contract F-02
 // 4.5). Fields are selected explicitly, so no raw column or password hash can leak (SDS 6.3).
-import { Role, type Prisma } from "@prisma/client";
+import { RequestStatus, Role, type Prisma } from "@prisma/client";
+import { pickupWindowEnd } from "../../domain/due-date.js";
 import { isOverdue } from "../../domain/request-rules.js";
 
 const userSummary = { select: { id: true, username: true, displayName: true } } as const;
@@ -68,6 +69,11 @@ export function toRequestView(row: RequestRow, viewerRole: Role, now: Date = new
     dueAt,
     // F-11 (FR-22): derived on read, never stored (F11-D1, DD-08).
     overdue: isOverdue(row, now),
+    // F-10 (F10-D3): the pickup window end for APPROVED and EXPIRED requests, derived, never stored.
+    pickupBy:
+      (row.status === RequestStatus.APPROVED || row.status === RequestStatus.EXPIRED) && row.decidedAt
+        ? pickupWindowEnd(row.decidedAt)
+        : null,
     borrower: row.borrower,
     lines,
   };

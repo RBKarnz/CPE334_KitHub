@@ -14,8 +14,9 @@ import {
 } from "@prisma/client";
 import type { AuthUser } from "../../core/middleware/authenticate.js";
 import { ConflictError, NotFoundError, ValidationError } from "../../core/errors.js";
-import { computeDueAt } from "../../domain/due-date.js";
+import { computeDueAt, PICKUP_WINDOW_HOURS } from "../../domain/due-date.js";
 import { assertTransition } from "../../domain/transitions.js";
+import { expireEndedRequests } from "../requests/expiry.js";
 import { requestsService } from "../requests/requests.service.js";
 import { requestSelect } from "../requests/requests.view.js";
 import { toLoanInsertConflict, unitNotAvailable } from "./checkout-errors.js";
@@ -56,6 +57,8 @@ export function loansService(prisma: PrismaClient) {
       await prisma.$transaction(async (tx) => {
         // One instant for checkedOutAt, the dueAt base and every history entry (F03-D5).
         const now = new Date();
+        // F-10 3.7: expiry is the first statement; an ended request is then EXPIRED (BR-13).
+        await expireEndedRequests(tx, now);
 
         const request = await tx.borrowRequest.findUnique({
           where: { id: requestId },
@@ -119,6 +122,12 @@ export function loansService(prisma: PrismaClient) {
         });
         if (movedRequest.count === 0) {
           const current = await tx.borrowRequest.findUniqueOrThrow({ where: { id: requestId }, select: { status: true } });
+          // F-10 F10-D4: the transaction rolls back, and the next call expires the request again (F10-D7).
+          if (current.status === RequestStatus.EXPIRED)
+            throw new ConflictError(
+              "REQUEST_EXPIRED",
+              `Request #${requestId} has expired: it was not checked out within ${PICKUP_WINDOW_HOURS} hours of approval.`,
+            );
           throw new ConflictError(
             "INVALID_STATE",
             `Request #${requestId} cannot be checked out because it is ${current.status}, not APPROVED.`,
