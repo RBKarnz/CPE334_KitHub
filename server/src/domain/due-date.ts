@@ -40,3 +40,32 @@ export function computeDueAt(checkedOutAt: Date, maxLoanDays: number): Date {
 
   return new Date(dueDayBusiness.getTime() + DUE_HOUR_ICT * 3_600_000 - ICT_OFFSET_MS);
 }
+
+/** BR-13: an APPROVED request must be checked out within this many weekday hours (F10-D8). */
+export const PICKUP_WINDOW_HOURS = 48;
+
+/**
+ * Pickup window D-22 (contract F-10 3.4): from decidedAt, count PICKUP_WINDOW_HOURS of Monday to
+ * Friday time in ICT; whole Saturdays and Sundays are skipped, night hours count. An approval on a
+ * weekend counts from the next Monday 00:00 ICT. Uses the same ICT calendar as computeDueAt, so the
+ * result does not depend on the server's time zone. Returns a new Date.
+ */
+export function pickupWindowEnd(decidedAt: Date): Date {
+  // Walk ICT wall-clock time (UTC fields of `cursor`) one calendar day at a time.
+  let cursor = decidedAt.getTime() + ICT_OFFSET_MS;
+  let remaining = PICKUP_WINDOW_HOURS * 3_600_000;
+  for (;;) {
+    const dayStart = cursor - (cursor % DAY_MS);
+    const nextDay = dayStart + DAY_MS;
+    if (!isWeekend(new Date(dayStart))) {
+      const used = Math.min(remaining, nextDay - cursor);
+      cursor += used;
+      remaining -= used;
+      if (remaining === 0) return new Date(cursor - ICT_OFFSET_MS);
+    }
+    cursor = nextDay;
+  }
+}
+
+/** The request is expired from the window end itself (now >= end, contract F-10 3.1). */
+export const isPickupWindowEnded = (decidedAt: Date, now: Date) => now.getTime() >= pickupWindowEnd(decidedAt).getTime();

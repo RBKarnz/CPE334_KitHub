@@ -76,6 +76,13 @@ export function loanLengthLimit(lines: Pick<RequestLineFacts, "maxLoanDays">[]):
 const failing = (lines: RequestLineFacts[], broken: (line: RequestLineFacts) => boolean) =>
   lines.flatMap((line, i) => (broken(line) ? [i] : []));
 
+/** BR-01 with reservations (contract F-10 F10-D2): AVAILABLE units minus APPROVED quantities, never below 0. */
+export const availableAfterReservations = (available: number, reserved: number) => Math.max(0, available - reserved);
+
+/** BR-01: indexes of the lines that ask for more than is available, in body order (F-04 3.5; approval, F10-D5). */
+export const shortLines = (lines: Pick<RequestLineFacts, "availableCount" | "quantity">[]) =>
+  lines.flatMap((line, i) => (line.availableCount < line.quantity ? [i] : []));
+
 /**
  * The first broken rule in the order BR-15 → BR-04 → BR-07 → BR-08 → BR-14 → BR-01 (contract F-11
  * 3.5, extends F04-D3 and F02-D1), with every line that breaks it; null when the request may be
@@ -96,7 +103,7 @@ export function requestRuleViolation({ lines, loanDays, overdueRequestIds, heldU
   const asked = lines.reduce((sum, l) => sum + l.quantity, 0);
   if (heldUnits !== undefined && borrowLimitViolation(heldUnits, asked)) return { rule: "BORROW_LIMIT", lines: [] };
 
-  const short = failing(lines, (l) => l.availableCount < l.quantity);
+  const short = shortLines(lines);
   if (short.length > 0) return { rule: "ITEM_TYPE_UNAVAILABLE", lines: short };
 
   return null;

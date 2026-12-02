@@ -9,6 +9,7 @@ import { useLoad } from "../api/useLoad";
 import { useAuth } from "../auth/AuthProvider";
 import { AsyncState } from "../components/AsyncState";
 import { PageHeader } from "../components/PageHeader";
+import { pickupText } from "../components/PickupNote";
 import { StatusBadge } from "../components/StatusBadge";
 import { formatDateTime } from "../format";
 import { NotFoundPage } from "./NotFoundPage";
@@ -147,8 +148,9 @@ export function RequestDetailPage() {
       const apiError = err instanceof ApiError ? err : new ApiError(0, "INTERNAL_ERROR", "Something went wrong.");
       // A 401 is handled by AuthProvider (session ended, SDS 5.3).
       if (apiError.code === "UNAUTHENTICATED") close = false;
-      else if (apiError.status === 400) {
+      else if (apiError.status === 400 || apiError.code === "ITEM_TYPE_UNAVAILABLE") {
         // Keep the typed reason and show the message in the dialog (contract F-06 4.4, review of PR #91).
+        // F-10 (4.3): not enough unreserved units; the request stays PENDING, so the dialog stays open.
         close = false;
         setDialogError(apiError.message);
       } else setAlert(apiError.message);
@@ -222,6 +224,8 @@ export function RequestDetailPage() {
                 {r.overdue && " · Overdue"}
               </p>
             )}
+            {/* F-10 (4.2, 4.3): "Pick up by …" or "Not picked up by …". */}
+            {pickupText(r) && <p className="kh-due">{pickupText(r)}</p>}
             {user?.role === "CUSTODIAN" && r.status === "CHECKED_OUT" && (
               <div className="d-flex gap-2 mb-3">
                 <button type="button" className="btn btn-primary" onClick={() => setReturning("all")}>

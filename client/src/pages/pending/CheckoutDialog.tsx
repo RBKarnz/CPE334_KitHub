@@ -93,7 +93,8 @@ export function CheckoutDialog({ request, onClose, onCheckedOut, onStale }: Chec
         // Someone else took a unit: choose again from fresh lists.
         setSelected({});
         units.reload();
-      } else if (apiError.code === "INVALID_STATE" || apiError.status === 404) {
+      } else if (apiError.code === "INVALID_STATE" || apiError.code === "REQUEST_EXPIRED" || apiError.status === 404) {
+        // F-10 (4.3): an expired request leaves the list; the dialog keeps the message until closed.
         onStale();
       }
     } finally {

@@ -1,20 +1,21 @@
 // Borrow requests: create, list and detail (contract F-02 3 and 4; multi-line create, contract F-04 3;
 // edit and cancel, contract F-05 3); approve and reject, and the
-// Custodian detail with history (contract F-06 3 and 5).
+// Custodian detail with history (contract F-06 3 and 5). F-10: every call of contract F-10 3.3
+// first expires the ended APPROVED requests in its transaction, and approval counts reservations.
 import {
   ActorType,
   HistoryEntity,
   LoanStatus,
   RequestStatus,
   Role,
-  UnitStatus,
   type Prisma,
   type PrismaClient,
 } from "@prisma/client";
 import type { AuthUser } from "../../core/middleware/authenticate.js";
 import { ConflictError, NotFoundError } from "../../core/errors.js";
-import { BORROW_LIMIT_UNITS, earliestActiveDue, requestRuleViolation } from "../../domain/request-rules.js";
+import { BORROW_LIMIT_UNITS, earliestActiveDue, requestRuleViolation, shortLines } from "../../domain/request-rules.js";
 import { assertTransition } from "../../domain/transitions.js";
+import { availableCounts, expireEndedRequests } from "./expiry.js";
 import type { CreateRequestBody, ListRequestsQuery } from "./requests.schemas.js";
 import { historySelect, requestSelect, toHistoryView, toRequestView, type RequestRow } from "./requests.view.js";
 
@@ -57,7 +58,7 @@ export async function assertRequestRules(
 
   // F-11: one application clock per call (F11-D1), so tests can fix it.
   const now = new Date();
-  const [openLines, available, overdue, held] = await Promise.all([
+  const [openLines, availableById, overdue, held] = await Promise.all([
     tx.requestLine.findMany({
       where: {
         itemTypeId: { in: ids },
@@ -70,8 +71,8 @@ export async function assertRequestRules(
       orderBy: { requestId: "asc" },
       select: { itemTypeId: true, requestId: true },
     }),
-    // One grouped count on units (itemTypeId, status), never stored (DD-08).
-    tx.unit.groupBy({ by: ["itemTypeId"], where: { itemTypeId: { in: ids }, status: UnitStatus.AVAILABLE }, _count: { _all: true } }),
+    // BR-01 with reservations, one statement (F-10 F10-D10), never stored (DD-08).
+    availableCounts(tx, ids),
     // BR-15: the Borrower's overdue requests (F11-D1).
     tx.borrowRequest.findMany({
       where: { borrowerId, status: RequestStatus.CHECKED_OUT, lines: { some: { loans: { some: { status: LoanStatus.ACTIVE, dueAt: { lt: now } } } } } },
@@ -99,7 +100,6 @@ export async function assertRequestRules(
   const heldUnits = held[0].held;
   const openById = new Map<number, number>();
   for (const l of openLines) if (!openById.has(l.itemTypeId)) openById.set(l.itemTypeId, l.requestId);
-  const availableById = new Map(available.map((a) => [a.itemTypeId, a._count._all]));
 
   const facts = body.lines.map((l) => {
     const t = byId.get(l.itemTypeId)!;
@@ -154,16 +154,48 @@ export async function assertRequestRules(
         [{ field: "loanDays", issue: `Maximum ${first.maxLoanDays} (${first.name})` }],
       );
     case "ITEM_TYPE_UNAVAILABLE":
-      throw new ConflictError(
-        violation.rule,
-        first.availableCount === 0
-          ? `${first.name} has no available units.`
-          : `${first.name} has only ${units(first.availableCount)}; you asked for ${first.quantity}.`,
-        violation.lines.map((i) => ({ field: lineField(i, "itemTypeId"), issue: `${facts[i].availableCount} available` })),
-      );
+      throw unavailable(facts, violation.lines);
   }
 }
 
+/** 409 ITEM_TYPE_UNAVAILABLE naming the first short line, one detail per short line (F-04 3.5; approval, F10-D5). */
+function unavailable(facts: { name: string; quantity: number; availableCount: number }[], short: number[]) {
+  const first = facts[short[0]];
+  return new ConflictError(
+    "ITEM_TYPE_UNAVAILABLE",
+    first.availableCount === 0
+      ? `${first.name} has no available units.`
+      : `${first.name} has only ${units(first.availableCount)}; you asked for ${first.quantity}.`,
+    short.map((i) => ({ field: lineField(i, "itemTypeId"), issue: `${facts[i].availableCount} available` })),
+  );
+}
+
+
+/**
+ * Approval check of contract F-10 3.7 (after expiry): the request row (404, 409 INVALID_STATE when
+ * not PENDING), then its item types locked in ascending ID (F10-D6, 3.8), then each line against the
+ * available count with the other APPROVED requests' reservations (409 ITEM_TYPE_UNAVAILABLE, F10-D5).
+ * Two approvals of the same item type wait for each other's lock, so neither over-reserves (AC-130).
+ */
+async function assertReservable(tx: Prisma.TransactionClient, id: number, verb: string) {
+  const [row] = await tx.$queryRaw<{ status: string }[]>`
+    SELECT status::text AS status FROM borrow_requests WHERE id = ${id} FOR UPDATE`;
+  if (!row) throw new NotFoundError(`Request ${id} does not exist.`);
+  if (row.status !== RequestStatus.PENDING)
+    throw new ConflictError("INVALID_STATE", `Request #${id} cannot be ${verb} because it is ${row.status}, not PENDING.`);
+
+  const lines = await tx.requestLine.findMany({
+    where: { requestId: id },
+    orderBy: { id: "asc" },
+    select: { itemTypeId: true, quantity: true, itemType: { select: { name: true } } },
+  });
+  const ids = [...new Set(lines.map((l) => l.itemTypeId))];
+  await tx.$queryRaw`SELECT id FROM item_types WHERE id = ANY(${ids}::int[]) ORDER BY id FOR UPDATE`;
+  const available = await availableCounts(tx, ids);
+  const facts = lines.map((l) => ({ name: l.itemType.name, quantity: l.quantity, availableCount: available.get(l.itemTypeId) ?? 0 }));
+  const short = shortLines(facts);
+  if (short.length > 0) throw unavailable(facts, short);
+}
 
 /** A Borrower sees only their own requests; a Custodian sees all (BR-05, DD-06). */
 const scopeFor = (user: AuthUser): Prisma.BorrowRequestWhereInput =>
@@ -191,6 +223,8 @@ export function requestsService(prisma: PrismaClient) {
         // Lock the Borrower's row, so one Borrower's creates run one after another and the
         // second one sees the first request (BR-04 under concurrency, DD-05, SDS 4.7).
         await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
+        // F-10 3.7: expiry after the Borrower lock, so an ended request no longer counts (BR-01, BR-04, BR-14).
+        await expireEndedRequests(tx, now);
         await assertRequestRules(tx, user.id, body);
 
         // The owner is always the session user (BR-05). Lines in body order (F04-D7).
@@ -235,6 +269,7 @@ export function requestsService(prisma: PrismaClient) {
       await prisma.$transaction(async (tx) => {
         const now = new Date();
         await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
+        await expireEndedRequests(tx, now);
         const [row] = await tx.$queryRaw<{ status: string; loanDays: number | null }[]>`
           SELECT status::text AS status, "loanDays" FROM borrow_requests
           WHERE id = ${id} AND "borrowerId" = ${user.id} FOR UPDATE`;
@@ -303,6 +338,8 @@ export function requestsService(prisma: PrismaClient) {
         // key-share lock on that row (actorUserId); locking the request row first deadlocked with a
         // concurrent edit, which holds the Borrower row and waits for the request row (TEST-78 (b)).
         await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
+        // F-10: an ended APPROVED request is EXPIRED before the state check (409 INVALID_STATE, AC-128).
+        await expireEndedRequests(tx, now);
         const [row] = await tx.$queryRaw<{ status: RequestStatus }[]>`
           SELECT status::text AS status FROM borrow_requests WHERE id = ${id} AND "borrowerId" = ${user.id} FOR UPDATE`;
         if (!row) throw new NotFoundError(`Request ${id} does not exist.`);
@@ -339,43 +376,51 @@ export function requestsService(prisma: PrismaClient) {
     /** Borrower: own requests, newest first. Custodian: all requests, oldest first (F02-D4). */
     async list(user: AuthUser, query: ListRequestsQuery) {
       const now = new Date();
-      if (query.overdue) {
-        // F-11 5.2: overdue requests in scope, earliest active due date first, then id (F11-D8).
-        const rows = await prisma.borrowRequest.findMany({
-          where: {
-            ...scopeFor(user),
-            status: RequestStatus.CHECKED_OUT,
-            lines: { some: { loans: { some: { status: LoanStatus.ACTIVE, dueAt: { lt: now } } } } },
-          },
+      // F-10 3.3: expiry and the read in one transaction, so the list shows the states after expiry.
+      return prisma.$transaction(async (tx) => {
+        await expireEndedRequests(tx, now);
+        if (query.overdue) {
+          // F-11 5.2: overdue requests in scope, earliest active due date first, then id (F11-D8).
+          const rows = await tx.borrowRequest.findMany({
+            where: {
+              ...scopeFor(user),
+              status: RequestStatus.CHECKED_OUT,
+              lines: { some: { loans: { some: { status: LoanStatus.ACTIVE, dueAt: { lt: now } } } } },
+            },
+            select: requestSelect,
+          });
+          rows.sort((a, b) => earliestActiveDue(a) - earliestActiveDue(b) || a.id - b.id);
+          return rows.map((row) => toRequestView(row, user.role, now));
+        }
+        const direction = user.role === Role.BORROWER ? "desc" : "asc";
+        const rows = await tx.borrowRequest.findMany({
+          where: { ...scopeFor(user), ...(query.status ? { status: query.status } : {}) },
+          orderBy: [{ createdAt: direction }, { id: direction }],
           select: requestSelect,
         });
-        rows.sort((a, b) => earliestActiveDue(a) - earliestActiveDue(b) || a.id - b.id);
         return rows.map((row) => toRequestView(row, user.role, now));
-      }
-      const direction = user.role === Role.BORROWER ? "desc" : "asc";
-      const rows = await prisma.borrowRequest.findMany({
-        where: { ...scopeFor(user), ...(query.status ? { status: query.status } : {}) },
-        orderBy: [{ createdAt: direction }, { id: direction }],
-        select: requestSelect,
       });
-      return rows.map((row) => toRequestView(row, user.role, now));
     },
 
     /**
      * Another Borrower's request gets the same 404 as one that does not exist (DD-06). A Custodian
-     * also gets the request's history, oldest first (FR-30, F06-D5).
+     * also gets the request's history, oldest first (FR-30, F06-D5). F-10: expiry runs first.
      */
     async get(user: AuthUser, id: number) {
-      const row = await prisma.borrowRequest.findFirst({ where: { id, ...scopeFor(user) }, select: requestSelect });
-      if (!row) throw new NotFoundError(`Request ${id} does not exist.`);
-      return this.detail(user, row);
+      const now = new Date();
+      return prisma.$transaction(async (tx) => {
+        await expireEndedRequests(tx, now);
+        const row = await tx.borrowRequest.findFirst({ where: { id, ...scopeFor(user) }, select: requestSelect });
+        if (!row) throw new NotFoundError(`Request ${id} does not exist.`);
+        return this.detail(user, row, tx);
+      });
     },
 
     /** The detail shape: the request view, plus `history` for a Custodian (F06-D4, F06-D5). */
-    async detail(user: AuthUser, row: RequestRow) {
+    async detail(user: AuthUser, row: RequestRow, client: Prisma.TransactionClient = prisma) {
       const view = toRequestView(row, user.role);
       if (user.role !== Role.CUSTODIAN) return view;
-      const history = await prisma.historyEntry.findMany({
+      const history = await client.historyEntry.findMany({
         where: { requestId: row.id },
         orderBy: [{ occurredAt: "asc" }, { id: "asc" }],
         select: historySelect,
@@ -395,6 +440,9 @@ export function requestsService(prisma: PrismaClient) {
       await prisma.$transaction(async (tx) => {
         // One timestamp for decidedAt and occurredAt (contract F-06 3.6).
         const now = new Date();
+        // F-10 3.7: expiry first, so an ended request is EXPIRED (409 INVALID_STATE, AC-128).
+        await expireEndedRequests(tx, now);
+        if (decision === "approve") await assertReservable(tx, id, verb);
         const moved = await tx.borrowRequest.updateMany({
           where: { id, status: RequestStatus.PENDING },
           data: {
