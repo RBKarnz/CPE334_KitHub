@@ -30,6 +30,16 @@ export function UnitStatusBadge({ status }: { status: UnitStatus }) {
   );
 }
 
+/** "Overdue" next to the Checked out badge (contract F-11 4.2): an icon and the word, never color alone. */
+export function OverdueMarker() {
+  return (
+    <span className="kh-status kh-status-overdue">
+      <i className="bi bi-exclamation-triangle-fill" aria-hidden="true" />
+      Overdue
+    </span>
+  );
+}
+
 export function StatusBadge({ status }: { status: RequestStatus }) {
   const { label, className, icon } = STATUS[status];
   return (

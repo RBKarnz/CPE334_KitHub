@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.16 |
+| Version | 1.17 |
 | Date | 2026-12-02 |
 | Source requirements | `docs/srs.md` v1.7 (FR-01 to FR-30, BR-01 to BR-17, NFR-01 to NFR-12) |
 | Traceability | `docs/traceability.md` |
@@ -460,7 +460,7 @@ Copied from the Sprint 3 engineering contracts when each is merged into `staging
 | AC-137 | On edit the edited request's own current lines are not counted, so an edit that keeps the total at or below 5 succeeds and one that goes above it is rejected with `409 BORROW_LIMIT`; nothing changes on rejection | BR-14, BR-10 | TEST-137 | **Implemented**: failed on `a5419ab`, pass on `4763dcc` |
 | AC-138 | The checks run in the order of 3.5: an unknown item type gives `404` before BR-15; an overdue Borrower over the limit gets `OVERDUE_BLOCK`; a Borrower with a duplicate open request and over the limit gets `DUPLICATE_OPEN_REQUEST`; a request over the limit with too few available units gets `BORROW_LIMIT` | BR-14, BR-15, F04-D3 | TEST-138 | **Implemented**: failed on `a5419ab`, pass on `4763dcc` |
 | AC-139 | Two simultaneous creates by one Borrower that are each within the limit but exceed it together produce exactly one request; the other is rejected with `BORROW_LIMIT` | BR-14, NFR-05, DD-05 | TEST-139 | **Implemented**: failed on `a5419ab`, pass on `4763dcc` |
-| AC-140 | The UI marks overdue requests "Overdue" on My requests, request detail and All requests, and the Custodian Overdue page lists them with the units not returned, the due date and the days overdue, with loading, empty and error states; a Borrower opening `/overdue` sees the Forbidden page and has no Overdue link | FR-22, NFR-12 | TEST-140 | Planned |
+| AC-140 | The UI marks overdue requests "Overdue" on My requests, request detail and All requests, and the Custodian Overdue page lists them with the units not returned, the due date and the days overdue, with loading, empty and error states; a Borrower opening `/overdue` sees the Forbidden page and has no Overdue link | FR-22, NFR-12 | TEST-140 | **Implemented**: failed on `392a000`, pass on `c04cbb5` |
 | AC-141 | In the request form, `OVERDUE_BLOCK` and `BORROW_LIMIT` are shown as an alert with the API message and the entered lines and loan length are kept | BR-14, BR-15 | TEST-141 | **Implemented**: passes on `a5419ab` before the change and on `4763dcc` (the form already shows any 409 message; no client change) |
 
 ### 6.3 F-12 Search and filter the catalog (contract `docs/sprints/sprint-3/F-12-search-filter.md` v1.1, #109)
