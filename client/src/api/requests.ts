@@ -47,6 +47,8 @@ export interface BorrowRequest {
   /** Custodian detail only (F06-D5). */
   history?: HistoryItem[];
   dueAt: string | null;
+  /** F-11 5.1 (F11-D1): CHECKED_OUT with an ACTIVE loan whose dueAt has passed. */
+  overdue?: boolean;
   borrower: UserSummary;
   lines: { id: number; itemType: { id: number; name: string }; quantity: number; loans: LineLoan[] }[];
 }
@@ -67,6 +69,10 @@ export const updateRequest = (id: number, body: RequestInput) =>
 export const cancelRequest = (id: number) => apiFetch<BorrowRequest>(`/requests/${id}/cancel`, { method: "POST", body: {} });
 
 export const fetchMyRequests = () => apiFetch<{ items: BorrowRequest[] }>("/requests").then((r) => r.items);
+
+/** Overdue requests, earliest due first (contract F-11 5.2, F11-D8); a Custodian gets every Borrower's. */
+export const fetchOverdueRequests = () =>
+  apiFetch<{ items: BorrowRequest[] }>("/requests?overdue=true").then((r) => r.items);
 
 export const fetchRequest = (id: number) => apiFetch<BorrowRequest>(`/requests/${id}`);
 

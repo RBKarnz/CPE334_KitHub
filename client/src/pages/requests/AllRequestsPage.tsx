@@ -6,7 +6,7 @@ import { fetchRequests, type RequestStatus } from "../../api/requests";
 import { useLoad } from "../../api/useLoad";
 import { AsyncState } from "../../components/AsyncState";
 import { PageHeader } from "../../components/PageHeader";
-import { StatusBadge } from "../../components/StatusBadge";
+import { OverdueMarker, StatusBadge } from "../../components/StatusBadge";
 import { formatDateTime } from "../../format";
 
 const STATES: RequestStatus[] = ["PENDING", "APPROVED", "REJECTED", "CANCELLED", "CHECKED_OUT", "RETURNED", "EXPIRED"];
@@ -77,7 +77,11 @@ export function AllRequestsPage() {
                       ))}
                     </td>
                     <td data-label="State" role="cell">
-                      <StatusBadge status={r.status} />
+                      {/* F-11 (4.3): the same marker as My requests. */}
+                      <span className="kh-badges">
+                        <StatusBadge status={r.status} />
+                        {r.overdue && <OverdueMarker />}
+                      </span>
                     </td>
                     <td data-label="Created" role="cell">
                       {formatDateTime(r.createdAt)}

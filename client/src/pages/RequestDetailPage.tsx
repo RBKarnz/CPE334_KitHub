@@ -214,7 +214,14 @@ export function RequestDetailPage() {
             {r.loanDays != null && <p className="kh-meta">Loan length: {r.loanDays} day{r.loanDays === 1 ? "" : "s"}</p>}
             {decisionText(r) && <p className="kh-meta">{decisionText(r)}</p>}
             {r.rejectionReason && <p>Reason: {r.rejectionReason}</p>}
-            {r.dueAt && <p className="kh-due">Due {formatDateTime(r.dueAt)}</p>}
+            {/* F-11 (4.2): "Due 4 Dec 2026, 17:00 · Overdue" when overdue. */}
+            {r.dueAt && (
+              <p className={r.overdue ? "kh-due kh-due-overdue" : "kh-due"}>
+                {r.overdue && <i className="bi bi-exclamation-triangle-fill" aria-hidden="true" />}
+                Due {formatDateTime(r.dueAt)}
+                {r.overdue && " · Overdue"}
+              </p>
+            )}
             {user?.role === "CUSTODIAN" && r.status === "CHECKED_OUT" && (
               <div className="d-flex gap-2 mb-3">
                 <button type="button" className="btn btn-primary" onClick={() => setReturning("all")}>

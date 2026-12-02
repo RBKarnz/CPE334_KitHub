@@ -4,7 +4,7 @@ import { fetchMyRequests } from "../api/requests";
 import { useLoad } from "../api/useLoad";
 import { AsyncState } from "../components/AsyncState";
 import { PageHeader } from "../components/PageHeader";
-import { StatusBadge } from "../components/StatusBadge";
+import { OverdueMarker, StatusBadge } from "../components/StatusBadge";
 import { formatDateTime } from "../format";
 
 export function MyRequestsPage() {
@@ -41,7 +41,11 @@ export function MyRequestsPage() {
                   {r.loanDays != null && ` · ${r.loanDays} day${r.loanDays === 1 ? "" : "s"}`}
                 </small>
               </div>
-              <StatusBadge status={r.status} />
+              {/* F-11 (4.2): the Overdue marker next to the Checked out badge. */}
+              <span className="kh-badges">
+                <StatusBadge status={r.status} />
+                {r.overdue && <OverdueMarker />}
+              </span>
             </Link>
           ))}
         </div>
