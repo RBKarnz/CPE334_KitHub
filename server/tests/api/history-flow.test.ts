@@ -30,10 +30,10 @@ type Item = {
   toStatus: string | null;
   loan: { returnCondition: string | null } | null;
 };
-/** One entry as "<minute> <entity> <action> <from>→<to>", the loan's condition appended. */
+/** One entry as "<minute> <entity> <action> <from>→<to>", with the loan's condition on a return. */
 const describeEntry = (x: Item) =>
   `${new Date(x.occurredAt).getUTCMinutes()} ${x.entityType} ${x.action} ${x.fromStatus ?? "-"}→${x.toStatus ?? "-"}` +
-  (x.loan?.returnCondition ? ` ${x.loan.returnCondition}` : "");
+  (x.loan && x.toStatus === "RETURNED" ? ` ${x.loan.returnCondition}` : "");
 
 /** The entries grouped by minute in the order given, each group sorted, for set comparison. */
 const bySteps = (items: Item[]) => {
