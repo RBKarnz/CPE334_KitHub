@@ -6,8 +6,8 @@
 | --- | --- |
 | Product | KitHub, a web-based inventory and borrowing system |
 | Course | CPE 334, Project Deliverable 1, Part D |
-| Version | 1.9 |
-| Date | 2026-11-27 |
+| Version | 1.10 |
+| Date | 2026-12-02 |
 | Authors | Teerakarn Noiruksa (67070501062), Methipat Mansap (67070501071) |
 | Baseline | [SRS v1.7](../srs.md), [System-Level SDS v1.15](../system-sds.md) |
 
@@ -25,6 +25,7 @@
 | 1.7 | 2026-11-27 | Methipat Mansap | Issue #106: Q-07 and Q-09 are settled as D-22 and D-23 (two days after the 25 Nov target in 6.3), so the F-10 contract is no longer blocked and no GCP component is added. Sprint 3 Issues: #107 F-10, #108 F-11, #109 F-12, #110 F-13, #111 F-14, #112 SR-03. Review of PR #113: the header baseline, stale since v1.6, now names SRS v1.6 and SDS v1.13 |
 | 1.8 | 2026-11-27 | Teerakarn Noiruksa | Issue #112: Q-03 settled as D-24, so the NFR-11 row of section 7 names the release-image and deployed measurements. Baseline SRS v1.7, SDS v1.15. No feature, sprint or order changed |
 | 1.9 | 2026-11-27 | Methipat Mansap | Review of release PR #120: `v0.3.0-rc1` is the Deliverable 2 candidate (section 2, 6.5; the Sprint 2 row says D2 is shown on it). Review of PR #121: F-10 targets 3 Dec, before F-13; SR-03 UAT runs both ways. F-14 was built early and ships in it. 6.3 records what is done by 29 Nov and the remaining work to 13 Dec with an owner and a target date for each. No feature, requirement or sprint scope changed |
+| 1.10 | 2026-12-02 | Methipat Mansap | Work split before the final exams: F-13 and the SR-03 E2E walkthrough and UAT pack move from Teerakarn Noiruksa to Methipat Mansap, so each student builds two Sprint 3 features. SR03-D6 still holds: UAT of F-10 and F-12 by Methipat, of F-11, F-13 and F-14 by Teerakarn. LECTRA re-tests the Lab 6 cases and the Sprint 3 cases on `v1.0.0-rc1` as independent acceptance. No requirement, AC or date changes. Issue #122: the 6.3 owners match |
 
 ## 2. Overview
 
@@ -242,9 +243,9 @@ Status on 27 Nov (release PR #120, `v0.3.0-rc1`):
 | --- | --- | --- | --- | --- |
 | F-11 AC-140 | Overdue marker on request lists and detail; Custodian `/overdue` page (TEST-140) | Methipat Mansap | 6 Dec | F-11 API (done) |
 | F-10 | Reservations and expiry, AC-122 to AC-131 | Teerakarn Noiruksa | 3 Dec (before F-13, which needs it) | F-10 contract (done) |
-| F-13 | History per unit and per Borrower, AC-150 to AC-157 | Teerakarn Noiruksa | 6 Dec | F-10 for the expiry entries (F13-D5) |
+| F-13 | History per unit and per Borrower, AC-150 to AC-157 | Methipat Mansap (since v1.10) | 6 Dec | F-10 for the expiry entries (F13-D5) |
 | F-12 | Search and filter, AC-142 to AC-149 | Teerakarn Noiruksa | 10 Dec | F-10 for the available count (F-10 2.2) |
-| SR-03 | Measurement, regression suites, Sprint 3 E2E and UAT, release checklist, AC-164 to AC-171 | Teerakarn Noiruksa; UAT of F-10, F-12, F-13 by Methipat Mansap, of F-11, F-14 by Teerakarn Noiruksa (SR03-D6) | 12 Dec | F-10 to F-14 on `staging` |
+| SR-03 | Measurement, regression suites, Sprint 3 E2E and UAT, release checklist, AC-164 to AC-171 | Teerakarn Noiruksa: measurement and access and error regression (AC-164 to AC-169); Methipat Mansap (since v1.10): Sprint 3 E2E walkthrough and UAT pack (AC-170, AC-171 preparation). UAT of F-10 and F-12 by Methipat Mansap, of F-11, F-13 and F-14 by Teerakarn Noiruksa (SR03-D6); LECTRA re-tests the Lab 6 and Sprint 3 cases on `v1.0.0-rc1` | 12 Dec | F-10 to F-14 on `staging` |
 | `v1.0.0` | Release PR, deploy, post-deploy checks, tag; final report and video | Both | 13 Dec | Every row above |
 
 F-11 goes first because it is a real business rule, depends only on Sprint 2 features, and its one decision is already made (D-20). F-10 is the largest Sprint 3 change (it alters availability for every request), so it waits until its two questions are settled and Sprint 2 is stable.

@@ -5,7 +5,7 @@ import { useLoad } from "../api/useLoad";
 import { AsyncState } from "../components/AsyncState";
 import { PageHeader } from "../components/PageHeader";
 import { PickupNote } from "../components/PickupNote";
-import { StatusBadge } from "../components/StatusBadge";
+import { OverdueMarker, StatusBadge } from "../components/StatusBadge";
 import { formatDateTime } from "../format";
 
 export function MyRequestsPage() {
@@ -42,9 +42,12 @@ export function MyRequestsPage() {
                   {r.loanDays != null && ` · ${r.loanDays} day${r.loanDays === 1 ? "" : "s"}`}
                 </small>
               </div>
-              {/* F-10 (4.2): the pickup window under the badge. */}
+              {/* F-11 (4.2): the Overdue marker next to the badge; F-10 (4.2): the pickup window under it. */}
               <div className="kh-request-state">
-                <StatusBadge status={r.status} />
+                <span className="kh-badges">
+                  <StatusBadge status={r.status} />
+                  {r.overdue && <OverdueMarker />}
+                </span>
                 <PickupNote request={r} />
               </div>
             </Link>
