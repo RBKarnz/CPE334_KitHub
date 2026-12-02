@@ -78,7 +78,7 @@ export function AllRequestsPage() {
                       ))}
                     </td>
                     <td data-label="State" role="cell">
-                      {/* F-10 (4.2): the pickup window under the badge; F-11 (4.2): the Overdue marker beside it. */}
+                      {/* F-11 (4.3): the same marker as My requests; F-10 (4.3): the pickup window under it. */}
                       <div className="kh-request-state align-items-start">
                         <span className="kh-badges">
                           <StatusBadge status={r.status} />

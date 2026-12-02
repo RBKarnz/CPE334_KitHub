@@ -1,0 +1,286 @@
+# KitHub Sprint 3 UAT Cases (release candidate `v1.0.0-rc1`)
+
+| Field | Value |
+| --- | --- |
+| Product | KitHub, a web-based inventory and borrowing system |
+| Course | CPE 334, Final Delivery: independent acceptance of the final product |
+| Version | 1.0 |
+| Date | 2026-12-02 |
+| Authors | Methipat Mansap (67070501071), Teerakarn Noiruksa (67070501062), Section 1, team TH-037 "FREE ROBUX" |
+| Testers | Inside the team, by the student who did not build the feature (SR03-D6, plan v1.10): Methipat Mansap runs the F-10 and F-12 cases; Teerakarn Noiruksa runs the F-11, F-13 and F-14 cases. Partner team TH-051 "string a, b" (LECTRA) re-tests the Sprint 3 cases and the Lab 6 cases of section 5 as independent acceptance |
+| Scope | Sprint 3 contracts: [F-10](F-10-reservation-expiry.md), [F-11](F-11-overdue-limits.md), [F-12](F-12-search-filter.md), [F-13](F-13-history-views.md), [F-14](F-14-inventory-report.md), [SR-03](SR-03-hardening.md) 3.7; AC IDs from [features.md](../../features.md) section 6 |
+| Handoff | [uat-handoff.md](uat-handoff.md): URL, version under test, accounts, data rules and how to report findings |
+| Format | The columns and rules of the Lab 6 cases ([`docs/labs/lab-06/uat-cases.md`](../../labs/lab-06/uat-cases.md)), which stay unchanged as the Lab 6 record |
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 1.0 | 2026-12-02 | Methipat Mansap | First version (AC-171 preparation, #112): cases UAT3-01 to UAT3-10, one or more per Sprint 3 AC group; re-test list of the Lab 6 cases; recording template. Expected texts are taken from the contracts; they are checked against the release candidate before UAT starts (section 1) |
+
+## 1. How to use these cases
+
+- Run the cases on the URL and version named in [uat-handoff.md](uat-handoff.md). Every expected result can be checked on screen or in a JSON response; no explanation from us is needed.
+- Use desktop Chrome. Times are Asia/Bangkok (ICT) and look like "6 Nov 2026, 14:30". The first page load can take up to 30 s while Cloud Run starts.
+- `<URL>` below means `https://kithub-itgltxbgxa-as.a.run.app`.
+- The database is shared and not fresh. Request numbers come from the success messages: write them down when a step asks you to (P, Q, A, B, E, …). Available counts are read before and after, never assumed.
+- Passwords come through a private message. Never type them into a report, an Issue or a screenshot.
+- Record what you actually see, with the template in section 6. A step that cannot be run is **BLOCKED** with the reason, not a pass.
+- Before UAT starts, the team runs every case once on the candidate (dry run) and corrects any expected text that the merged contract changed. A correction gets a version row here; the tester never "fixes" an expected result during a run.
+
+## 2. Case index and run order
+
+| ID | Category | Feature and acceptance criteria | Tester (SR03-D6) | Depends on | Units it uses |
+| --- | --- | --- | --- | --- | --- |
+| UAT3-01 | **Normal domain journey** | F-12 AC-148; F-10 AC-124, AC-131; F-13 AC-156; F-14 AC-163 | Methipat Mansap | none | 1 ESP32 DevKitC |
+| UAT3-02 | Business rule: reservation | F-10 AC-124, AC-125, AC-126 (BR-01, BR-13) | Methipat Mansap | none | all Digital multimeter units reserved, then released |
+| UAT3-03 | State: expiry after 48 business hours | F-10 AC-123, AC-127, AC-128, AC-131 (FR-15, BR-13, D-22, D-23) | Methipat Mansap | request E approved at least two business days before | 1 HC-SR04 ultrasonic sensor (reserved, then released) |
+| UAT3-04 | Search and filter | F-12 AC-142 to AC-149 (FR-06) | Methipat Mansap | none | none |
+| UAT3-05 | **Normal journey**: overdue list | F-11 AC-132, AC-133, AC-140 (FR-22) | Teerakarn Noiruksa | the overdue Request #4 (section 3 of the handoff) | none |
+| UAT3-06 | **Business rule / boundary**: overdue block and 5-unit limit | F-11 AC-134, AC-136, AC-141 (BR-14, BR-15) | Teerakarn Noiruksa | Request #4 still overdue | none (creates request L) |
+| UAT3-07 | **State / history** | F-13 AC-152, AC-153, AC-155, AC-156, AC-157 (FR-27, FR-28, BR-16) | Teerakarn Noiruksa | P from UAT3-01 | none |
+| UAT3-08 | Inventory report | F-14 AC-158, AC-160, AC-163 (FR-29) | Teerakarn Noiruksa | none | none |
+| UAT3-09 | **Forbidden role / ownership** | F-11 AC-133, AC-140; F-13 AC-151, AC-154, AC-157; F-14 AC-162; SR-03 AC-166 to AC-168 (NFR-01, NFR-02, BR-05) | Teerakarn Noiruksa | P from UAT3-01 | none |
+| UAT3-10 | Persistence after a redeploy | NFR-06 on the Sprint 3 data | Methipat Mansap | P from UAT3-01; a redeploy between the first and the second session | none |
+
+Run order: **UAT3-04, UAT3-01, UAT3-02, UAT3-05, UAT3-06, UAT3-07, UAT3-08, UAT3-09, UAT3-03, UAT3-10**. UAT3-03 needs a request approved two business days earlier, so its preparation (step 0) is done at the start of the first session and the case is finished in a later one. One tester drives at a time so that requests do not collide.
+
+The four Lab 6 categories are covered: normal journey (UAT3-01, UAT3-05), business rule (UAT3-02, UAT3-06), forbidden role and ownership (UAT3-09), state, history and persistence (UAT3-03, UAT3-07, UAT3-10).
+
+## 3. Cases
+
+### UAT3-01 Normal journey: search, request, approve with a pickup deadline, check out, return, history
+
+| Field | Value |
+| --- | --- |
+| Reference | F-12 AC-148; F-10 AC-124, AC-131; F-13 AC-156; F-14 AC-163 (FR-06, FR-15, FR-17, FR-20, FR-28, FR-29) |
+| Purpose | The whole Sprint 3 borrowing cycle works end to end and each new screen shows its part |
+| Roles | Borrower (`borrower1`), Custodian (`custodian1`) |
+| Preconditions | ESP32 DevKitC shows at least 1 available; `borrower1` has no open ESP32 DevKitC request and no request marked "Overdue" |
+| Synthetic inputs | Search text `esp`; item type "ESP32 DevKitC", quantity 1, loan length 3 days |
+
+| Step | Action | Expected result |
+| --- | --- | --- |
+| 1 | Sign in as `borrower1`; on Catalog type `esp` in "Search item types" | Only item types whose name contains "esp" (any case) are listed, grouped by category; ESP32 DevKitC shows "N available". Write down N |
+| 2 | Open ESP32 DevKitC, press **Request**; quantity 1, loan length 3; **Submit** | "Request #P submitted." Write down P. The request is Pending |
+| 3 | Sign out; sign in as `custodian1`; open All requests, then #P; press **Approve** and confirm | "Request #P approved."; under the Approved badge "Pick up by D", where D is 48 hours after the approval counted on Monday to Friday (for example approved Fri 4 Dec 15:00 → "Pick up by 8 Dec 2026, 15:00") |
+| 4 | Open Catalog | ESP32 DevKitC shows N − 1 available: the approved request reserves its unit |
+| 5 | Open Ready for checkout, press **Check out** on #P, choose a unit; write its asset tag down as U; confirm | "Request #P checked out: U, due …"; the "Pick up by" line is gone; Catalog still shows N − 1 |
+| 6 | Open #P, press **Return all**, condition Good, confirm | "Request #P returned: 1 good."; Catalog shows N again |
+| 7 | Open Reports | The ESP32 DevKitC row counts U as Available again; "Generated …" shows the current time |
+| 8 | Sign out; sign in as `borrower1`; open **History** | "My history" lists these entries of "Request #P", newest first: "Request created", "Approved", "Checked out", "U (ESP32 DevKitC) lent", "U (ESP32 DevKitC) returned, good", "All units returned" (entries written at the same moment may appear in either order). By is "You" for the creation and "A Custodian" for the others |
+
+### UAT3-02 Business rule: approved requests reserve units
+
+| Field | Value |
+| --- | --- |
+| Reference | F-10 AC-124, AC-125, AC-126 (BR-01, BR-13, F10-D2, F10-D5) |
+| Purpose | Units of an approved request cannot be requested or approved for someone else; cancelling releases them |
+| Roles | Borrower (`borrower1`), Custodian (`custodian1`) |
+| Preconditions | Digital multimeter shows M available, 1 ≤ M ≤ 2 (if it shows 3, `borrower1` uses quantity 2 in step 1 and the counts below shift by one); `borrower1` has no open Digital multimeter request |
+| Synthetic inputs | Item type "Digital multimeter" (Instruments, at most 3 days) |
+
+| Step | Action | Expected result |
+| --- | --- | --- |
+| 1 | As `borrower1`, request Digital multimeter × M, loan length 3 | "Request #A submitted." Write down A |
+| 2 | As `custodian1`, approve #A | "Request #A approved."; "Pick up by …" |
+| 3 | Open Catalog | Digital multimeter: "None available" |
+| 4 | As `borrower1`, open New request and try Digital multimeter × 1 | The item type cannot be requested: it shows 0 available, or Submit gives the alert "Digital multimeter has no available units." Nothing is created |
+| 5 | As `borrower1`, open #A and press **Cancel request**, confirm | "Request #A cancelled." |
+| 6 | Open Catalog | Digital multimeter shows M available again |
+
+### UAT3-03 Expiry: an approved request not picked up within 48 business hours
+
+| Field | Value |
+| --- | --- |
+| Reference | F-10 AC-123, AC-127, AC-128, AC-131 (FR-15, BR-13, D-22, D-23) |
+| Purpose | An approved request whose window has ended reads as Expired with one System entry, and its unit is free again |
+| Roles | Borrower (`borrower1`), Custodian (`custodian1`) |
+| Preconditions | Step 0 done at least 48 hours on Monday to Friday before step 1 |
+| Synthetic inputs | Item type "HC-SR04 ultrasonic sensor", quantity 1, loan length 7 |
+
+| Step | Action | Expected result |
+| --- | --- | --- |
+| 0 | First session: as `borrower1`, request HC-SR04 ultrasonic sensor × 1; as `custodian1`, approve it. Write down E, the "Pick up by" time W and the HC-SR04 count H after the approval. Do not check it out | "Request #E approved."; "Pick up by W" |
+| 1 | After W: sign in as `borrower1`, open My requests | #E shows the **Expired** badge and "Not picked up by W" |
+| 2 | Open #E | Expired; "Not picked up by W"; no Cancel button |
+| 3 | Sign out; sign in as `custodian1`; open #E | The History table has exactly one expiry entry: time W, By "System", "Request APPROVED → EXPIRED" (the history table of the request detail, F-10 4.3). Reload the page: still one |
+| 4 | Open Ready for checkout | #E is not listed |
+| 5 | Open Catalog | HC-SR04 ultrasonic sensor shows H + 1 (the reservation is released), unless other activity changed it; compare with Reports |
+
+### UAT3-04 Search and filter the catalog
+
+| Field | Value |
+| --- | --- |
+| Reference | F-12 AC-142 to AC-149 (FR-06, F12-D1, F12-D6, F12-D8) |
+| Purpose | Search, category and "Available only" narrow the catalog together, survive a reload and can be cleared |
+| Role | Borrower (`borrower1`) |
+| Preconditions | Oscilloscope shows "None available" (its only unit is in maintenance) |
+| Synthetic inputs | Search texts `ARDUINO`, `sensor`, `%`, `zzz`; category "Sensors and modules"; the URL `<URL>/catalog?category=abc` |
+
+| Step | Action | Expected result |
+| --- | --- | --- |
+| 1 | Type `ARDUINO` in "Search item types" | Only Arduino Uno R3 (case is ignored) |
+| 2 | Clear the box; choose Category "Sensors and modules"; type `sensor` | HC-SR04 ultrasonic sensor and DHT22 temperature and humidity sensor only, under "Sensors and modules" |
+| 3 | Reload the page | The same two results; the box still says `sensor` and the category is still selected; the address bar has `q=sensor&category=…` |
+| 4 | Clear the box and the category; tick **Available only** | Oscilloscope is not listed; every listed item type shows at least "1 available" |
+| 5 | Type `%` | "No item types match these filters." with **Clear filters** (`%` is matched as a character, not as "anything") |
+| 6 | Type `zzz`, then press **Clear filters** | The box is empty, "All categories" is selected, "Available only" is unticked, the URL is `/catalog`, and the full catalog is back |
+| 7 | Open `<URL>/catalog?category=abc` | The full catalog; the Category control shows "All categories" (an invalid value is ignored) |
+| 8 | Filter `esp`, press **Request** on ESP32 DevKitC, then leave the form without submitting | The request form opens with ESP32 DevKitC: a filtered item type can still be requested |
+
+### UAT3-05 Overdue requests: marker and Custodian list
+
+| Field | Value |
+| --- | --- |
+| Reference | F-11 AC-132, AC-133, AC-140 (FR-22, F11-D8, F11-D9) |
+| Purpose | A request past its due date is marked "Overdue" for both roles and listed on the Custodian Overdue page |
+| Roles | Borrower (`borrower2`), Custodian (`custodian1`) |
+| Preconditions | Request #4 of `borrower2` is checked out and past its due date (handoff section 3) |
+| Synthetic inputs | Request #4 |
+
+| Step | Action | Expected result |
+| --- | --- | --- |
+| 1 | Sign in as `custodian1`; press **Overdue** in the navigation bar | Page "Overdue": a row for #4 with "Borrower Two (borrower2)", each unit not returned as asset tag and item type, its due date, and "n days overdue" (n whole days since the due date; "1 day overdue" for one) |
+| 2 | Check the order of the rows | Earliest due date first |
+| 3 | Open All requests | #4 shows **Checked out** and an **Overdue** marker; requests that are not overdue have no marker |
+| 4 | Open #4 | The due line reads "Due <date>, 17:00 · Overdue" |
+| 5 | Sign out; sign in as `borrower2`; open My requests, then #4 | The same Overdue marker and due line; the navigation bar has no Overdue link |
+
+### UAT3-06 Overdue block and the 5-unit limit
+
+| Field | Value |
+| --- | --- |
+| Reference | F-11 AC-134, AC-136, AC-141 (BR-14, BR-15, D-20, F11-D4, F11-D5) |
+| Purpose | An overdue Borrower cannot request; a Borrower can hold at most 5 units; the form keeps what was entered |
+| Roles | Borrower (`borrower2`), Borrower (`borrower1`) |
+| Preconditions | Request #4 of `borrower2` is overdue; `borrower1` holds H units (Checked out plus Pending and Approved quantities on My requests), H ≤ 3, and has no overdue request |
+| Synthetic inputs | `borrower2`: USB-A to USB-B cable × 1. `borrower1`: USB-A to USB-B cable × (6 − H) |
+
+| Step | Action | Expected result |
+| --- | --- | --- |
+| 1 | As `borrower2`, New request: USB-A to USB-B cable × 1, loan length 3, **Submit** | Alert "You cannot make a new request while Request #4 is overdue. Return every unit of it first."; the line and loan length stay as entered; nothing in My requests |
+| 2 | As `borrower1`, New request: USB-A to USB-B cable × (6 − H), **Submit** | Alert "You can hold at most 5 units. You hold H and asked for 6 − H." (the two numbers); the form keeps the line |
+| 3 | Change the quantity to 5 − H, **Submit** | "Request #L submitted." (exactly 5 is allowed). Write down L |
+| 4 | Cancel #L | "Request #L cancelled." |
+
+### UAT3-07 History of a Borrower and of a unit
+
+| Field | Value |
+| --- | --- |
+| Reference | F-13 AC-152, AC-153, AC-155, AC-156, AC-157 (FR-27, FR-28, BR-16, F13-D6, F13-D7) |
+| Purpose | A Custodian sees a Borrower's history and a unit's loans and history, in order and in plain sentences |
+| Role | Custodian (`custodian1`) |
+| Preconditions | P and U from UAT3-01 |
+| Synthetic inputs | Request P, unit U |
+
+| Step | Action | Expected result |
+| --- | --- | --- |
+| 1 | Open `<URL>/history` | "Open a Borrower's history from one of their requests." with a link to All requests |
+| 2 | Open #P and press the Borrower's name | "History of Borrower One (borrower1)"; the same entries as UAT3-01 step 8, with the actor's name in By ("Borrower One", "Custodian One") |
+| 3 | On #P, press the asset tag U | The unit page: U, ESP32 DevKitC and its state badge (Available) |
+| 4 | Read the Loans table | A row for Request #P with Borrower One, Checked out, Due, Returned and Condition "Good"; newest first |
+| 5 | Read the History table | Newest first: "On loan → Available", "Available → On loan", and the entries of the loan ("U (ESP32 DevKitC) returned, good", "… lent"), each with time and By |
+| 6 | Open Manage catalog, ESP32 DevKitC units, and press **History** on U | The same unit page |
+
+### UAT3-08 Inventory report
+
+| Field | Value |
+| --- | --- |
+| Reference | F-14 AC-158, AC-160, AC-163 (FR-29) |
+| Purpose | The report's counts match the units and loans, and it refreshes |
+| Role | Custodian (`custodian1`) |
+| Preconditions | none |
+| Synthetic inputs | Item type "Arduino Uno R3" |
+
+| Step | Action | Expected result |
+| --- | --- | --- |
+| 1 | Open Reports | One row per item type with Available (unit state), On loan, Maintenance, Retired, Total units, Active loans, Overdue requests; a bold **Total** row; "Generated <time>" |
+| 2 | Open Manage catalog, Arduino Uno R3 units; count the units per state | Equal to the Arduino Uno R3 row; Total units = the sum of the four states |
+| 3 | Check the Total row against the Overdue page | Overdue requests in the Total row equals the number of rows on the Overdue page |
+| 4 | Press **Refresh** | "Generated" shows the new time |
+
+### UAT3-09 Forbidden role and another Borrower's data
+
+| Field | Value |
+| --- | --- |
+| Reference | F-11 AC-133, AC-140; F-13 AC-151, AC-154, AC-157; F-14 AC-162; SR-03 AC-166 to AC-168 (NFR-01, NFR-02, BR-05) |
+| Purpose | The new Sprint 3 pages and endpoints refuse a signed-out user, the wrong role and another Borrower, and leak nothing |
+| Roles | none, Borrower (`borrower2`), Borrower (`borrower1`) |
+| Preconditions | P from UAT3-01 belongs to `borrower1`; U is its unit; write down U's unit number X from the address of the unit page in UAT3-07 step 3 |
+| Synthetic inputs | P, X |
+
+| Step | Action | Expected result |
+| --- | --- | --- |
+| 1 | Signed out, open `<URL>/api/history` and `<URL>/api/requests?overdue=true` | Each: JSON with `"code": "UNAUTHENTICATED"` (401); no data |
+| 2 | Sign in as `borrower2`; open `<URL>/overdue`, `<URL>/reports/inventory`, `<URL>/units/X/history` | Each: the Forbidden page "You do not have permission to do this." |
+| 3 | Open `<URL>/api/reports/inventory` and `<URL>/api/units/X/history` | Each: JSON 403 with `"code": "FORBIDDEN"` |
+| 4 | Open `<URL>/api/history?borrowerId=3` | JSON 400 with `"code": "VALIDATION_FAILED"` naming `borrowerId`; no entry |
+| 5 | Open **History** | Only `borrower2`'s own requests; Request #P does not appear |
+| 6 | Open `<URL>/api/requests?overdue=true` | Only `borrower2`'s own overdue requests (#4); no request of `borrower1` |
+| 7 | Open `<URL>/requests/P` | "Request not found."; nothing of P is shown |
+
+### UAT3-10 The Sprint 3 data is still there after a redeploy
+
+| Field | Value |
+| --- | --- |
+| Reference | NFR-06 (data survives restart and redeploy), on the Sprint 3 records |
+| Purpose | Reservations, history and overdue status do not depend on the running revision |
+| Roles | Borrower (`borrower1`), Custodian (`custodian1`) |
+| Preconditions | UAT3-01 done in an earlier session; at least one deploy since then (the handoff announces it) |
+| Synthetic inputs | P, U |
+
+| Step | Action | Expected result |
+| --- | --- | --- |
+| 1 | Record the revision now running (handoff section 1 or the announcement) | A revision newer than the one of UAT3-01 |
+| 2 | As `borrower1`, open History | The entries of #P from UAT3-01 step 8, unchanged |
+| 3 | As `custodian1`, open the unit page of U and the Overdue page | U's loan of #P and its history are unchanged; #4 is still listed |
+
+## 4. Coverage of the Sprint 3 AC groups
+
+| AC group | Cases |
+| --- | --- |
+| F-10 reservation and expiry, AC-122 to AC-131 | UAT3-01, UAT3-02, UAT3-03 (AC-122 window rule through the "Pick up by" time; AC-129, AC-130 concurrency are covered by automated tests only) |
+| F-11 overdue and limits, AC-132 to AC-141 | UAT3-05, UAT3-06, UAT3-09 (AC-139 concurrency: automated tests only) |
+| F-12 search and filter, AC-142 to AC-149 | UAT3-01, UAT3-04 |
+| F-13 history views, AC-150 to AC-157 | UAT3-01, UAT3-07, UAT3-09, UAT3-10 |
+| F-14 inventory report, AC-158 to AC-163 | UAT3-01, UAT3-08, UAT3-09 |
+| SR-03 access, AC-166 to AC-168 | UAT3-09 |
+
+## 5. Lab 6 cases to re-test on `v1.0.0-rc1`
+
+The Lab 6 cases ([`docs/labs/lab-06/uat-cases.md`](../../labs/lab-06/uat-cases.md)) were written for `v0.1.0`. They are re-run as written, with the differences below, which come from Sprint 2 and Sprint 3 changes that the testers should expect. A difference listed here is not a finding; anything else that differs is.
+
+| Lab 6 case | Re-test | What changed since `v0.1.0` and what to expect instead |
+| --- | --- | --- |
+| UAT-06 Sign-in rejection and sign-out | As written | Nothing changed |
+| UAT-01 Normal journey | With changes | Step 3: **Request** opens the request form (F-04); choose quantity 1 and a loan length, then **Submit**. Step 6: the Custodian lands on **Ready for checkout** (F-07), which lists only Approved requests: first open All requests, open #R and **Approve** it (F-06); "Pick up by …" appears (F-10). Step 10: the count drops by one already at approval (reservation, F-10), not at checkout. Step 11: the due date is 17:00 on a business day after the loan length (D-21, #71), not checkout time + 14 days |
+| UAT-02 Business rules | As written, with the request form | Step 2 and 3 go through the request form. The duplicate alert text is unchanged. `borrower2` must not be overdue (Request #4 blocks `borrower2`, UAT3-06), so run it as `borrower1` |
+| UAT-03 Forbidden role and ownership | With changes | Step 2: `<URL>/pending` is now **Ready for checkout**; the Forbidden page is the same. Step 7: the checkout call is still `403`. Step 9: the create body needs `loanDays` (F-04), but a Custodian still gets `403` before the body is checked. Use requests of `borrower1` for R and S if `borrower2` is blocked |
+| UAT-04 One checkout only, state kept | With changes | S must be **approved** first (F-07 checks out only Approved requests). Step 3: the second Custodian's dialog shows "Request #S cannot be checked out because it is CHECKED_OUT, not APPROVED." Step 7 (persistence) is the same and is also covered by UAT3-10 |
+| UAT-05 Instruments have a 3-day loan | With changes | The Borrower chooses the loan length in the form: at most 3 days for Instruments (a longer one shows "At most 3 days" and Submit is disabled). The due date is 17:00 ICT on a business day (D-21, #71), not checkout time + 3 days: it must equal the due-date preview in the checkout dialog |
+
+## 6. Recording template
+
+One row per case run. Write what the screen showed, not the expected text. A Sprint 3 finding is classified with the SR-03 3.7 severities: **High** (a rule or access is wrong, or data is lost), **Medium** (a wrong result with a workaround), **Low** (wording or layout).
+
+| Case ID | Tester | Date and time (ICT) | Tested version (tag, commit, revision) | Inputs used (P, U, N, M, A, E, W, H, L, X) | Actual result | Result (PASS / FAIL / BLOCKED) | Evidence ID | Issue |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| UAT3-04 |  |  |  |  |  |  |  |  |
+| UAT3-01 |  |  |  |  |  |  |  |  |
+| UAT3-02 |  |  |  |  |  |  |  |  |
+| UAT3-05 |  |  |  |  |  |  |  |  |
+| UAT3-06 |  |  |  |  |  |  |  |  |
+| UAT3-07 |  |  |  |  |  |  |  |  |
+| UAT3-08 |  |  |  |  |  |  |  |  |
+| UAT3-09 |  |  |  |  |  |  |  |  |
+| UAT3-03 |  |  |  |  |  |  |  |  |
+| UAT3-10 |  |  |  |  |  |  |  |  |
+| UAT-06 (re-test) |  |  |  |  |  |  |  |  |
+| UAT-01 (re-test) |  |  |  |  |  |  |  |  |
+| UAT-02 (re-test) |  |  |  |  |  |  |  |  |
+| UAT-03 (re-test) |  |  |  |  |  |  |  |  |
+| UAT-04 (re-test) |  |  |  |  |  |  |  |  |
+| UAT-05 (re-test) |  |  |  |  |  |  |  |  |
+
+For a rejected operation (UAT3-02 step 4, UAT3-06 steps 1 and 2, UAT3-09), keep two pieces of evidence: the rejection, and the protected record afterwards showing that it did not change.
