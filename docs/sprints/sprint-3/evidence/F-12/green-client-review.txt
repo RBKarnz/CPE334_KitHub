@@ -1,0 +1,219 @@
+$ cd client && npx tsc --noEmit -p . && npx vitest run && npm run build   (commit 18f5df3)
+typecheck: clean
+
+ RUN  v2.1.9 E:/CPE334_KitHub/client
+
+stderr | tests/catalog.test.tsx > TEST-17 (AC-17): catalog loading, empty and error states > TEST-17: shows Loading… until the slow response arrives
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/PendingRequestsPage.test.tsx > TEST-25 (AC-25): Ready for checkout states > TEST-25 (a): shows Loading… until the first response
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/my-requests.test.tsx > TEST-17 (AC-17): My requests loading, empty and error states > TEST-17: shows Loading…, then each request with its line, state and Bangkok time
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/ReturnDialog.test.tsx > TEST-109 (AC-109): return controls on the request detail > TEST-109: a Borrower sees no return control
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/CheckoutDialog.test.tsx > TEST-49 (AC-49): checkout dialog > TEST-49 (a): lists the AVAILABLE units of the line's item type; confirm is disabled until one is chosen
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/request-decision.test.tsx > TEST-89 (AC-89): approve and reject on the request detail > TEST-89 (a): a PENDING request shows Approve and Reject to a Custodian, with the loan length and history
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/PendingRequestsPage.test.tsx (5 tests) 203ms
+ ✓ tests/catalog.test.tsx (7 tests) 242ms
+stderr | tests/App.test.tsx > F-01 UI > a first visit with no session opens the sign-in page with no message
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/request-edit-cancel.test.tsx > TEST-79 (AC-79): Edit and Cancel on the Borrower's request > TEST-79 (a): the Borrower's PENDING request shows the right controls
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/expiry.test.tsx > TEST-131 (AC-131) (a): Borrower My requests and request detail > TEST-131 (a): My requests shows Pick up by for APPROVED and Not picked up by with Expired for EXPIRED
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/my-requests.test.tsx (9 tests) 275ms
+stderr | tests/LoansPage.test.tsx > TEST-101 (AC-101) (d): loans pages > TEST-101 (d): My loans shows Loading… first, then the rows with item type, asset tag, request and dates
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/overdue.test.tsx > TEST-140 (AC-140): Overdue marker and Overdue page > TEST-140 (a): My requests marks only the overdue request
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/AllRequestsPage.test.tsx > TEST-88 (AC-88): All requests page > TEST-88 (a): shows Loading… while the list loads
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/ManageCatalogPage.test.tsx > TEST-121 (AC-121): Manage catalog page > TEST-121 (a): Loading…, then the empty text
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/ItemTypePage.test.tsx > TEST-63 (AC-63): item type detail > TEST-63 (a), (b): Loading…, then the name, category, description, limits, count and the Request link
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/inventory-report.test.tsx > TEST-163 (AC-163): Reports page > TEST-163 (a): rows, a bold totals row and Generated time; a Reports link
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/catalog-search.test.tsx > TEST-148 (AC-148): search, category and available only > TEST-148 (a) to (c): each control narrows the list, calls the API once and goes into the URL
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/NewRequestPage.test.tsx > TEST-71 (AC-71): new request form > TEST-71 (a): ?itemTypeId=3 starts with Arduino × 1, loan length 14, quantities 1 to 2
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/ManageUnitsPage.test.tsx > TEST-121 (AC-121): units of an item type > TEST-121 (e): Loading…, then the header and every unit with its state; actions only where allowed
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/ReturnDialog.test.tsx (4 tests) 372ms
+ ✓ tests/request-decision.test.tsx (7 tests) 483ms
+ ✓ tests/LoansPage.test.tsx (4 tests) 370ms
+ ✓ tests/ItemTypePage.test.tsx (5 tests) 363ms
+ ✓ tests/inventory-report.test.tsx (6 tests) 427ms
+ ✓ tests/AllRequestsPage.test.tsx (6 tests) 481ms
+ ✓ tests/App.test.tsx (10 tests) 500ms
+ ✓ tests/CheckoutDialog.test.tsx (15 tests) 789ms
+ ✓ tests/overdue.test.tsx (9 tests) 579ms
+ ✓ tests/expiry.test.tsx (7 tests) 595ms
+ ✓ tests/request-edit-cancel.test.tsx (11 tests) 651ms
+ ✓ tests/ManageUnitsPage.test.tsx (7 tests) 669ms
+   ✓ TEST-121 (AC-121): units of an item type > TEST-121 (e): Loading…, then the header and every unit with its state; actions only where allowed 307ms
+ ✓ tests/ManageCatalogPage.test.tsx (9 tests) 680ms
+stderr | tests/catalog-search.test.tsx > TEST-148 (AC-148): search, category and available only > TEST-148 (f): a category or Available only chosen within 300 ms of typing is kept when the search timer fires
+Warning: An update to CatalogPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at CatalogPage (E:\CPE334_KitHub\client\src\pages\CatalogPage.tsx:36:42)
+    at RenderedRoute (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:535:7)
+    at Outlet (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1182:28)
+    at RequireAuth (E:\CPE334_KitHub\client\src\auth\guards.tsx:24:24)
+    at SignedInLayout
+    at RenderedRoute (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:535:7)
+    at Routes (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1269:7)
+    at AppRoutes (E:\CPE334_KitHub\client\src\App.tsx:84:42)
+    at AuthProvider (E:\CPE334_KitHub\client\src\auth\AuthProvider.tsx:25:25)
+    at App
+    at Router (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1203:17)
+    at MemoryRouter (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1097:7)
+Warning: An update to CatalogPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at CatalogPage (E:\CPE334_KitHub\client\src\pages\CatalogPage.tsx:36:42)
+    at RenderedRoute (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:535:7)
+    at Outlet (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1182:28)
+    at RequireAuth (E:\CPE334_KitHub\client\src\auth\guards.tsx:24:24)
+    at SignedInLayout
+    at RenderedRoute (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:535:7)
+    at Routes (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1269:7)
+    at AppRoutes (E:\CPE334_KitHub\client\src\App.tsx:84:42)
+    at AuthProvider (E:\CPE334_KitHub\client\src\auth\AuthProvider.tsx:25:25)
+    at App
+    at Router (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1203:17)
+    at MemoryRouter (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1097:7)
+
+ ✓ tests/NewRequestPage.test.tsx (8 tests) 866ms
+stderr | tests/catalog-search.test.tsx > TEST-148 (AC-148): search, category and available only > TEST-148 (f): a category or Available only chosen within 300 ms of typing is kept when the search timer fires
+Warning: An update to CatalogPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at CatalogPage (E:\CPE334_KitHub\client\src\pages\CatalogPage.tsx:36:42)
+    at RenderedRoute (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:535:7)
+    at Outlet (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1182:28)
+    at RequireAuth (E:\CPE334_KitHub\client\src\auth\guards.tsx:24:24)
+    at SignedInLayout
+    at RenderedRoute (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:535:7)
+    at Routes (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1269:7)
+    at AppRoutes (E:\CPE334_KitHub\client\src\App.tsx:84:42)
+    at AuthProvider (E:\CPE334_KitHub\client\src\auth\AuthProvider.tsx:25:25)
+    at App
+    at Router (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1203:17)
+    at MemoryRouter (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1097:7)
+Warning: An update to CatalogPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at CatalogPage (E:\CPE334_KitHub\client\src\pages\CatalogPage.tsx:36:42)
+    at RenderedRoute (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:535:7)
+    at Outlet (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1182:28)
+    at RequireAuth (E:\CPE334_KitHub\client\src\auth\guards.tsx:24:24)
+    at SignedInLayout
+    at RenderedRoute (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:535:7)
+    at Routes (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1269:7)
+    at AppRoutes (E:\CPE334_KitHub\client\src\App.tsx:84:42)
+    at AuthProvider (E:\CPE334_KitHub\client\src\auth\AuthProvider.tsx:25:25)
+    at App
+    at Router (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1203:17)
+    at MemoryRouter (E:\CPE334_KitHub\client\node_modules\react-router\dist\umd\react-router.development.js:1097:7)
+
+ ✓ tests/catalog-search.test.tsx (10 tests) 1665ms
+   ✓ TEST-148 (AC-148): search, category and available only > TEST-148 (a) to (c): each control narrows the list, calls the API once and goes into the URL 572ms
+   ✓ TEST-148 (AC-148): search, category and available only > TEST-148 (f): a category or Available only chosen within 300 ms of typing is kept when the search timer fires 867ms
+
+ Test Files  18 passed (18)
+      Tests  139 passed (139)
+   Start at  22:43:48
+   Duration  3.86s (transform 1.39s, setup 6.08s, collect 7.19s, tests 10.21s, environment 17.33s, prepare 2.74s)
+
+
+> kithub-client@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v6.4.5 building for production...
+transforming...
+✓ 81 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                             0.52 kB │ gzip:  0.32 kB
+dist/assets/chakra-petch-latin-400-normal-SafcrIr2.woff2    9.76 kB
+dist/assets/chakra-petch-latin-700-normal-CnDBPjkL.woff2    9.90 kB
+dist/assets/chakra-petch-latin-500-normal-BR1ody1F.woff2    9.96 kB
+dist/assets/chakra-petch-latin-600-normal-DVQm9bgb.woff2    9.97 kB
+dist/assets/chakra-petch-latin-400-normal-D7EtbySE.woff    13.16 kB
+dist/assets/chakra-petch-latin-700-normal-D1s_c2du.woff    13.33 kB
+dist/assets/chakra-petch-latin-500-normal-CnUQnZ4D.woff    13.41 kB
+dist/assets/chakra-petch-latin-600-normal-DQKfcdKo.woff    13.43 kB
+dist/assets/bootstrap-icons-DJdhg9lH.woff2                134.01 kB
+dist/assets/bootstrap-icons-BHUGvtHM.woff                 180.29 kB
+dist/assets/index-DN_iH-sx.css                            326.70 kB │ gzip: 48.63 kB
+dist/assets/index-CsHtNvjr.js                             240.30 kB │ gzip: 72.34 kB
+✓ built in 735ms
