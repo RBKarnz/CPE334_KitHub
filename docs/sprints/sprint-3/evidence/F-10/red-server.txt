@@ -1,0 +1,401 @@
+# RED, server: typecheck and whole suite on the pre-change code (local)
+Commit: e6ef5f9fd416a2468309c5aa5bc4de4fb5c9ed0d test(#107): F-10 reservation and expiry, TEST-122 to TEST-131 (RED)
+Started: 2026-12-02T12:27:07Z | Node v24.14.0 | PostgreSQL 16 (docker container kithub-pg, database kithub_test)
+Commands: cd server && npm run typecheck && npm test
+
+
+> kithub-server@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit code: 0
+
+> kithub-server@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 E:/CPE334_KitHub/server
+
+ ✓ tests/api/checkout.test.ts (26 tests) 2383ms
+ ✓ tests/api/requests-multi.test.ts (32 tests) 2889ms
+ ✓ tests/api/requests-decide.test.ts (19 tests) 1655ms
+ ✓ tests/api/checkout-multi.test.ts (22 tests) 1969ms
+ ✓ tests/api/returns.test.ts (8 tests) 970ms
+ ✓ tests/api/borrow-limits.test.ts (11 tests) 1493ms
+ ✓ tests/api/catalog-manage.test.ts (14 tests) 1123ms
+ ✓ tests/api/units-manage.test.ts (10 tests) 906ms
+ ✓ tests/api/inventory-report.test.ts (5 tests) 841ms
+ ✓ tests/api/requests-edit.test.ts (12 tests) 1284ms
+ ❯ tests/api/expiry.test.ts (4 tests | 4 failed) 556ms
+   × TEST-123 (AC-123): an APPROVED request expires on read at its window end, once > TEST-123 (a) to (c): APPROVED 1 ms before the end, EXPIRED at it for both roles, one System entry 225ms
+     → expected undefined to be '2026-12-08T08:00:00.000Z' // Object.is equality
+   × TEST-123 (AC-123): an APPROVED request expires on read at its window end, once > TEST-123: pickupBy is null for a PENDING request 61ms
+     → expected { id: 1, status: 'PENDING', …(8) } to have property "pickupBy" with value null
+   × TEST-127 (AC-127): checkout of a request whose window has ended > TEST-127 (a) to (c): 1 ms before the end succeeds; at the end 409 REQUEST_EXPIRED, nothing changes 162ms
+     → expected 201 to be 409 // Object.is equality
+   × TEST-128 (AC-128): cancel and reject after the window end > TEST-128 (a) to (c): cancel and reject give 409 INVALID_STATE naming EXPIRED; approving another request works 107ms
+     → expected 200 to be 409 // Object.is equality
+ ✓ tests/api/requests-create.test.ts (19 tests) 1639ms
+ ❯ tests/api/reservations.test.ts (4 tests | 4 failed) 579ms
+   × TEST-124 (AC-124): availableCount subtracts the quantities of APPROVED requests > TEST-124 (a) to (e): PENDING reserves nothing; approve reserves; cancel, checkout and expiry release 235ms
+     → expected [ 3, 3 ] to deeply equal [ 2, 2 ]
+   × TEST-124 (AC-124): availableCount subtracts the quantities of APPROVED requests > TEST-124: the count is never below 0 when a reserved unit leaves AVAILABLE (F10-D2) 104ms
+     → expected [ 1, 1 ] to deeply equal [ +0, +0 ]
+   × TEST-125 (AC-125): create and edit count reservations; an expired request no longer blocks > TEST-125 (a) to (d): 409 while R2 reserves both units; after R2's window end, create works and BR-04, BR-14 ignore R2 137ms
+     → expected 201 to be 409 // Object.is equality
+   × TEST-126 (AC-126): approval counts the other APPROVED requests' reservations > TEST-126 (a), (b): 409 ITEM_TYPE_UNAVAILABLE naming the short line, request stays PENDING; a request that fits is approved 102ms
+     → expected 200 to be 409 // Object.is equality
+ ✓ tests/api/seed.test.ts (8 tests) 1564ms
+ ✓ tests/api/auth.test.ts (14 tests) 932ms
+ ✓ tests/api/requests-access.test.ts (10 tests) 841ms
+ ✓ tests/api/schema.test.ts (6 tests) 139ms
+ ✓ tests/api/checkout-concurrency.test.ts (3 tests) 1349ms
+   ✓ TEST-22 (AC-22): two checkouts of the same unit > TEST-22 (a): two simultaneous checkouts of one unit for two requests create one loan, 5 rounds 685ms
+   ✓ TEST-47 (AC-47): two checkouts of the same request > TEST-47: two simultaneous checkouts of one request with two units create one loan, 5 rounds 590ms
+ ✓ tests/api/requests-edit-concurrency.test.ts (5 tests) 2482ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (a): two cancels: one 200, one 409; one cancel entry, 5 rounds 534ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (b): an edit and a cancel: CANCELLED; either both succeed with loanDays 7, or the edit gets 409, 5 rounds 530ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (c): an edit and an approval: APPROVED; either both succeed (loanDays 7) or the edit gets 409, 5 rounds 520ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (d): a cancel and a rejection: exactly one succeeds; one state entry, 5 rounds 436ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (e): a cancel and an approval: the request ends CANCELLED, 5 rounds 460ms
+ ✓ tests/unit/error-handler.test.ts (7 tests) 60ms
+ ✓ tests/api/checkout-history.test.ts (5 tests) 573ms
+ ✓ tests/api/requests-cancel.test.ts (7 tests) 752ms
+ ✓ tests/api/overdue.test.ts (3 tests) 532ms
+ ✓ tests/api/loans.test.ts (4 tests) 599ms
+ ✓ tests/unit/config.test.ts (10 tests) 7ms
+ ✓ tests/api/due-date-preview.test.ts (5 tests) 493ms
+ ✓ tests/api/units-manage-concurrency.test.ts (4 tests) 1943ms
+   ✓ TEST-119 (AC-119): concurrent catalog management > TEST-119 (a): a retire and a checkout of the same AVAILABLE unit: exactly one wins, 5 rounds 613ms
+   ✓ TEST-119 (AC-119): concurrent catalog management > TEST-119 (b): two adds of KH-SRV-0009 to two item types: one 201, one 409 ASSET_TAG_TAKEN, 5 rounds 563ms
+   ✓ TEST-119 (AC-119): concurrent catalog management > TEST-119 (c) two creates named Robotics: one 201, one 409 NAME_TAKEN, 5 rounds 424ms
+   ✓ TEST-119 (AC-119): concurrent catalog management > TEST-119 (d) Robotics and robotics: one 201, one 409 NAME_TAKEN, 5 rounds 342ms
+ ✓ tests/api/requests-read.test.ts (6 tests) 713ms
+ ✓ tests/unit/request-rules.test.ts (8 tests) 3ms
+ ❯ tests/api/expiry-concurrency.test.ts (2 tests | 2 failed) 272ms
+   × TEST-129 (AC-129): two simultaneous reads expire a request once > TEST-129: Borrower detail and Custodian list at the window end → both EXPIRED, one entry, 5 rounds 176ms
+     → round 0: expected 'APPROVED' to be 'EXPIRED' // Object.is equality
+   × TEST-130 (AC-130): two simultaneous approvals cannot over-reserve > TEST-130: 3 units, two PENDING requests of 2 → one 200 and one 409 ITEM_TYPE_UNAVAILABLE, 5 rounds 95ms
+     → round 0: expected [ 200, 200 ] to deeply equal [ 200, 409 ]
+ ✓ tests/api/checkout-access.test.ts (8 tests) 749ms
+ ✓ tests/api/returns-concurrency.test.ts (3 tests) 1668ms
+   ✓ TEST-108 (AC-108): concurrent returns > TEST-108 (a): two return-all calls give one 200 and one 409; each loan returned once, 5 rounds 646ms
+   ✓ TEST-108 (AC-108): concurrent returns > TEST-108 (b): early returns of L1 and L2 at once both succeed; exactly one ends the request, 5 rounds 561ms
+   ✓ TEST-108 (AC-108): concurrent returns > TEST-108 (c): a return-all and an early return of L1 at once: one 200, one 409 (never 400), 5 rounds 460ms
+ ✓ tests/api/errors.test.ts (9 tests) 67ms
+ ✓ tests/api/units.test.ts (6 tests) 512ms
+ ✓ tests/unit/due-date.test.ts (18 tests) 4ms
+ ✓ tests/api/item-types.test.ts (5 tests) 449ms
+ ✓ tests/api/catalog.test.ts (2 tests) 290ms
+ ✓ tests/api/catalog-manage-access.test.ts (2 tests) 309ms
+ ✓ tests/api/requests-decide-concurrency.test.ts (2 tests) 992ms
+   ✓ TEST-86 (AC-86): simultaneous decisions > TEST-86 (a): approve and approve give one 200 and one 409, 5 rounds 584ms
+   ✓ TEST-86 (AC-86): simultaneous decisions > TEST-86 (b): approve and reject give one 200 and one 409; the reason is set only when reject won, 5 rounds 408ms
+ ✓ tests/api/requests-concurrency.test.ts (2 tests) 1761ms
+   ✓ TEST-37 (AC-37): concurrent duplicate creates > TEST-37: two parallel creates store one request, 20 runs 1393ms
+   ✓ TEST-69 (d) (AC-69): concurrent multi-line creates that share an item type > TEST-69 (d): Arduino + HC-SR04 and HC-SR04 + ESP32 at once: one 201, one 409; one request and one entry, 5 rounds 368ms
+ ✓ tests/api/pending-requests.test.ts (1 test) 177ms
+ ✓ tests/unit/transitions.test.ts (32 tests) 5ms
+ ✓ tests/api/persistence.test.ts (1 test) 237ms
+ ✓ tests/api/checkout-multi-concurrency.test.ts (1 test) 611ms
+   ✓ TEST-96 (AC-96): two checkouts that share units > TEST-96: one 201 and one 409 UNIT_NOT_AVAILABLE; the loser stays APPROVED with no loan; 5 rounds 611ms
+ ✓ tests/unit/overdue.test.ts (16 tests) 4ms
+ ❯ tests/unit/pickup-window.test.ts (11 tests | 10 failed) 10ms
+   × TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: the window is 48 hours (F10-D8) 4ms
+     → expected undefined to be 48 // Object.is equality
+   × TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Mon 30 Nov 10:00 → window end as in 3.4 2ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Mon 30 Nov 23:00 (D-22 example) → window end as in 3.4 0ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Wed 2 Dec 00:00 → window end as in 3.4 0ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Thu 3 Dec 10:00 (weekend inside the window) → window end as in 3.4 0ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Fri 4 Dec 15:00 (D-22 example) → window end as in 3.4 0ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Fri 4 Dec 23:30 → window end as in 3.4 0ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Sat 5 Dec 10:00 (counts from Mon 00:00) → window end as in 3.4 0ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Sun 6 Dec 23:59 → window end as in 3.4 0ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: row 5, isPickupWindowEnded is false 1 ms before the end and true at the end 0ms
+     → expected 'undefined' to be 'function' // Object.is equality
+ ✓ tests/api/requests-decide-access.test.ts (4 tests) 336ms
+ ✓ tests/api/borrow-limits-concurrency.test.ts (1 test) 681ms
+   ✓ TEST-139 (AC-139): the limit holds under concurrency > TEST-139: 3 held + 2 + 2 at once → one 201 and one 409 BORROW_LIMIT, 5 rounds 681ms
+stderr | tests/api/health.test.ts > GET /api/ready (SDS 6.7) > returns 503 NOT_READY when the database cannot be reached
+{"time":"2026-12-02T12:28:17.028Z","level":"error","requestId":"35a41905-4add-4ef2-bd6a-b44eb3dada94","path":"/api/ready","error":"PrismaClientInitializationError","message":"\nInvalid `prisma.$queryRaw()` invocation:\n\n\nCan't reach database server at `127.0.0.1:1`\n\nPlease make sure your database server is running at `127.0.0.1:1`."}
+
+ ✓ tests/api/health.test.ts (4 tests) 2065ms
+   ✓ GET /api/ready (SDS 6.7) > returns 503 NOT_READY when the database cannot be reached 2011ms
+ ✓ tests/api/returns-access.test.ts (1 test) 168ms
+ ✓ tests/api/requests-history.test.ts (1 test) 177ms
+ ✓ tests/unit/checkout-errors.test.ts (3 tests) 2ms
+ ✓ tests/unit/test-db-guard.test.ts (4 tests) 2ms
+ ✓ tests/unit/password.test.ts (2 tests) 874ms
+   ✓ TEST-07 (AC-07): salted adaptive password hashes > TEST-07 (a): cost 12 hashes differ from the plain text and from each other 872ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api/expiry-concurrency.test.ts > TEST-129 (AC-129): two simultaneous reads expire a request once > TEST-129: Borrower detail and Custodian list at the window end → both EXPIRED, one entry, 5 rounds
+AssertionError: round 0: expected 'APPROVED' to be 'EXPIRED' // Object.is equality
+
+Expected: "EXPIRED"
+Received: "APPROVED"
+
+ ❯ tests/api/expiry-concurrency.test.ts:31:52
+     29|       const [detail, list] = await Promise.all([getAs(app, b1, `/api/r…
+     30|       expect([detail.status, list.status], `round ${round}`).toEqual([…
+     31|       expect(detail.body.status, `round ${round}`).toBe("EXPIRED");
+       |                                                    ^
+     32|       expect(list.body.items.find((i: { id: number }) => i.id === r.id…
+     33|       expect(await expiryEntries(prisma, r.id), `round ${round}`).toHa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  tests/api/expiry-concurrency.test.ts > TEST-130 (AC-130): two simultaneous approvals cannot over-reserve > TEST-130: 3 units, two PENDING requests of 2 → one 200 and one 409 ITEM_TYPE_UNAVAILABLE, 5 rounds
+AssertionError: round 0: expected [ 200, 200 ] to deeply equal [ 200, 409 ]
+
+- Expected
++ Received
+
+  Array [
+    200,
+-   409,
++   200,
+  ]
+
+ ❯ tests/api/expiry-concurrency.test.ts:56:69
+     54|         postDecision(app, c2, r2.id, "approve", {}),
+     55|       ]);
+     56|       expect(results.map((r) => r.status).sort(), `round ${round}`).to…
+       |                                                                     ^
+     57|       expect(results.find((r) => r.status === 409)!.body.error.code, `…
+     58|       expect(await availableCounts(app, c1, a.id), `round ${round}`).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  tests/api/expiry.test.ts > TEST-123 (AC-123): an APPROVED request expires on read at its window end, once > TEST-123 (a) to (c): APPROVED 1 ms before the end, EXPIRED at it for both roles, one System entry
+AssertionError: expected undefined to be '2026-12-08T08:00:00.000Z' // Object.is equality
+
+- Expected: 
+"2026-12-08T08:00:00.000Z"
+
++ Received: 
+undefined
+
+ ❯ tests/api/expiry.test.ts:39:37
+     37|     expect(ownDetail.status).toBe(200);
+     38|     expect(ownDetail.body.status).toBe("APPROVED");
+     39|     expect(ownDetail.body.pickupBy).toBe(END);
+       |                                     ^
+     40|     const ownList = await getAs(app, b1, "/api/requests");
+     41|     expect(ownList.body.items.find((i: { id: number }) => i.id === r.i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  tests/api/expiry.test.ts > TEST-123 (AC-123): an APPROVED request expires on read at its window end, once > TEST-123: pickupBy is null for a PENDING request
+AssertionError: expected { id: 1, status: 'PENDING', …(8) } to have property "pickupBy" with value null
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ tests/api/expiry.test.ts:94:22
+     92|     const res = await getAs(app, await signIn(app, "borrower1"), `/api…
+     93|     expect(res.status).toBe(200);
+     94|     expect(res.body).toHaveProperty("pickupBy", null);
+       |                      ^
+     95|   });
+     96| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  tests/api/expiry.test.ts > TEST-127 (AC-127): checkout of a request whose window has ended > TEST-127 (a) to (c): 1 ms before the end succeeds; at the end 409 REQUEST_EXPIRED, nothing changes
+AssertionError: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ ❯ tests/api/expiry.test.ts:121:24
+    119|     const before = await snapshotCheckoutState(prisma);
+    120|     const res = await postCheckout(app, c1, r.id, unitsFor(r.lines[0].…
+    121|     expect(res.status).toBe(409);
+       |                        ^
+    122|     expect(res.body.error.code).toBe("REQUEST_EXPIRED");
+    123|     expect(res.body.error.message).toBe(expiredMessage(r.id));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  tests/api/expiry.test.ts > TEST-128 (AC-128): cancel and reject after the window end > TEST-128 (a) to (c): cancel and reject give 409 INVALID_STATE naming EXPIRED; approving another request works
+AssertionError: expected 200 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 200
+
+ ❯ tests/api/expiry.test.ts:156:27
+    154|     const before = await snapshotRequestState(prisma);
+    155|     const cancel = await postCancel(app, b1, r.id);
+    156|     expect(cancel.status).toBe(409);
+       |                           ^
+    157|     expect(cancel.body.error.code).toBe("INVALID_STATE");
+    158|     expect(cancel.body.error.message).toBe(`Request #${r.id} cannot be…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  tests/api/reservations.test.ts > TEST-124 (AC-124): availableCount subtracts the quantities of APPROVED requests > TEST-124 (a) to (e): PENDING reserves nothing; approve reserves; cancel, checkout and expiry release
+AssertionError: expected [ 3, 3 ] to deeply equal [ 2, 2 ]
+
+- Expected
++ Received
+
+  Array [
+-   2,
+-   2,
++   3,
++   3,
+  ]
+
+ ❯ tests/api/reservations.test.ts:41:54
+     39|     // (a) 3 − P2's 1; P1 is PENDING and reserves nothing.
+     40|     const reader = await signIn(app, "borrower1");
+     41|     expect(await availableCounts(app, reader, a.id)).toEqual([2, 2]);
+       |                                                      ^
+     42| 
+     43|     // (b) approve P1 at 10:05: 3 − 2 − 1.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  tests/api/reservations.test.ts > TEST-124 (AC-124): availableCount subtracts the quantities of APPROVED requests > TEST-124: the count is never below 0 when a reserved unit leaves AVAILABLE (F10-D2)
+AssertionError: expected [ 1, 1 ] to deeply equal [ +0, +0 ]
+
+- Expected
++ Received
+
+  Array [
+-   0,
+-   0,
++   1,
++   1,
+  ]
+
+ ❯ tests/api/reservations.test.ts:74:78
+     72|     await approveAt(app, MON_10, r.id);
+     73|     await prisma.unit.update({ where: { id: units[0].id }, data: { sta…
+     74|     expect(await availableCounts(app, await signIn(app, "borrower1"), …
+       |                                                                              ^
+     75|   });
+     76| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  tests/api/reservations.test.ts > TEST-125 (AC-125): create and edit count reservations; an expired request no longer blocks > TEST-125 (a) to (d): 409 while R2 reserves both units; after R2's window end, create works and BR-04, BR-14 ignore R2
+AssertionError: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ ❯ tests/api/reservations.test.ts:96:27
+     94|     const before = await snapshotRequestState(prisma);
+     95|     const create = await postRequest(app, b1, linesBody(3, [w.arduino.…
+     96|     expect(create.status).toBe(409);
+       |                           ^
+     97|     expect(create.body.error.code).toBe("ITEM_TYPE_UNAVAILABLE");
+     98|     expect(create.body.error.message).toBe("Arduino Uno R3 has no avai…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  tests/api/reservations.test.ts > TEST-126 (AC-126): approval counts the other APPROVED requests' reservations > TEST-126 (a), (b): 409 ITEM_TYPE_UNAVAILABLE naming the short line, request stays PENDING; a request that fits is approved
+AssertionError: expected 200 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 200
+
+ ❯ tests/api/reservations.test.ts:137:24
+    135|     const before = await snapshotRequestState(prisma);
+    136|     const res = await postDecision(app, c1, r2.id, "approve", {});
+    137|     expect(res.status).toBe(409);
+       |                        ^
+    138|     expect(res.body.error.code).toBe("ITEM_TYPE_UNAVAILABLE");
+    139|     expect(res.body.error.message).toBe("Arduino Uno R3 has only 1 ava…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  tests/unit/pickup-window.test.ts > TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: the window is 48 hours (F10-D8)
+AssertionError: expected undefined to be 48 // Object.is equality
+
+- Expected: 
+48
+
++ Received: 
+undefined
+
+ ❯ tests/unit/pickup-window.test.ts:27:38
+     25| describe("TEST-122 (AC-122): pickupWindowEnd (D-22)", () => {
+     26|   it("TEST-122: the window is 48 hours (F10-D8)", () => {
+     27|     expect(view.PICKUP_WINDOW_HOURS).toBe(48);
+       |                                      ^
+     28|   });
+     29| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  tests/unit/pickup-window.test.ts > TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Mon 30 Nov 10:00 → window end as in 3.4
+ FAIL  tests/unit/pickup-window.test.ts > TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Mon 30 Nov 23:00 (D-22 example) → window end as in 3.4
+ FAIL  tests/unit/pickup-window.test.ts > TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Wed 2 Dec 00:00 → window end as in 3.4
+ FAIL  tests/unit/pickup-window.test.ts > TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Thu 3 Dec 10:00 (weekend inside the window) → window end as in 3.4
+ FAIL  tests/unit/pickup-window.test.ts > TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Fri 4 Dec 15:00 (D-22 example) → window end as in 3.4
+ FAIL  tests/unit/pickup-window.test.ts > TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Fri 4 Dec 23:30 → window end as in 3.4
+ FAIL  tests/unit/pickup-window.test.ts > TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Sat 5 Dec 10:00 (counts from Mon 00:00) → window end as in 3.4
+ FAIL  tests/unit/pickup-window.test.ts > TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: approved Sun 6 Dec 23:59 → window end as in 3.4
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ tests/unit/pickup-window.test.ts:31:41
+     29| 
+     30|   it.each(ROWS)("TEST-122: approved %s → window end as in 3.4", (_case…
+     31|     expect(typeof view.pickupWindowEnd).toBe("function");
+       |                                         ^
+     32|     expect(view.pickupWindowEnd?.(new Date(decidedAt)).toISOString()).…
+     33|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  tests/unit/pickup-window.test.ts > TEST-122 (AC-122): pickupWindowEnd (D-22) > TEST-122: row 5, isPickupWindowEnded is false 1 ms before the end and true at the end
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ tests/unit/pickup-window.test.ts:44:45
+     42|     const decidedAt = new Date("2026-12-04T08:00:00.000Z");
+     43|     const end = new Date("2026-12-08T08:00:00.000Z").getTime();
+     44|     expect(typeof view.isPickupWindowEnded).toBe("function");
+       |                                             ^
+     45|     expect(view.isPickupWindowEnded?.(decidedAt, new Date(end - 1))).t…
+     46|     expect(view.isPickupWindowEnded?.(decidedAt, new Date(end))).toBe(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+ Test Files  4 failed | 50 passed (54)
+      Tests  20 failed | 412 passed (432)
+   Start at  19:27:11
+   Duration  69.00s (transform 946ms, setup 3.54s, collect 10.68s, tests 43.69s, environment 7ms, prepare 3.05s)
+
+npm test exit code: 1
