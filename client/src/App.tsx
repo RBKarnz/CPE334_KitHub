@@ -16,6 +16,7 @@ import { AllRequestsPage } from "./pages/requests/AllRequestsPage";
 import { EditRequestPage } from "./pages/requests/EditRequestPage";
 import { NewRequestPage } from "./pages/requests/NewRequestPage";
 import { RequestDetailPage } from "./pages/RequestDetailPage";
+import { OverduePage } from "./pages/overdue/OverduePage";
 import { InventoryReportPage } from "./pages/reports/InventoryReportPage";
 
 function SignedInLayout() {
@@ -96,6 +97,15 @@ function AppRoutes() {
           element={
             <RequireRole role="CUSTODIAN">
               <ManageUnitsPage />
+            </RequireRole>
+          }
+        />
+        {/* Overdue requests, Custodian only (contract F-11 4.4). */}
+        <Route
+          path="/overdue"
+          element={
+            <RequireRole role="CUSTODIAN">
+              <OverduePage />
             </RequireRole>
           }
         />

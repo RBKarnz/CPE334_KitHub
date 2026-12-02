@@ -7,7 +7,7 @@ import { useLoad } from "../../api/useLoad";
 import { AsyncState } from "../../components/AsyncState";
 import { PageHeader } from "../../components/PageHeader";
 import { PickupNote } from "../../components/PickupNote";
-import { StatusBadge } from "../../components/StatusBadge";
+import { OverdueMarker, StatusBadge } from "../../components/StatusBadge";
 import { formatDateTime } from "../../format";
 
 const STATES: RequestStatus[] = ["PENDING", "APPROVED", "REJECTED", "CANCELLED", "CHECKED_OUT", "RETURNED", "EXPIRED"];
@@ -78,8 +78,12 @@ export function AllRequestsPage() {
                       ))}
                     </td>
                     <td data-label="State" role="cell">
+                      {/* F-11 (4.3): the same marker as My requests; F-10 (4.3): the pickup window under it. */}
                       <div className="kh-request-state align-items-start">
-                        <StatusBadge status={r.status} />
+                        <span className="kh-badges">
+                          <StatusBadge status={r.status} />
+                          {r.overdue && <OverdueMarker />}
+                        </span>
                         <PickupNote request={r} />
                       </div>
                     </td>

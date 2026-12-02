@@ -544,6 +544,32 @@ a.kh-row:focus-visible {
   color: var(--kh-ink);
   box-shadow: inset 0 0 0 1.5px var(--kh-ink);
 }
+/* F-11 (AC-140): past its due date. The strongest chip, so it reads apart from the Checked out badge
+   beside it; white on --kh-danger is 8.5:1. A state, not an action, so no button reuses it. */
+.kh-status-overdue {
+  background: var(--kh-danger);
+  color: #fff;
+}
+/* a request's state badge with the Overdue marker beside it */
+.kh-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+/* request detail: "Due 4 Dec 2026, 17:00 · Overdue" */
+.kh-due-overdue {
+  color: var(--kh-danger);
+}
+.kh-due-overdue .bi {
+  margin-right: 0.35rem;
+}
+/* Overdue page: the days-overdue column */
+.kh-table .kh-overdue-days {
+  font-weight: 600;
+  color: var(--kh-danger);
+  white-space: nowrap;
+}
 
 /* tables */
 .kh-table {
@@ -736,6 +762,23 @@ fieldset:disabled .kh-chip {
     column-gap: 0.5rem;
   }
   .kh-nav-links {
+    margin: 0;
+    flex-wrap: wrap;
+  }
+}
+
+/* The Custodian's links (seven since F-11 Overdue) do not fit one row in the 1140 px container, so
+   the two-row bar above applies to the Custodian up to 1400 px, where the container is 1320 px. */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  .kh-nav-custodian .kh-nav-inner {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "brand user signout"
+      "links links links";
+    row-gap: 0.5rem;
+    column-gap: 0.5rem;
+  }
+  .kh-nav-custodian .kh-nav-links {
     margin: 0;
     flex-wrap: wrap;
   }

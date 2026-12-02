@@ -31,3 +31,28 @@ Notes:
 - AC-140 (the Overdue marker and the Custodian `/overdue` page) is not built in this PR and stays Planned in `docs/features.md` 6.2. The API it needs, `overdue` on every request and `GET /api/requests?overdue=true`, is here.
 - TEST-138 (b) and (c) use the HC-SR04 item type where contract 3.4 names the Arduino. The rule order they check does not depend on the item type (review of PR #117, not blocking).
 - Review of PR #117 (request changes): the held units were read in two statements, so a checkout committing between them could be missed by both and undercount the total. The count is now one SQL statement with one snapshot (`requests.service.ts`, `assertRequestRules`); the values and the existing tests are unchanged. Results of that commit are in the PR.
+
+## AC-140: Overdue marker and Custodian `/overdue` page (#108, second PR)
+
+Run on a machine with the test database, so every suite ran locally.
+
+| File | Commit | What | Result |
+| --- | --- | --- | --- |
+| `red-client-ac140.txt` | `f9d1a83`, rebased as `392a000` (tests only) | Client typecheck and whole suite on the pre-change code | Typecheck clean; 8 failed / 114 passed, all assertions |
+| `green-client-ac140.txt` | `b64dd88`, rebased as `c04cbb5` | Client typecheck and whole suite | Typecheck clean; 122 passed, 0 failed, 0 skipped |
+
+Commits on `feature/108-ac140-overdue-ui`, stacked on `docs/122-d2-01-control-chars` (PR #123) because both bump the `features.md` and `traceability.md` versions:
+
+| Commit | What |
+| --- | --- |
+| `392a000` | RED: TEST-140 in `client/tests/overdue.test.tsx`, tests only |
+| `c04cbb5` | GREEN: `OverdueMarker`, `daysOverdueText`, `fetchOverdueRequests`, `/overdue` route and page, nav link, styles |
+
+The raw files name `f9d1a83` and `b64dd88`, the commits as first made on `staging` `4490292`. They were then rebased onto PR #123, which changes only `docs/`; `git diff f9d1a83 392a000 -- client` and `git diff b64dd88 c04cbb5 -- client` are both empty, so the client runs are the same.
+
+Notes:
+
+- Every RED failure is an assertion: "Unable to find an element with the text: Overdue" on My requests, All requests and the detail due line, and the missing `/overdue` page (the app shows Not found, so the heading, the empty and error texts and the Forbidden page are not found). The test imports no new module: it renders `App` with `fetch` stubbed (`tests/fetch-stub.ts`).
+- TEST-140 (a) "a request that is not overdue keeps the plain due line" passes on RED as well. It is the negative case of the same AC and guards against a marker shown on every checked-out request.
+- First GREEN try: the detail line put "Overdue" in its own `<span>`, so Testing Library's text match for "Due 4 Dec 2026, 17:00 · Overdue" did not find one element with that text. The code was changed (the whole line is one paragraph of text), not the test.
+- No server code changed. The server suite and E2E were run on the GREEN commit for regression (PR body).
