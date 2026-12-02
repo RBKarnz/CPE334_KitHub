@@ -53,7 +53,16 @@ The scripts are ready, and the dry run above shows they work. The measurements t
 **TEST-165: the deployed revision.**
 - A student runs the script in their own shell with one account per role: `PERF_PASSWORD_BORROWER` and `PERF_PASSWORD_CUSTODIAN` (the deployed accounts have different passwords), `PERF_REVISION` and `PERF_LABEL=deployed-rc1`.
 - After sign-in it sends only `GET` requests (SR03-D3). The 500 units are never loaded there.
-- The before and after counts of TEST-165 are taken at that time.
+- **Before and after counts (owner Teerakarn Noiruksa, who also runs the measurement).** They are taken with `server/scripts/perf-counts.sql` against the deployed Cloud SQL database `kithub`:
+  - **Query:** the file counts requests per state, loans per status, units per status and history entries, and prints the highest history ID. The session is read-only (`default_transaction_read_only`), so the query cannot write. Its last query lists the System `APPROVED` → `EXPIRED` entries written after a given history ID, with each request's current state.
+  - **Connection:** through the Cloud SQL Auth Proxy, with the connection string typed only in the runner's own shell. It is never written to a file, a commit or this README, and it is never pasted into a chat.
+  - **Steps:**
+    1. Before: `psql "<connection>" -v since_id=0 -f server/scripts/perf-counts.sql`. Note the "max history id".
+    2. Run `perf-measure` as above.
+    3. After: `psql "<connection>" -v since_id=<max history id from step 1> -f server/scripts/perf-counts.sql`.
+  - **Expected:** every count is equal before and after, except that each request in the step 3 list moved from `APPROVED` to `EXPIRED`. That list shows one System entry per request, and the history count grows by exactly that number. Sessions are not counted, because signing in writes one (AC-165).
+  - **Output file:** both outputs go, unedited, into `deployed-rc1-counts.txt` in this folder, under the headings "Before" and "After". They are followed by one line that states whether the counts match and which request IDs expired.
+  - **Checked locally:** the query was run on `kithub_perf`. It gave the counts of 3.2 (1,510 history entries), and a test `DELETE` in the same read-only session was refused.
 
 ## Decisions taken (contract reading)
 
