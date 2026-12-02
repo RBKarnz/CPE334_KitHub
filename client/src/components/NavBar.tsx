@@ -12,6 +12,8 @@ const LINKS: Record<Role, { to: string; label: string }[]> = {
     { to: "/requests/new", label: "New request" },
     { to: "/requests", label: "My requests" },
     { to: "/loans", label: "My loans" },
+    // F-13 (contract F-13 4.2): the Borrower's own history.
+    { to: "/history", label: "History" },
   ],
   CUSTODIAN: [
     // Renamed by F-07 (F07-D6): the APPROVED requests waiting for checkout.
@@ -24,6 +26,8 @@ const LINKS: Record<Role, { to: string; label: string }[]> = {
     { to: "/manage", label: "Manage catalog" },
     // F-11 (contract F-11 4.4): requests past their due date.
     { to: "/overdue", label: "Overdue" },
+    // F-13 (contract F-13 4.3, F13-D7): a Borrower's history is opened from their request.
+    { to: "/history", label: "History" },
     // F-14 (contract F-14 4.2): the inventory report.
     { to: "/reports/inventory", label: "Reports" },
   ],
