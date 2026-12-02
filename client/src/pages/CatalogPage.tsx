@@ -59,8 +59,10 @@ export function CatalogPage() {
     if (wanted === search) return;
     const timer = setTimeout(() => setParams(paramsFrom({ ...filters, search: wanted }), { replace: true }), SEARCH_DELAY_MS);
     return () => clearTimeout(timer);
-    // Only typing starts the timer; the other filters are read when it fires.
-  }, [text]);
+    // A category or "Available only" change restarts the effect, so a pending timer never writes
+    // the filters of an older render back into the URL. update() writes the typed text at once, so
+    // after such a change `wanted === search` and no timer is left.
+  }, [text, search, categoryId, available]);
   // The URL changed from outside (back button, nav link): the box follows it.
   useEffect(() => {
     setText((current) => (current.trim() === (search ?? "") ? current : (search ?? "")));

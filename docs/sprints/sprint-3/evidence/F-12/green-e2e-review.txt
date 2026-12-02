@@ -1,0 +1,18 @@
+# GREEN after review, E2E: Playwright (local)
+Commit: 18f5df30a9db15eba4317b80642d67ed54ba13b0 fix(#109): GREEN the search timer restarts on a category or Available only change, so it never writes older filters back (review on #128)
+Started: 2026-12-02T15:44:01Z
+$ npm run test:e2e
+
+> kithub-e2e@0.1.0 test:e2e
+> playwright test
+
+
+Running 5 tests using 1 worker
+
+  ok 1 [chromium] › e2e\forbidden.spec.ts:9:1 › TEST-32: a Borrower sees the Forbidden page at /pending and the API refuses checkout with 403 (579ms)
+  ok 2 [chromium] › e2e\journey.spec.ts:13:1 › TEST-30: Borrower requests, Custodian checks out, Borrower sees Checked out (2.1s)
+  ok 3 [chromium] › e2e\narrow-screens.spec.ts:60:1 › TEST-53: Check out is reachable at 640 and 760 px and Sign out is visible at 600 px (1.5s)
+  ok 4 [chromium] › e2e\rejection.spec.ts:9:1 › TEST-31: a second request for an item type with an open request is refused with the BR-04 message (832ms)
+  ok 5 [chromium] › e2e\sprint2-walkthrough.spec.ts:21:1 › MT-20 to MT-30: Sprint 2 walkthrough on the demo seed (4.7s)
+
+  5 passed (18.5s)
