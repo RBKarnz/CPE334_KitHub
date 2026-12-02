@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.18 |
+| Version | 1.19 |
 | Date | 2026-12-02 |
 | Source requirements | `docs/srs.md` v1.7 |
-| Features and AC/TEST definitions | `docs/features.md` v1.16 |
+| Features and AC/TEST definitions | `docs/features.md` v1.17 |
 | Feature and SR IDs | Same as `docs/sprints/plan.md` section 3 |
 | Authors | Teerakarn Noiruksa (67070501062), Methipat Mansap (67070501071) |
 
@@ -47,7 +47,7 @@ Sprint 1 rows link to planned AC and tests from `docs/features.md`. Sprint 2 and
 | FR-19 | Custodian sees all active loans | F-07 | 2 | AC-99, AC-101 | TEST-99, TEST-101 | Verified on `v0.2.0` (`61c521a`); implemented (F-07: RED `29d8600`, GREEN `e7387f9`) |
 | FR-20 | Return all units with condition per unit | F-08 | 2 | AC-102 to AC-104, AC-106 to AC-107 | TEST-102 to TEST-104, TEST-106 to TEST-107 | Verified on `v0.2.0` (`61c521a`); implemented (F-08: RED `73a54a3`, GREEN `a31432f`) |
 | FR-21 | Early return of a single unit | F-08 | 2 | AC-103, AC-105, AC-107 | TEST-103, TEST-105, TEST-107 | Verified on `v0.2.0` (`61c521a`); implemented (F-08: RED `73a54a3`, GREEN `a31432f`) |
-| FR-22 | Overdue status and overdue list | F-11 | 3 | AC-132, AC-133, AC-140 | TEST-132, TEST-133, TEST-140 | Partly implemented (F-11: RED `a5419ab`, GREEN `4763dcc`: AC-132, AC-133 API); AC-140 UI Planned |
+| FR-22 | Overdue status and overdue list | F-11 | 3 | AC-132, AC-133, AC-140 | TEST-132, TEST-133, TEST-140 | Implemented (F-11 API: RED `a5419ab`, GREEN `4763dcc`, AC-132, AC-133; F-11 UI: RED `392a000`, GREEN `c04cbb5`, AC-140); Verified after the Sprint 3 release |
 | FR-23 | Manage categories and item types with limits | F-09 | 2 | AC-110 to AC-114, AC-121 | TEST-110 to TEST-114, TEST-121 | Verified on `v0.2.0` (`61c521a`); implemented (F-09: RED `567c530`, GREEN `4aec247`) |
 | FR-24 | Add a unit with a unique asset tag | F-09 | 2 | AC-115 to AC-116, AC-121 | TEST-115 to TEST-116, TEST-121 | Verified on `v0.2.0` (`61c521a`); implemented (F-09: RED `567c530`, GREEN `4aec247`) |
 | FR-25 | Set a repaired unit back to available | F-09 | 2 | AC-117, AC-121 | TEST-117, TEST-121 | Verified on `v0.2.0` (`61c521a`); implemented (F-09: RED `567c530`, GREEN `4aec247`) |
@@ -151,3 +151,4 @@ None. Notes on three rows:
 | 2026-11-27 | SR-03 contract v1.0 (#112): AC-164 to AC-171 and TEST-164 to TEST-171 copied to `features.md` 6.6. Q-03 resolved as D-24 (SRS v1.7, SDS v1.15, plan v1.8): NFR-11 is kept, measured on the release image with 500 units and on the deployed service; NFR-11 moves from Planned to Specified. The SR-03 re-checks of NFR-01, NFR-02 and NFR-08 are AC-166 to AC-169 | Sprint 3 contract before code (D2 3.3); Q-03 settled before the measurement | #112 |
 | 2026-11-27 | Review of PR #119: F-10 contract v1.1 (expiry locks with `FOR UPDATE` in ID order before the update; one-statement available count, F10-D10; `GET /api/history` in 3.3), SR-03 contract v1.1 (the deployed measurement allows D-23 expiry writes), SDS v1.15 4.5 matches F-10 3.5; no AC number or requirement link changed | Review | #107, #112 |
 | 2026-12-02 | D2-01 corrected: the U+0002 characters at the end of the AC-141 row (`features.md`) and the BR-14 and BR-15 rows (this file) are removed; `grep -nIP '\x02' -r docs/` gives no output. Sprint 2 statuses brought up to date: FR-05, FR-10 to FR-14, FR-17 to FR-21, FR-23 to FR-26, FR-30, BR-06 to BR-12 and NFR-10 move from Implemented to Verified, and the Sprint 2 AC of BR-01 to BR-05, BR-16 and BR-17 are Verified, on `v0.2.0` (`main` `61c521a`, PR #105): CI run 45837871037 on the release head `a015026` (same tree) passed server 375, client 105 and E2E 5 with 0 failed and 0 skipped; Deploy demo run 45838961525 deployed revision `kithub-00012-5zh`; its 18 post-deploy checks passed. `features.md` v1.16 section 5 marks AC-62 to AC-121 Verified the same way. NFR-06 moves from Planned to Verified with the Lab 5 redeploy, rollback and roll-forward check (`docs/labs/lab-05/deployment.md` 8.2). No AC, test or requirement changes | Deliverable 2 finding D2-01; the "Verified after the Sprint 2 release" rows were never updated after the release | #122 |
+| 2026-12-02 | F-11 AC-140 (#108): TEST-140 fails on the tests-only commit `392a000` (client 8 failed / 114 passed, all assertions: no "Overdue" marker, no `/overdue` page) and passes on `c04cbb5` (client 122 passed; server 411 and E2E 5 passed on the same code). FR-22 moves from partly implemented to Implemented; AC-140 is Implemented in `features.md` v1.17. The Overdue page and nav link follow SDS 5.2; SDS v1.16 5.3 records the "Overdue" chip and the Custodian's two-row navigation bar below 1400 px (seven links). Evidence in `docs/sprints/sprint-3/evidence/F-11/` (`*-ac140.txt`), screenshots in `docs/sprints/sprint-3/img/f11-ac140/` | Last F-11 AC | #108 |
