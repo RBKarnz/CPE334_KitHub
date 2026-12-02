@@ -120,7 +120,9 @@ describe("TEST-149 (AC-149): states, Clear filters and invalid URL values", () =
   it("TEST-149 (a): Loading… while the filtered list is on its way", async () => {
     const slow = deferred<{ status: number; body?: unknown }>();
     renderCatalog("/catalog?q=ard", { "GET /api/item-types?search=ard": [slow.promise] });
-    expect(await screen.findByText("Loading…")).toBeInTheDocument();
+    // The page first, so the sign-in check's own "Loading…" is not the one found.
+    await screen.findByRole("heading", { level: 1, name: "Catalog" });
+    expect(screen.getByText("Loading…")).toBeInTheDocument();
     slow.resolve({ status: 200, body: { items: [arduino] } });
     expect(await screen.findByRole("link", { name: "Arduino Uno R3" })).toBeInTheDocument();
   });
