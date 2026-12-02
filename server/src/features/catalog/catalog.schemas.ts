@@ -15,6 +15,19 @@ export const recordIdParams = z.object({
     .pipe(z.number().max(MAX_ID, { error: "Must be a positive integer" })),
 });
 
+/** GET /api/item-types (contract F-12 3.4): three optional filters; validate() makes it strict. */
+export const itemTypesQuery = z.object({
+  search: z
+    .string()
+    .trim()
+    .min(1, { error: "Must be 1 to 100 characters" })
+    .max(100, { error: "Must be 1 to 100 characters" })
+    .optional(),
+  categoryId: recordIdParams.shape.id.optional(),
+  available: z.literal("true", { error: "Only true is allowed" }).optional(),
+});
+export type ItemTypesQuery = z.infer<typeof itemTypesQuery>;
+
 const intBetween = (min: number, max: number) => {
   const error = `Must be an integer from ${min} to ${max}`;
   return z.number({ error }).int({ error }).min(min, { error }).max(max, { error });
