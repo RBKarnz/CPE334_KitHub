@@ -10,5 +10,5 @@
     "forceConsistentCasingInFileNames": true,
     "types": ["node"]
   },
-  "include": ["src", "prisma", "tests", "vitest.config.ts"]
+  "include": ["src", "prisma", "scripts", "tests", "vitest.config.ts"]
 }
