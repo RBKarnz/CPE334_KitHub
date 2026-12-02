@@ -6,9 +6,9 @@
 | --- | --- |
 | System responsibility | SR-03 Hardening: performance measurement, permission and error regression suite, UAT and maintenance defects |
 | Sprint | 3 (due 2026-12-13); planned 7 to 12 Dec, after F-10 to F-14 (`plan.md` 6.3) |
-| Version | 1.1 |
+| Version | 1.2 |
 | Status | Proposed (PR for #112); implementation starts only after this contract is reviewed and merged |
-| Date | 2026-11-27 |
+| Date | 2026-12-02 |
 | Authors | Teerakarn Noiruksa (67070501062); reviewer Methipat Mansap (67070501071) |
 | Baseline | SRS v1.7 (this PR: D-24 settles Q-03), System-Level SDS v1.15 (6.5, 7.1 to 7.3, 9.5 to 9.7, 10, 11), contracts F-10 to F-14 |
 | Issues | #112 this item; #107 to #111 (the Sprint 3 features it re-checks) |
@@ -21,6 +21,7 @@
 | --- | --- | --- | --- |
 | 1.0 | 2026-11-27 | Teerakarn Noiruksa | First contract: Q-03 settled as D-24; AC-164 to AC-171, TEST-164 to TEST-171, decisions SR03-D1 to SR03-D8 |
 | 1.1 | 2026-11-27 | Teerakarn Noiruksa | Review of PR #119: once F-10 is in, the measured `GET` calls apply D-23 expiry, so the deployed measurement means "no write except D-23 expiry" (3.3, SR03-D3, AC-165, TEST-165) |
+| 1.2 | 2026-12-02 | Methipat Mansap | Plan v1.10 work split (#122): Methipat Mansap builds F-13 and the walkthrough and UAT pack (TEST-170, AC-171 preparation); Teerakarn Noiruksa builds the measurement and the access and error suites (TEST-164 to TEST-169). SR03-D6 and 3.7 now name who runs which UAT cases: Methipat Mansap for F-10 and F-12, Teerakarn Noiruksa for F-11, F-13 and F-14; partner team LECTRA re-tests the Lab 6 cases and the Sprint 3 cases on `v1.0.0-rc1` as independent acceptance. No AC, test or requirement changes |
 
 Changes after approval get a new version row with the reason. AC and TEST IDs are never reused for a different meaning.
 
@@ -113,7 +114,7 @@ The script refuses to run unless the database name in `DATABASE_URL` ends with `
 
 ### 3.7 UAT and defects
 
-- `docs/sprints/sprint-3/uat-cases.md` (same columns as Lab 6) has at least one case per Sprint 3 AC group, run on the deployed release candidate by the student who did not build that feature (SR03-D6).
+- `docs/sprints/sprint-3/uat-cases.md` (same columns as Lab 6) has at least one case per Sprint 3 AC group, run on the deployed release candidate by the student who did not build that feature (SR03-D6): Methipat Mansap runs the F-10 and F-12 cases, Teerakarn Noiruksa the F-11, F-13 and F-14 cases (plan v1.10). Partner team LECTRA re-tests the Lab 6 cases and the Sprint 3 cases on the same candidate as independent acceptance.
 - Each finding gets an Issue with severity (High: a rule or access is wrong or data is lost; Medium: a wrong result with a workaround; Low: wording or layout). High and Medium are fixed before `v1.0.0`, each with a regression test that takes the AC's TEST number with a letter (`features.md` section 1). Low may be deferred with a line in the final report (SR03-D7).
 
 ### 3.8 Decisions made in this contract
@@ -125,7 +126,7 @@ The script refuses to run unless the database name in `DATABASE_URL` ends with `
 | SR03-D3 | The deployed measurement sends only `GET` requests ("read-only" here means no write except D-23 expiry, which any read triggers) and is started by a student with their own credentials in the shell; nothing is stored in the repository | NFR-07; no password is typed by a tool or written to a file |
 | SR03-D4 | The regression suite lists routes by hand and a guard compares the list with the app's registered routes | A hand-written list states the expected access per route; the guard makes it complete |
 | SR03-D5 | Error shape: every error body is exactly `{ error: { code, message, details?, requestId } }`, `requestId` equals the `X-Request-Id` header, and no body contains `stack`, `prisma`, `SELECT` or a file path | NFR-08 and SDS 6.5, checked the same way for every status |
-| SR03-D6 | UAT cases are run by the student who did not build the feature | Same independence as the Lab 6 partner test, inside the team |
+| SR03-D6 | UAT cases are run by the student who did not build the feature: F-10 and F-12 by Methipat Mansap; F-11, F-13 and F-14 by Teerakarn Noiruksa (v1.2, plan v1.10). LECTRA re-tests the Lab 6 and Sprint 3 cases on the release candidate | Same independence as the Lab 6 partner test, inside the team; a developer's own check does not replace independent acceptance |
 | SR03-D7 | High and Medium findings are fixed before `v1.0.0`; Low may be deferred and reported | Fits the exam period and the 13 Dec deadline |
 | SR03-D8 | The final release check (AC-171) is a list in `docs/sprints/sprint-3/release-checklist.md` with the commit, the CI run and the deployed revision | The same evidence as the Sprint 2 release, in one place for the final report |
 
