@@ -2,6 +2,7 @@
 // a history entry or changes a record (BR-16). Both views list newest first (F13-D1).
 import { HistoryEntity, Prisma, Role, type PrismaClient } from "@prisma/client";
 import { NotFoundError } from "../../core/errors.js";
+import { expireEndedRequests } from "../requests/expiry.js";
 
 const userSummary = { select: { id: true, username: true, displayName: true } } as const;
 
@@ -63,7 +64,7 @@ function toItem(row: ItemRow, hideCustodians: boolean) {
   };
 }
 
-/** Both views read in one snapshot, so the header, loans and entries agree (F13-D8). */
+/** The unit history reads in one snapshot, so the header, loans and entries agree (F13-D8). */
 const SNAPSHOT = { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead };
 
 export function historyService(prisma: PrismaClient) {
@@ -121,17 +122,19 @@ export function historyService(prisma: PrismaClient) {
      * `asBorrower` is the Borrower's own view, which hides the Custodians (F13-D2).
      */
     async borrowerHistory(borrowerId: number, asBorrower: boolean) {
-      const [borrower, entries] = await prisma.$transaction(
-        [
-          prisma.user.findUnique({ where: { id: borrowerId }, select: { id: true, username: true, displayName: true, role: true } }),
-          prisma.historyEntry.findMany({
+      // F13-D5 (D-23): expiry first, in one transaction with the read, so an ended pickup window
+      // shows its System entry, as on My requests (F-10 3.3).
+      const [borrower, entries] = await prisma.$transaction(async (tx) => {
+        await expireEndedRequests(tx, new Date());
+        return Promise.all([
+          tx.user.findUnique({ where: { id: borrowerId }, select: { id: true, username: true, displayName: true, role: true } }),
+          tx.historyEntry.findMany({
             where: { entityType: { in: [HistoryEntity.REQUEST, HistoryEntity.LOAN] }, request: { borrowerId } },
             orderBy: NEWEST_FIRST,
             select: itemSelect,
           }),
-        ],
-        SNAPSHOT,
-      );
+        ]);
+      });
       // A Custodian's own id is not a Borrower (F13-D3).
       if (!borrower || borrower.role !== Role.BORROWER) throw new NotFoundError(`Borrower ${borrowerId} does not exist.`);
       return {

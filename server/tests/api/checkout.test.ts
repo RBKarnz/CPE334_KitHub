@@ -213,7 +213,6 @@ describe("TEST-26 (AC-26): the Borrower sees the checked-out request; the availa
     const units = [];
     for (const n of [1, 2, 3])
       units.push(await createUnit(prisma, { itemTypeId: w.arduino.id, assetTag: `KH-ARD-000${n}` }));
-    const r = await createRequest(prisma, { status: RequestStatus.APPROVED,  borrowerId: w.b1.id, itemTypeId: w.arduino.id });
     const b1Cookie = await signIn(app, "borrower1");
 
     const availableCount = async () => {
@@ -222,7 +221,10 @@ describe("TEST-26 (AC-26): the Borrower sees the checked-out request; the availa
       const itemTypes = res.body.items.flatMap((c: { itemTypes: { id: number }[] }) => c.itemTypes);
       return itemTypes.find((t: { id: number }) => t.id === w.arduino.id).availableCount as number;
     };
+    // F-10 (BR-01, F10-D2): an APPROVED request already reserves its unit, so the count before the
+    // request exists is the baseline; after checkout it is one lower.
     expect(await availableCount()).toBe(3);
+    const r = await createRequest(prisma, { status: RequestStatus.APPROVED,  borrowerId: w.b1.id, itemTypeId: w.arduino.id });
 
     const checkout = await postCheckout(
       app,

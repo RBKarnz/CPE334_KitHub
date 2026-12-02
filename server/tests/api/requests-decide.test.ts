@@ -1,7 +1,7 @@
 // F-06 approve and reject; all-requests view (contract F-06 sections 3 to 5): TEST-80 to TEST-85.
 // Every rejection asserts that nothing changed (snapshotRequestState, F-06 8.1).
 import { ActorType, HistoryEntity, RequestStatus } from "@prisma/client";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createTestApp, prisma } from "../helpers/app.js";
 import { signIn } from "../helpers/auth.js";
 import { resetDb } from "../helpers/db.js";
@@ -10,13 +10,17 @@ import { detailFields, getAs, postDecision, snapshotRequestState } from "../help
 
 const app = createTestApp();
 
-beforeEach(async () => {
-  await resetDb(prisma);
-});
-
 const HOUR = 3_600_000;
 const T0 = new Date("2026-11-20T03:00:00.000Z");
 const at = (hours: number) => new Date(T0.getTime() + hours * HOUR);
+
+beforeEach(async () => {
+  await resetDb(prisma);
+  // F-10 (contract 8.3): the APPROVED requests below are decided at at(1) and at(5); a fixed clock
+  // inside their pickup window (ends Tue 24 Nov 2026) keeps them APPROVED on read. Only Date is faked.
+  vi.useFakeTimers({ toFake: ["Date"], now: at(8) });
+});
+afterEach(() => vi.useRealTimers());
 
 /** Borrowers A and B, Custodians C (custodian1) and C2, item types T1 and T2 with units. */
 async function world() {

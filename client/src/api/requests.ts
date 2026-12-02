@@ -49,6 +49,8 @@ export interface BorrowRequest {
   dueAt: string | null;
   /** F-11 5.1 (F11-D1): CHECKED_OUT with an ACTIVE loan whose dueAt has passed. */
   overdue?: boolean;
+  /** F-10 (F10-D3): the pickup window end for APPROVED and EXPIRED requests, else null. */
+  pickupBy?: string | null;
   borrower: UserSummary;
   lines: { id: number; itemType: { id: number; name: string }; quantity: number; loans: LineLoan[] }[];
 }

@@ -2,7 +2,7 @@
 // (contract F-13 3.3 to 3.7, 5.1, 5.2). These tests check selection, order and access only, so
 // the loans and history entries are inserted directly (F-13 8.1); TEST-155 uses the real endpoints.
 import { ActorType, HistoryEntity, LoanStatus, RequestStatus, UnitStatus, type Prisma } from "@prisma/client";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createTestApp, prisma } from "../helpers/app.js";
 import { signIn } from "../helpers/auth.js";
 import { createCheckoutWorld } from "../helpers/checkout.js";
@@ -377,5 +377,45 @@ describe("TEST-154 (AC-154): a Borrower cannot choose whose history", () => {
     expect(none.body.error.code).toBe("UNAUTHENTICATED");
 
     expect(await snapshotRequestState(prisma)).toEqual(before);
+  });
+});
+
+describe("TEST-152 (AC-152, F13-D5): expiry runs before the Borrower history is read", () => {
+  afterEach(() => vi.useRealTimers());
+
+  it("TEST-152 (F13-D5): an ended pickup window shows its System expiry entry first; the unit history does not expire", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-07T03:00:00.000Z") });
+    const w = await createCheckoutWorld(prisma);
+    const unit = await createUnit(prisma, { itemTypeId: w.arduino.id, assetTag: "KH-ARD-0001" });
+    // Approved Monday 30 Nov 10:00 ICT: the window ended Wednesday 2 Dec 10:00 (F-10 3.4).
+    const r = await createRequest(prisma, {
+      borrowerId: w.b1.id,
+      itemTypeId: w.arduino.id,
+      status: RequestStatus.APPROVED,
+      decidedById: w.c1.id,
+      decidedAt: new Date("2026-11-30T03:00:00.000Z"),
+      loanDays: 3,
+    });
+    const created = await entry({ minute: 0, by: w.b1.id, entityType: HistoryEntity.REQUEST, requestId: r.id, action: "CREATED", toStatus: "PENDING" });
+
+    // The unit history reads no request state, so it leaves the request APPROVED (F13-D5).
+    expect((await getAs(app, await signIn(app, "custodian1"), `/api/units/${unit.id}/history`)).status).toBe(200);
+    expect((await prisma.borrowRequest.findUniqueOrThrow({ where: { id: r.id } })).status).toBe("APPROVED");
+
+    const res = await getAs(app, await signIn(app, "borrower1"), "/api/history");
+    expect(res.status).toBe(200);
+    expect(res.body.entries).toHaveLength(2);
+    expect(res.body.entries[0]).toMatchObject({
+      actorType: "SYSTEM",
+      actorRole: null,
+      actor: null,
+      entityType: "REQUEST",
+      action: "STATUS_CHANGED",
+      fromStatus: "APPROVED",
+      toStatus: "EXPIRED",
+      request: { id: r.id },
+    });
+    expect(res.body.entries[1].id).toBe(created.id);
+    expect((await prisma.borrowRequest.findUniqueOrThrow({ where: { id: r.id } })).status).toBe("EXPIRED");
   });
 });
