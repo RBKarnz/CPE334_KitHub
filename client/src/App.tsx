@@ -18,6 +18,8 @@ import { NewRequestPage } from "./pages/requests/NewRequestPage";
 import { RequestDetailPage } from "./pages/RequestDetailPage";
 import { OverduePage } from "./pages/overdue/OverduePage";
 import { InventoryReportPage } from "./pages/reports/InventoryReportPage";
+import { HistoryPage } from "./pages/history/HistoryPage";
+import { UnitHistoryPage } from "./pages/history/UnitHistoryPage";
 
 function SignedInLayout() {
   return (
@@ -115,6 +117,16 @@ function AppRoutes() {
           element={
             <RequireRole role="CUSTODIAN">
               <InventoryReportPage />
+            </RequireRole>
+          }
+        />
+        {/* History (contract F-13 4.2, 4.3): own history for a Borrower, ?borrowerId= for a Custodian. */}
+        <Route path="/history" element={<HistoryPage />} />
+        <Route
+          path="/units/:id/history"
+          element={
+            <RequireRole role="CUSTODIAN">
+              <UnitHistoryPage />
             </RequireRole>
           }
         />

@@ -1,0 +1,10 @@
+$ git rev-parse --short HEAD
+f947c04
+$ npm run test:e2e
+Running 5 tests using 1 worker
+  ok 1 [chromium] › e2e\forbidden.spec.ts:9:1 › TEST-32: a Borrower sees the Forbidden page at /pending and the API refuses checkout with 403 (1.9s)
+  ok 2 [chromium] › e2e\journey.spec.ts:13:1 › TEST-30: Borrower requests, Custodian checks out, Borrower sees Checked out (4.8s)
+  ok 3 [chromium] › e2e\narrow-screens.spec.ts:60:1 › TEST-53: Check out is reachable at 640 and 760 px and Sign out is visible at 600 px (5.1s)
+  ok 4 [chromium] › e2e\rejection.spec.ts:9:1 › TEST-31: a second request for an item type with an open request is refused with the BR-04 message (1.9s)
+  ok 5 [chromium] › e2e\sprint2-walkthrough.spec.ts:21:1 › MT-20 to MT-30: Sprint 2 walkthrough on the demo seed (11.1s)
+  5 passed (54.8s)
