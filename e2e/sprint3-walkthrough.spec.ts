@@ -118,6 +118,6 @@ test("TEST-170: Sprint 3 walkthrough: search, reserve, check out, overdue, repor
     await evidence(page, testInfo, "TEST-170 6 borrower history");
   });
 
-  // The walkthrough wrote through the API only: one loan on the new request.
+  // The new request has exactly one loan (the prepared overdue request was written directly).
   expect(await db.loan.count({ where: { requestLine: { requestId } } })).toBe(1);
 });

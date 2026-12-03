@@ -126,7 +126,8 @@ test("TEST-170: Sprint 3 pages have no page-level horizontal scroll at 320, 768 
   let overdueUnitId = 0;
   for (const [category, name, prefix] of ITEM_TYPES) {
     const { itemType } = await createStockedItemType(db, { category, name, prefix, units: 1 });
-    // The longest name is on loan and overdue, so Overdue, the report and the histories have a row.
+    // The longest name is on loan and overdue, with its history, so Overdue, the report and the
+    // histories have rows; the history tables carry the longest event text.
     if (prefix === "KH-DHT") {
       const overdue = await createOverdueRequest(db, {
         borrowerId: borrower.id,
@@ -134,21 +135,24 @@ test("TEST-170: Sprint 3 pages have no page-level horizontal scroll at 320, 768 
         itemTypeId: itemType.id,
         assetTag: "KH-DHT-0002",
         dueAt: new Date(Date.now() - 2 * 86_400_000),
+        withHistory: true,
       });
       overdueUnitId = overdue.unit.id;
     }
   }
 
-  const pages: [user: string, path: string, heading: RegExp][] = [
+  // A history page is measured with its rows: the longest event text must be on the page.
+  const lent = "KH-DHT-0002 (DHT22 temperature and humidity sensor) lent";
+  const pages: [user: string, path: string, heading: RegExp, row?: string][] = [
     ["borrower1", "/catalog?q=sensor", /Catalog/],
-    ["borrower1", "/history", /My history/],
+    ["borrower1", "/history", /My history/, lent],
     ["custodian1", "/overdue", /Overdue/],
     ["custodian1", "/reports/inventory", /Inventory report/],
-    ["custodian1", `/history?borrowerId=${borrower.id}`, /History of Borrower One/],
-    ["custodian1", `/units/${overdueUnitId}/history`, /KH-DHT-0002/],
+    ["custodian1", `/history?borrowerId=${borrower.id}`, /History of Borrower One/, lent],
+    ["custodian1", `/units/${overdueUnitId}/history`, /KH-DHT-0002/, lent],
   ];
   let signedInAs = "";
-  for (const [user, path, heading] of pages) {
+  for (const [user, path, heading, row] of pages) {
     if (user !== signedInAs) {
       if (signedInAs) await page.context().clearCookies();
       await signIn(page, user);
@@ -161,6 +165,8 @@ test("TEST-170: Sprint 3 pages have no page-level horizontal scroll at 320, 768 
         await page.goto(path);
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
         await expect(page.getByText("Loading…")).toHaveCount(0);
+        // Below 768 px the rows are cards and a cell's name starts with its label ("Event: …").
+        if (row) await expect(page.getByRole("cell").filter({ hasText: row })).toBeVisible();
         await expectNoPageHorizontalScroll(page);
         if (width === 320) await evidence(page, testInfo, `TEST-170 ${path} 320 px`);
       });

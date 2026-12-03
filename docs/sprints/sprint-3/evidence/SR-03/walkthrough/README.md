@@ -7,6 +7,7 @@ The suite ran locally against the test database `kithub_test` (PostgreSQL 16 in 
 | File | Commit | What | Result |
 | --- | --- | --- | --- |
 | `e2e.txt` | `951ce57` (`staging` after #128 and #129, plus this branch) | Whole E2E suite | 7 passed, 0 failed, 0 skipped |
+| `e2e-review.txt` | the review fix on #130 (commit below) | Whole E2E suite after the history pages get rows | 7 passed, 0 failed, 0 skipped |
 
 ## What TEST-170 covers
 
@@ -28,10 +29,11 @@ The suite ran locally against the test database `kithub_test` (PostgreSQL 16 in 
 - `/history?borrowerId=…`
 - `/units/:id/history`
 
-The prepared overdue request comes from `createOverdueRequest` in `e2e/support/db.ts`. It writes a `CHECKED_OUT` request whose `ACTIVE` loan is past due.
+The prepared overdue request comes from `createOverdueRequest` in `e2e/support/db.ts`. It writes a `CHECKED_OUT` request whose `ACTIVE` loan is past due. In the narrow-screen test, `withHistory: true` also writes the five entries that the real flow writes: request created, approved and checked out; the unit going on loan; the loan created. As checkout does (F-07 3.6), the request entry has no `unitId`. The three history pages are then measured with their rows. Each step checks that the longest event text, "KH-DHT-0002 (DHT22 temperature and humidity sensor) lent", is on the page.
 
 ## Notes
 
 - TEST-170 is written after F-10 to F-14 are on `staging` (contract 8.1). It checks behaviour that is already built, so there is no RED run.
 - The draft (`9b491db`) was first run without the F-12 search step, because F-12 was not merged yet. On 2026-12-03 the whole suite also passed with F-12 `ebf124c` merged in locally. That merge was not committed. This file is the run on `staging` after #128 (F-12) and #129 (SR-03) merged.
 - No defect was found, so no Issue was opened.
+- **Review on #130 (RBKarnz).** The first version of the narrow-screen test never measured a history table. The prepared request had no history, so the three history pages showed their empty states. The fix adds the entries and the row check above. A first run of the fix failed at `/history` at 320 px: below 768 px a cell's accessible name starts with its card label ("Event: …"), so an exact cell name never matches. The check now matches the cell's text instead. That failed run was not kept, because the test itself was wrong; `e2e-review.txt` is the run after the fix.
