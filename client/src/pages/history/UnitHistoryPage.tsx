@@ -59,7 +59,14 @@ function LoansTable({ loans }: { loans: UnitLoan[] }) {
                   )}
                 </td>
                 <td data-label="Condition" role="cell">
-                  {l.returnCondition === "DAMAGED" ? "Damaged" : l.returnCondition === "GOOD" ? "Good" : ""}
+                  {l.returnCondition === "DAMAGED" ? (
+                    "Damaged"
+                  ) : l.returnCondition === "GOOD" ? (
+                    "Good"
+                  ) : (
+                    // An ACTIVE loan has no condition yet; an empty cell read as a bare "Condition:" card label.
+                    <span className="text-body-secondary">Not returned yet</span>
+                  )}
                 </td>
               </tr>
             ))}
