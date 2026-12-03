@@ -9,6 +9,7 @@ Plan v1.10 splits SR-03 as follows. Teerakarn Noiruksa builds the measurement sc
 | `client-suite.txt` | `64b8e66` | Client whole suite (no client change here) | 129 passed |
 | `perf-dryrun-local-node.md`, `.json` | `6dd387a` plus the scripts, before they were committed | **Dry run only**: `perf-measure.ts` against a local `node dist/index.js` on `kithub_perf`, with the F-13 row skipped | Every measured row 200; highest p95 94.1 ms (`GET /api/requests`, Custodian) |
 | `perf-release-image-rc1.md`, `.json` | `4006f4e` (release `v1.0.0-rc1`, deployed as `kithub-00014-7sm`) | **TEST-164**: `perf-measure.ts` against the server image built from `4006f4e`, on `kithub_perf` | **Pass**: all 8 rows `200`; highest p95 48.3 ms (`GET /api/requests`, Custodian) |
+| `perf-deployed-rc1.md`, `.json`, `deployed-rc1-counts.txt` | `4006f4e` on revision `kithub-00014-7sm` | **TEST-165**: `perf-measure.ts` against the deployed service, with `perf-counts.sql` before and after | **Pass**: all 8 rows `200`; highest p95 64.9 ms (`GET /api/history?borrowerId=`, Custodian); counts equal, no request expired |
 
 Commits on `feature/112-sr03-regression-perf` (stacked on F-12, #128, which is stacked on F-10, #127):
 
@@ -73,6 +74,7 @@ The scripts are ready, and the dry run above shows they work. The measurements t
     3. After: `psql "<connection>" -v since_id=<max history id from step 1> -f server/scripts/perf-counts.sql`.
   - **Expected:** every count is equal before and after, except that each request in the step 3 list moved from `APPROVED` to `EXPIRED`. That list shows one System entry per request, and the history count grows by exactly that number. Sessions are not counted, because signing in writes one (AC-165).
   - **Output file:** both outputs go, unedited, into `deployed-rc1-counts.txt` in this folder, under the headings "Before" and "After". They are followed by one line that states whether the counts match and which request IDs expired.
+  - **Result (2026-12-03): pass.** Run by Teerakarn Noiruksa from Google Cloud Shell. The run first checked that `kithub-00014-7sm` had 100% of the traffic, and it read the passwords and the database user from Secret Manager into shell variables only. It measured with `borrower1` and `custodian1`. Every row gave `200` and the highest p95 was 64.9 ms. Before and after give the same 13 counts (history entries 69, max history id 69), and the expiry list is empty, so no request was in an ended pickup window. No `_perf` data was seeded on the deployed database, and Request #4 was not touched.
   - **Checked locally:** the query was run on `kithub_perf`. It gave the counts of 3.2 (1,510 history entries), and a test `DELETE` in the same read-only session was refused.
 
 ## Decisions taken (contract reading)
