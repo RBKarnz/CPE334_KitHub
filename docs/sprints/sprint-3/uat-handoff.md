@@ -4,8 +4,8 @@
 | --- | --- |
 | Product | KitHub, a web-based inventory and borrowing system (Theme 2, Inventory and Borrowing System) |
 | Course | CPE 334, Final Delivery: independent acceptance of the final product |
-| Version | 1.0 |
-| Date | 2026-12-02 |
+| Version | 1.1 |
+| Date | 2026-12-04 |
 | Product Team | Section 1, TH-037 "FREE ROBUX": Teerakarn Noiruksa (67070501062), Methipat Mansap (67070501071) |
 | Testers | Methipat Mansap (F-10, F-12 cases), Teerakarn Noiruksa (F-11, F-13, F-14 cases), SR03-D6; partner team TH-051 "string a, b" (LECTRA), independent re-test of all cases |
 | Cases | [uat-cases.md](uat-cases.md): UAT3-01 to UAT3-10 and the Lab 6 re-test list (section 5) |
@@ -15,6 +15,7 @@
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-02 | Methipat Mansap | First version (AC-171 preparation, #112): release under test, accounts, data rules, deploy notice and how to report findings. The commit, revision and digest of section 1 are filled in when `v1.0.0-rc1` is deployed |
+| 1.1 | 2026-12-04 | Methipat Mansap | Section 1: the deployed build of `v1.0.0-rc1` (commit, Deploy demo run, revision, image digest) |
 
 ## 1. Release under test
 
@@ -23,7 +24,7 @@
 | Application URL | <https://kithub-itgltxbgxa-as.a.run.app> |
 | Accepted-for-test scope | Sprint 1 to 3 contracts: F-01 to F-14 and SR-03; the Sprint 3 features are F-10 reservation and expiry, F-11 overdue status and limits, F-12 search and filter, F-13 history views, F-14 inventory report |
 | Version under test | Tag `v1.0.0-rc1` on `main` |
-| Deployed build | Commit `<filled at release>`, Deploy demo run `<filled at release>`, Cloud Run revision `<filled at release>`, image digest `<filled at release>` |
+| Deployed build | Commit `4006f4eacd4288cd2201af35e352883109e9230f` (merge of PR #132, deployed 3 Dec 2026), Deploy demo run [47096431860](https://github.com/RBKarnz/CPE334_KitHub/actions/runs/47096431860), Cloud Run revision `kithub-00014-7sm` (100% of traffic), image digest `sha256:64d79e7a9fdeac4b569c1be22f36feb62f3a151a6b53b97f81e7c1dae48591f8` |
 | Out of scope (not defects) | Self-registration, password reset, a user list, rate limiting of sign-in, holidays in the due date or pickup window (D-21, D-22: Monday to Friday only), several users load testing. A request stays Pending when no unit is free (D-17) |
 
 ## 2. Accounts
