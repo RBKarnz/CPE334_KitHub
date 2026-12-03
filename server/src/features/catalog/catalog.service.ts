@@ -4,7 +4,10 @@ import { Prisma, type PrismaClient } from "@prisma/client";
 import { NotFoundError } from "../../core/errors.js";
 import { availableCounts, expireEndedRequests } from "../requests/expiry.js";
 import { isNameViolation, nameTaken } from "./catalog-errors.js";
-import type { CreateCategoryBody, CreateItemTypeBody, EditCategoryBody, EditItemTypeBody } from "./catalog.schemas.js";
+import type { CreateCategoryBody, CreateItemTypeBody, EditCategoryBody, EditItemTypeBody, ItemTypesQuery } from "./catalog.schemas.js";
+
+/** F12-D1: `%`, `_` and the escape character itself are matched literally in an ILIKE pattern. */
+const likeContains = (text: string) => `%${text.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
 
 /** The category representation (F09-D9). */
 const categorySelect = {
@@ -106,6 +109,41 @@ export function catalogService(prisma: PrismaClient) {
           ...category,
           itemTypes: category.itemTypes.map((t) => ({ ...t, availableCount: availableByType.get(t.id) ?? 0 })),
         }));
+      });
+    },
+
+    /**
+     * GET /item-types (contract F-12 5.1): item types matching every given filter (AND), in the
+     * catalog order: category name, item type name, id (F12-D4). Each item has the F04-D6 shape
+     * (F12-D7). Expiry runs first (F-10 3.3), and "available" is the catalog's count (F12-D3).
+     */
+    async listItemTypes(query: ItemTypesQuery) {
+      return prisma.$transaction(async (tx) => {
+        await expireEndedRequests(tx, new Date());
+        if (query.categoryId !== undefined) {
+          const category = await tx.category.findUnique({ where: { id: query.categoryId }, select: { id: true } });
+          if (!category) throw new NotFoundError(`Category ${query.categoryId} does not exist.`);
+        }
+        // ILIKE with an escaped pattern (F12-D1); Prisma's `contains` does not promise to escape wildcards.
+        const matching =
+          query.search === undefined
+            ? undefined
+            : (
+                await tx.$queryRaw<{ id: number }[]>`
+                  SELECT id FROM item_types WHERE name ILIKE ${likeContains(query.search)} ESCAPE '\\'`
+              ).map((r) => r.id);
+        const rows = await tx.itemType.findMany({
+          where: {
+            ...(matching ? { id: { in: matching } } : {}),
+            ...(query.categoryId !== undefined ? { categoryId: query.categoryId } : {}),
+          },
+          orderBy: [{ category: { name: "asc" } }, { name: "asc" }, { id: "asc" }],
+          select: itemTypeSelect,
+        });
+        const counts = await availableCounts(tx, rows.map((r) => r.id));
+        return rows
+          .map(({ category, ...rest }) => ({ ...rest, availableCount: counts.get(rest.id) ?? 0, category }))
+          .filter((t) => query.available === undefined || t.availableCount >= 1);
       });
     },
 

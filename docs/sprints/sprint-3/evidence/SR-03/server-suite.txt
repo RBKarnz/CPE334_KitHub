@@ -1,0 +1,114 @@
+# Server: typecheck and whole suite with the SR-03 regression suites (local)
+Commit: 64b8e661e279d48ee01cff335c122beead4a2aeb feat(#112): NFR-11 scripts perf-seed (_perf guard, data set of 3.2) and perf-measure (5 + 30 GET calls, nearest-rank p95) for TEST-164 and TEST-165
+Started: 2026-12-02T13:47:14Z | Node v24.14.0 | PostgreSQL 16 (docker container kithub-pg, database kithub_test)
+Commands: cd server && npm run typecheck && npm test
+
+
+> kithub-server@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit code: 0
+
+> kithub-server@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 E:/CPE334_KitHub/server
+
+ ✓ tests/api/checkout.test.ts (26 tests) 1923ms
+ ✓ tests/api/requests-multi.test.ts (32 tests) 2366ms
+ ✓ tests/api/requests-decide.test.ts (19 tests) 1372ms
+ ✓ tests/api/checkout-multi.test.ts (22 tests) 1757ms
+ ✓ tests/api/returns.test.ts (8 tests) 916ms
+ ✓ tests/api/borrow-limits.test.ts (11 tests) 1375ms
+ ✓ tests/api/catalog-manage.test.ts (14 tests) 1080ms
+ ✓ tests/api/units-manage.test.ts (10 tests) 972ms
+ ✓ tests/api/inventory-report.test.ts (5 tests) 998ms
+ ✓ tests/api/requests-edit.test.ts (12 tests) 1477ms
+ ✓ tests/api/expiry.test.ts (4 tests) 755ms
+   ✓ TEST-123 (AC-123): an APPROVED request expires on read at its window end, once > TEST-123 (a) to (c): APPROVED 1 ms before the end, EXPIRED at it for both roles, one System entry 306ms
+ ✓ tests/api/item-types-search.test.ts (13 tests) 1147ms
+ ✓ tests/api/requests-create.test.ts (19 tests) 1446ms
+ ✓ tests/api/reservations.test.ts (4 tests) 912ms
+   ✓ TEST-124 (AC-124): availableCount subtracts the quantities of APPROVED requests > TEST-124 (a) to (e): PENDING reserves nothing; approve reserves; cancel, checkout and expiry release 465ms
+ ✓ tests/api/seed.test.ts (8 tests) 1380ms
+ ✓ tests/api/auth.test.ts (14 tests) 678ms
+ ✓ tests/api/regression/access.test.ts (4 tests) 593ms
+ ✓ tests/api/requests-access.test.ts (10 tests) 766ms
+ ✓ tests/api/schema.test.ts (6 tests) 102ms
+ ✓ tests/api/checkout-concurrency.test.ts (3 tests) 965ms
+   ✓ TEST-22 (AC-22): two checkouts of the same unit > TEST-22 (a): two simultaneous checkouts of one unit for two requests create one loan, 5 rounds 493ms
+   ✓ TEST-47 (AC-47): two checkouts of the same request > TEST-47: two simultaneous checkouts of one request with two units create one loan, 5 rounds 417ms
+ ✓ tests/api/requests-edit-concurrency.test.ts (5 tests) 1997ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (a): two cancels: one 200, one 409; one cancel entry, 5 rounds 469ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (b): an edit and a cancel: CANCELLED; either both succeed with loanDays 7, or the edit gets 409, 5 rounds 396ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (c): an edit and an approval: APPROVED; either both succeed (loanDays 7) or the edit gets 409, 5 rounds 444ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (d): a cancel and a rejection: exactly one succeeds; one state entry, 5 rounds 321ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (e): a cancel and an approval: the request ends CANCELLED, 5 rounds 368ms
+ ✓ tests/unit/error-handler.test.ts (7 tests) 55ms
+ ✓ tests/api/checkout-history.test.ts (5 tests) 489ms
+ ✓ tests/api/requests-cancel.test.ts (7 tests) 966ms
+stderr | tests/api/regression/errors.test.ts > TEST-169 (AC-169): one call per error status, each in the SR03-D5 shape > TEST-169: 500 an unexpected error, with none of its internals
+{"time":"2026-12-02T13:47:58.098Z","level":"error","requestId":"80decc84-9247-4d8b-bdd7-e076521d12f0","method":"GET","path":"/api/__regression/throw","error":"Error","message":"prisma: SELECT * FROM users failed at C:\\app\\src\\x.ts:12 stack","stack":"Error: prisma: SELECT * FROM users failed at C:\\app\\src\\x.ts:12 stack\n    at E:\\CPE334_KitHub\\server\\tests\\api\\regression\\errors.test.ts:16:13\n    at Layer.handle [as handle_request] (E:\\CPE334_KitHub\\server\\node_modules\\express\\lib\\router\\layer.js:95:5)\n    at next (E:\\CPE334_KitHub\\server\\node_modules\\express\\lib\\router\\route.js:149:13)\n    at Route.dispatch (E:\\CPE334_KitHub\\server\\node_modules\\express\\lib\\router\\route.js:119:3)\n    at Layer.handle [as handle_request] (E:\\CPE334_KitHub\\server\\node_modules\\express\\lib\\router\\layer.js:95:5)\n    at E:\\CPE334_KitHub\\server\\node_modules\\express\\lib\\router\\index.js:284:15\n    at router.process_params (E:\\CPE334_KitHub\\server\\node_modules\\express\\lib\\router\\index.js:346:12)\n    at next (E:\\CPE334_KitHub\\server\\node_modules\\express\\lib\\router\\index.js:280:10)\n    at E:\\CPE334_KitHub\\server\\node_modules\\express\\lib\\router\\index.js:646:15\n    at next (E:\\CPE334_KitHub\\server\\node_modules\\express\\lib\\router\\index.js:265:14)"}
+
+ ✓ tests/api/regression/errors.test.ts (9 tests) 241ms
+ ✓ tests/api/overdue.test.ts (3 tests) 513ms
+ ✓ tests/api/loans.test.ts (4 tests) 501ms
+ ✓ tests/unit/config.test.ts (10 tests) 8ms
+ ✓ tests/api/due-date-preview.test.ts (5 tests) 542ms
+ ✓ tests/api/units-manage-concurrency.test.ts (4 tests) 1371ms
+   ✓ TEST-119 (AC-119): concurrent catalog management > TEST-119 (a): a retire and a checkout of the same AVAILABLE unit: exactly one wins, 5 rounds 403ms
+   ✓ TEST-119 (AC-119): concurrent catalog management > TEST-119 (b): two adds of KH-SRV-0009 to two item types: one 201, one 409 ASSET_TAG_TAKEN, 5 rounds 323ms
+   ✓ TEST-119 (AC-119): concurrent catalog management > TEST-119 (c) two creates named Robotics: one 201, one 409 NAME_TAKEN, 5 rounds 304ms
+   ✓ TEST-119 (AC-119): concurrent catalog management > TEST-119 (d) Robotics and robotics: one 201, one 409 NAME_TAKEN, 5 rounds 341ms
+ ✓ tests/api/requests-read.test.ts (6 tests) 565ms
+ ✓ tests/unit/request-rules.test.ts (8 tests) 3ms
+ ✓ tests/api/expiry-concurrency.test.ts (2 tests) 1265ms
+   ✓ TEST-129 (AC-129): two simultaneous reads expire a request once > TEST-129: Borrower detail and Custodian list at the window end → both EXPIRED, one entry, 5 rounds 685ms
+   ✓ TEST-130 (AC-130): two simultaneous approvals cannot over-reserve > TEST-130: 3 units, two PENDING requests of 2 → one 200 and one 409 ITEM_TYPE_UNAVAILABLE, 5 rounds 578ms
+ ✓ tests/api/checkout-access.test.ts (8 tests) 559ms
+ ✓ tests/api/returns-concurrency.test.ts (3 tests) 1637ms
+   ✓ TEST-108 (AC-108): concurrent returns > TEST-108 (a): two return-all calls give one 200 and one 409; each loan returned once, 5 rounds 565ms
+   ✓ TEST-108 (AC-108): concurrent returns > TEST-108 (b): early returns of L1 and L2 at once both succeed; exactly one ends the request, 5 rounds 466ms
+   ✓ TEST-108 (AC-108): concurrent returns > TEST-108 (c): a return-all and an early return of L1 at once: one 200, one 409 (never 400), 5 rounds 605ms
+ ✓ tests/api/errors.test.ts (9 tests) 78ms
+ ✓ tests/api/units.test.ts (6 tests) 483ms
+ ✓ tests/unit/due-date.test.ts (18 tests) 4ms
+ ✓ tests/api/item-types.test.ts (5 tests) 504ms
+ ✓ tests/api/requests-decide-concurrency.test.ts (2 tests) 999ms
+   ✓ TEST-86 (AC-86): simultaneous decisions > TEST-86 (a): approve and approve give one 200 and one 409, 5 rounds 490ms
+   ✓ TEST-86 (AC-86): simultaneous decisions > TEST-86 (b): approve and reject give one 200 and one 409; the reason is set only when reject won, 5 rounds 508ms
+ ✓ tests/api/catalog.test.ts (2 tests) 213ms
+ ✓ tests/api/catalog-manage-access.test.ts (2 tests) 244ms
+ ✓ tests/api/requests-concurrency.test.ts (2 tests) 1895ms
+   ✓ TEST-37 (AC-37): concurrent duplicate creates > TEST-37: two parallel creates store one request, 20 runs 1471ms
+   ✓ TEST-69 (d) (AC-69): concurrent multi-line creates that share an item type > TEST-69 (d): Arduino + HC-SR04 and HC-SR04 + ESP32 at once: one 201, one 409; one request and one entry, 5 rounds 423ms
+ ✓ tests/unit/transitions.test.ts (32 tests) 5ms
+ ✓ tests/api/pending-requests.test.ts (1 test) 146ms
+ ✓ tests/api/persistence.test.ts (1 test) 169ms
+ ✓ tests/api/checkout-multi-concurrency.test.ts (1 test) 598ms
+   ✓ TEST-96 (AC-96): two checkouts that share units > TEST-96: one 201 and one 409 UNIT_NOT_AVAILABLE; the loser stays APPROVED with no loan; 5 rounds 598ms
+ ✓ tests/unit/overdue.test.ts (16 tests) 3ms
+ ✓ tests/unit/pickup-window.test.ts (11 tests) 4ms
+ ✓ tests/api/requests-decide-access.test.ts (4 tests) 366ms
+ ✓ tests/api/borrow-limits-concurrency.test.ts (1 test) 675ms
+   ✓ TEST-139 (AC-139): the limit holds under concurrency > TEST-139: 3 held + 2 + 2 at once → one 201 and one 409 BORROW_LIMIT, 5 rounds 674ms
+stderr | tests/api/health.test.ts > GET /api/ready (SDS 6.7) > returns 503 NOT_READY when the database cannot be reached
+{"time":"2026-12-02T13:48:25.262Z","level":"error","requestId":"02648d70-fc76-4fbf-811c-d971fc2f7966","path":"/api/ready","error":"PrismaClientInitializationError","message":"\nInvalid `prisma.$queryRaw()` invocation:\n\n\nCan't reach database server at `127.0.0.1:1`\n\nPlease make sure your database server is running at `127.0.0.1:1`."}
+
+ ✓ tests/api/health.test.ts (4 tests) 2074ms
+   ✓ GET /api/ready (SDS 6.7) > returns 503 NOT_READY when the database cannot be reached 2015ms
+ ✓ tests/api/returns-access.test.ts (1 test) 220ms
+ ✓ tests/unit/perf-lib.test.ts (9 tests) 4ms
+ ✓ tests/api/requests-history.test.ts (1 test) 156ms
+ ✓ tests/unit/checkout-errors.test.ts (3 tests) 3ms
+ ✓ tests/unit/test-db-guard.test.ts (4 tests) 3ms
+ ✓ tests/unit/password.test.ts (2 tests) 904ms
+   ✓ TEST-07 (AC-07): salted adaptive password hashes > TEST-07 (a): cost 12 hashes differ from the plain text and from each other 901ms
+
+ Test Files  58 passed (58)
+      Tests  467 passed (467)
+   Start at  20:47:17
+   Duration  70.98s (transform 1.01s, setup 3.88s, collect 11.55s, tests 43.44s, environment 8ms, prepare 3.33s)
+
+npm test exit code: 0
