@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.18 |
+| Version | 1.19 |
 | Date | 2026-12-02 |
 | Source requirements | `docs/srs.md` v1.7 (FR-01 to FR-30, BR-01 to BR-17, NFR-01 to NFR-12) |
 | Traceability | `docs/traceability.md` |

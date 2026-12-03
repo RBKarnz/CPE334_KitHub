@@ -42,7 +42,7 @@ export function MyRequestsPage() {
                   {r.loanDays != null && ` · ${r.loanDays} day${r.loanDays === 1 ? "" : "s"}`}
                 </small>
               </div>
-              {/* F-10 (4.2): the pickup window under the badge; F-11 (4.2): the Overdue marker beside it. */}
+              {/* F-11 (4.2): the Overdue marker next to the badge; F-10 (4.2): the pickup window under it. */}
               <div className="kh-request-state">
                 <span className="kh-badges">
                   <StatusBadge status={r.status} />
