@@ -1,6 +1,7 @@
 // TEST-166 to TEST-168 (AC-166 to AC-168): access regression over every route of routes.ts, and
 // the guard of SR03-D4 (contract SR-03 3.5, SDS 7.1). Regression tests over existing behaviour:
 // they are expected to pass; a failure is a defect (8.1).
+import { ActorType, HistoryEntity } from "@prisma/client";
 import type { Express } from "express";
 import request from "supertest";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -17,7 +18,10 @@ beforeEach(async () => {
   await resetDb(prisma);
 });
 
-/** One record of each kind (TEST-166): B1 owns a PENDING request and a CHECKED_OUT request with an ACTIVE loan. */
+/**
+ * One record of each kind (TEST-166): B1 owns a PENDING request and a CHECKED_OUT request with an
+ * ACTIVE loan, and a history entry on each.
+ */
 async function world() {
   const w = await createCheckoutWorld(prisma);
   const unit = await createUnit(prisma, { itemTypeId: w.arduino.id });
@@ -26,6 +30,15 @@ async function world() {
   const { request: out, loan } = await createActiveLoan(prisma, { borrowerId: w.b1.id, custodianId: w.c1.id, itemTypeId: w.multimeter.id, unitId: loaned.id });
   // Overdue, so B1's request is in a Custodian's ?overdue=true list (TEST-168 needs it in a list).
   await prisma.loan.update({ where: { id: loan.id }, data: { dueAt: new Date(Date.now() - 86_400_000) } });
+  // History of B1's requests (the factories write none), so a Custodian's GET /history?borrowerId=
+  // lists them and TEST-168 can show that B2's GET /history does not (F-13 3.3).
+  const by = { actorType: ActorType.USER };
+  await prisma.historyEntry.createMany({
+    data: [
+      { ...by, actorUserId: w.b1.id, entityType: HistoryEntity.REQUEST, requestId: pending.id, action: "CREATED", toStatus: "PENDING" },
+      { ...by, actorUserId: w.c1.id, entityType: HistoryEntity.LOAN, requestId: out.id, loanId: loan.id, unitId: loaned.id, action: "CREATED", toStatus: "ACTIVE" },
+    ],
+  });
   const itemType = await prisma.itemType.findUniqueOrThrow({ where: { id: w.arduino.id } });
   const ids: Ids = {
     categoryId: itemType.categoryId,
@@ -34,6 +47,7 @@ async function world() {
     requestId: pending.id,
     lineId: pending.lines[0].id,
     loanId: loan.id,
+    borrowerId: w.b1.id,
   };
   return { ...w, ids, pending, out, loan };
 }
@@ -116,7 +130,7 @@ describe("TEST-167 (AC-167): the wrong role → 403 and nothing changes", () => 
 });
 
 describe("TEST-168 (AC-168): another Borrower's records", () => {
-  it("TEST-168: B2 gets 404 on B1's request and never sees B1's records in a list; nothing changes", async () => {
+  it("TEST-168: B2 gets 404 on B1's request and never sees B1's records in a list (requests, overdue, loans, history); nothing changes", async () => {
     const w = await world();
     const b2 = await signIn(app, "borrower2");
     const custodian = await signIn(app, "custodian1");
@@ -138,7 +152,7 @@ describe("TEST-168 (AC-168): another Borrower's records", () => {
       const label = row.url(w.ids);
       expect(row.requestIdsIn, `${label} names how to read its request IDs`).toBeDefined();
       // The same list as a Custodian holds B1's records, so their absence for B2 means something.
-      const all = await call(row, w.ids, custodian);
+      const all = await call(row, w.ids, custodian, row.custodianUrl?.(w.ids));
       expect(all.status, label).toBe(200);
       expect(row.requestIdsIn!(all.body).some((id) => b1Requests.includes(id)), `Custodian ${label}`).toBe(true);
 

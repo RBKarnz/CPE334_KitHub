@@ -13,6 +13,8 @@ export interface Ids {
   requestId: number;
   lineId: number;
   loanId: number;
+  /** The Borrower who owns requestId (B1), for a Custodian's GET /history?borrowerId= (F-13). */
+  borrowerId: number;
 }
 
 export interface RouteRow {
@@ -29,12 +31,23 @@ export interface RouteRow {
    * Borrower must get as 404; "list" returns records, from which another Borrower's are left out.
    */
   owned?: "record" | "list";
-  /** For an "list" row: the request IDs its items belong to. */
-  requestIdsIn?: (body: { items: unknown[] }) => number[];
+  /** For a "list" row: the request IDs its items (or history entries) belong to. */
+  requestIdsIn?: (body: ListBody) => number[];
+  /**
+   * For a "list" row whose Custodian call needs its own URL (GET /history takes borrowerId from a
+   * Custodian and refuses it from a Borrower, F13-D3). Without it the Custodian calls `url`.
+   */
+  custodianUrl?: (ids: Ids) => string;
 }
 
-const itemIds = (body: { items: unknown[] }) => (body.items as { id: number }[]).map((i) => i.id);
-const loanRequestIds = (body: { items: unknown[] }) => (body.items as { request: { id: number } }[]).map((i) => i.request.id);
+/** A list response: `items` (requests, loans) or `entries` (GET /history, contract F-13 5.2). */
+type ListBody = { items?: unknown[]; entries?: unknown[] };
+
+const itemIds = (body: ListBody) => ((body.items ?? []) as { id: number }[]).map((i) => i.id);
+/** History entries carry `request: { id } | null` (contract F-13 3.4); entries without a request are skipped. */
+const historyRequestIds = (body: ListBody) =>
+  ((body.entries ?? []) as { request: { id: number } | null }[]).flatMap((i) => (i.request ? [i.request.id] : []));
+const loanRequestIds = (body: ListBody) => ((body.items ?? []) as { request: { id: number } }[]).map((i) => i.request.id);
 
 const id = (n: number) => String(n);
 
@@ -114,6 +127,18 @@ export const ROUTES: RouteRow[] = [
     body: (i) => ({ loans: [{ loanId: i.loanId, condition: "GOOD" }] }),
   },
   { method: "POST", path: "/loans/:id/return", access: "custodian", url: (i) => `/loans/${id(i.loanId)}/return`, body: () => ({ condition: "GOOD" }) },
+
+  // History (F-13).
+  { method: "GET", path: "/units/:id/history", access: "custodian", url: (i) => `/units/${id(i.unitId)}/history` },
+  {
+    method: "GET",
+    path: "/history",
+    access: "signed-in",
+    url: () => "/history",
+    custodianUrl: (i) => `/history?borrowerId=${id(i.borrowerId)}`,
+    owned: "list",
+    requestIdsIn: historyRequestIds,
+  },
 
   // Reports (F-14).
   { method: "GET", path: "/reports/inventory", access: "custodian", url: () => "/reports/inventory" },
