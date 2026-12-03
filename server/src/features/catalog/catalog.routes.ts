@@ -5,6 +5,7 @@ import { validate } from "../../core/middleware/validate.js";
 import {
   catalogQuery,
   createCategoryBody,
+  itemTypesQuery,
   createItemTypeBody,
   editCategoryBody,
   editItemTypeBody,
@@ -13,6 +14,7 @@ import {
   type CreateItemTypeBody,
   type EditCategoryBody,
   type EditItemTypeBody,
+  type ItemTypesQuery,
 } from "./catalog.schemas.js";
 import { catalogService } from "./catalog.service.js";
 
@@ -31,6 +33,15 @@ export function catalogRouter(prisma: PrismaClient): Router {
   router.get("/categories", authenticate(prisma), validate({ query: catalogQuery }), async (_req, res, next) => {
     try {
       res.status(200).json({ items: await service.listCategories() });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  // F-12 (5.1): either role; search, categoryId and available, strict (3.4). 401 → 400 → 404.
+  router.get("/item-types", authenticate(prisma), validate({ query: itemTypesQuery }), async (req, res, next) => {
+    try {
+      res.status(200).json({ items: await service.listItemTypes(req.query as unknown as ItemTypesQuery) });
     } catch (err) {
       next(err);
     }

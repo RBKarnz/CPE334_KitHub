@@ -1,9 +1,13 @@
 // Catalog with available counts (contract F-02 4.1, FR-04) and its management by Custodians:
 // categories and item types (contract F-09 3, 5.1, 5.2).
-import { Prisma, UnitStatus, type PrismaClient } from "@prisma/client";
+import { Prisma, type PrismaClient } from "@prisma/client";
 import { NotFoundError } from "../../core/errors.js";
+import { availableCounts, expireEndedRequests } from "../requests/expiry.js";
 import { isNameViolation, nameTaken } from "./catalog-errors.js";
-import type { CreateCategoryBody, CreateItemTypeBody, EditCategoryBody, EditItemTypeBody } from "./catalog.schemas.js";
+import type { CreateCategoryBody, CreateItemTypeBody, EditCategoryBody, EditItemTypeBody, ItemTypesQuery } from "./catalog.schemas.js";
+
+/** F12-D1: `%`, `_` and the escape character itself are matched literally in an ILIKE pattern. */
+const likeContains = (text: string) => `%${text.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
 
 /** The category representation (F09-D9). */
 const categorySelect = {
@@ -65,12 +69,10 @@ export function catalogService(prisma: PrismaClient) {
     return category;
   }
 
-  /** The item type as F04-D6: with its available count and category. */
-  async function itemTypeView(id: number) {
-    const [itemType, availableCount] = await Promise.all([
-      prisma.itemType.findUniqueOrThrow({ where: { id }, select: itemTypeSelect }),
-      prisma.unit.count({ where: { itemTypeId: id, status: UnitStatus.AVAILABLE } }),
-    ]);
+  /** The item type as F04-D6: with its available count (reservations subtracted, F-10) and category. */
+  async function itemTypeView(id: number, client: Prisma.TransactionClient = prisma) {
+    const itemType = await client.itemType.findUniqueOrThrow({ where: { id }, select: itemTypeSelect });
+    const availableCount = (await availableCounts(client, [id])).get(id) ?? 0;
     const { category, ...rest } = itemType;
     return { ...rest, availableCount, category };
   }
@@ -78,40 +80,81 @@ export function catalogService(prisma: PrismaClient) {
   return {
     /** Categories and item types by name (F02-D3). No unit IDs or asset tags (F02-D7). */
     async listCategories() {
-      const [categories, available] = await Promise.all([
-        prisma.category.findMany({
-          orderBy: [{ name: "asc" }, { id: "asc" }],
-          select: {
-            ...categorySelect,
-            itemTypes: {
-              orderBy: [{ name: "asc" }, { id: "asc" }],
-              select: {
-                id: true,
-                name: true,
-                description: true,
-                isKit: true,
-                maxLoanDays: true,
-                maxQuantityPerRequest: true,
+      // F-10 3.3: expiry first, in one transaction with the read, so the counts drop ended reservations.
+      return prisma.$transaction(async (tx) => {
+        await expireEndedRequests(tx, new Date());
+        const [categories, availableByType] = await Promise.all([
+          tx.category.findMany({
+            orderBy: [{ name: "asc" }, { id: "asc" }],
+            select: {
+              ...categorySelect,
+              itemTypes: {
+                orderBy: [{ name: "asc" }, { id: "asc" }],
+                select: {
+                  id: true,
+                  name: true,
+                  description: true,
+                  isKit: true,
+                  maxLoanDays: true,
+                  maxQuantityPerRequest: true,
+                },
               },
             },
-          },
-        }),
-        // One grouped count on units (itemTypeId, status), never stored (DD-08).
-        prisma.unit.groupBy({ by: ["itemTypeId"], where: { status: UnitStatus.AVAILABLE }, _count: { _all: true } }),
-      ]);
+          }),
+          // AVAILABLE units minus APPROVED quantities, one statement, never stored (DD-08, F10-D10).
+          availableCounts(tx),
+        ]);
 
-      const availableByType = new Map(available.map((row) => [row.itemTypeId, row._count._all]));
-      return categories.map((category) => ({
-        ...category,
-        itemTypes: category.itemTypes.map((t) => ({ ...t, availableCount: availableByType.get(t.id) ?? 0 })),
-      }));
+        return categories.map((category) => ({
+          ...category,
+          itemTypes: category.itemTypes.map((t) => ({ ...t, availableCount: availableByType.get(t.id) ?? 0 })),
+        }));
+      });
+    },
+
+    /**
+     * GET /item-types (contract F-12 5.1): item types matching every given filter (AND), in the
+     * catalog order: category name, item type name, id (F12-D4). Each item has the F04-D6 shape
+     * (F12-D7). Expiry runs first (F-10 3.3), and "available" is the catalog's count (F12-D3).
+     */
+    async listItemTypes(query: ItemTypesQuery) {
+      return prisma.$transaction(async (tx) => {
+        await expireEndedRequests(tx, new Date());
+        if (query.categoryId !== undefined) {
+          const category = await tx.category.findUnique({ where: { id: query.categoryId }, select: { id: true } });
+          if (!category) throw new NotFoundError(`Category ${query.categoryId} does not exist.`);
+        }
+        // ILIKE with an escaped pattern (F12-D1); Prisma's `contains` does not promise to escape wildcards.
+        const matching =
+          query.search === undefined
+            ? undefined
+            : (
+                await tx.$queryRaw<{ id: number }[]>`
+                  SELECT id FROM item_types WHERE name ILIKE ${likeContains(query.search)} ESCAPE '\\'`
+              ).map((r) => r.id);
+        const rows = await tx.itemType.findMany({
+          where: {
+            ...(matching ? { id: { in: matching } } : {}),
+            ...(query.categoryId !== undefined ? { categoryId: query.categoryId } : {}),
+          },
+          orderBy: [{ category: { name: "asc" } }, { name: "asc" }, { id: "asc" }],
+          select: itemTypeSelect,
+        });
+        const counts = await availableCounts(tx, rows.map((r) => r.id));
+        return rows
+          .map(({ category, ...rest }) => ({ ...rest, availableCount: counts.get(rest.id) ?? 0, category }))
+          .filter((t) => query.available === undefined || t.availableCount >= 1);
+      });
     },
 
     /** GET /item-types/:id (contract F-04 5.1, F04-D6): the same for both roles, no units. */
     async getItemType(id: number) {
-      const exists = await prisma.itemType.findUnique({ where: { id }, select: { id: true } });
-      if (!exists) throw new NotFoundError(`Item type ${id} does not exist.`);
-      return itemTypeView(id);
+      return prisma.$transaction(async (tx) => {
+        await expireEndedRequests(tx, new Date());
+        const exists = await tx.itemType.findUnique({ where: { id }, select: { id: true } });
+        if (!exists) throw new NotFoundError(`Item type ${id} does not exist.`);
+        return itemTypeView(id, tx);
+      });
     },
 
     /** POST /categories (F-09 5.1). No history entry (F09-D8). */

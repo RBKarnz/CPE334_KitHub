@@ -12,6 +12,8 @@ const LINKS: Record<Role, { to: string; label: string }[]> = {
     { to: "/requests/new", label: "New request" },
     { to: "/requests", label: "My requests" },
     { to: "/loans", label: "My loans" },
+    // F-13 (contract F-13 4.2): the Borrower's own history.
+    { to: "/history", label: "History" },
   ],
   CUSTODIAN: [
     // Renamed by F-07 (F07-D6): the APPROVED requests waiting for checkout.
@@ -22,6 +24,10 @@ const LINKS: Record<Role, { to: string; label: string }[]> = {
     { to: "/catalog", label: "Catalog" },
     // F-09 (contract F-09 4.1): categories, item types and units.
     { to: "/manage", label: "Manage catalog" },
+    // F-11 (contract F-11 4.4): requests past their due date.
+    { to: "/overdue", label: "Overdue" },
+    // F-13 (contract F-13 4.3, F13-D7): a Borrower's history is opened from their request.
+    { to: "/history", label: "History" },
     // F-14 (contract F-14 4.2): the inventory report.
     { to: "/reports/inventory", label: "Reports" },
   ],
@@ -48,7 +54,8 @@ export function NavBar() {
 
   return (
     <>
-      <nav className="kh-nav" aria-label="Main">
+      {/* The Custodian has more links than one row holds below 1400 px (F-11 adds Overdue): theme.css. */}
+      <nav className={user.role === "CUSTODIAN" ? "kh-nav kh-nav-custodian" : "kh-nav"} aria-label="Main">
         {/* One set of elements for every width; the layout changes in CSS only (theme.css). */}
         <div className="container kh-nav-inner">
           <NavLink className="kh-brand" to={landingPath(user.role)}>

@@ -1,0 +1,6883 @@
+# RED, client: typecheck and whole suite on the pre-change code (local)
+Commit: 82da7ee47f5e329dc50f1c54430e2b077c989072 test(#109): F-12 search and filter, TEST-142 to TEST-149 (RED)
+Started: 2026-12-02T13:18:02Z | Node v24.14.0
+Commands: cd client && npx tsc --noEmit && npm test
+
+tsc exit code: 0
+
+> kithub-client@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 E:/CPE334_KitHub/client
+
+stderr | tests/catalog.test.tsx > TEST-17 (AC-17): catalog loading, empty and error states > TEST-17: shows Loading… until the slow response arrives
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/PendingRequestsPage.test.tsx > TEST-25 (AC-25): Ready for checkout states > TEST-25 (a): shows Loading… until the first response
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/my-requests.test.tsx > TEST-17 (AC-17): My requests loading, empty and error states > TEST-17: shows Loading…, then each request with its line, state and Bangkok time
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/CheckoutDialog.test.tsx > TEST-49 (AC-49): checkout dialog > TEST-49 (a): lists the AVAILABLE units of the line's item type; confirm is disabled until one is chosen
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/ReturnDialog.test.tsx > TEST-109 (AC-109): return controls on the request detail > TEST-109: a Borrower sees no return control
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/request-decision.test.tsx > TEST-89 (AC-89): approve and reject on the request detail > TEST-89 (a): a PENDING request shows Approve and Reject to a Custodian, with the loan length and history
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/catalog.test.tsx (7 tests) 238ms
+ ✓ tests/PendingRequestsPage.test.tsx (5 tests) 211ms
+stderr | tests/App.test.tsx > F-01 UI > a first visit with no session opens the sign-in page with no message
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/expiry.test.tsx > TEST-131 (AC-131) (a): Borrower My requests and request detail > TEST-131 (a): My requests shows Pick up by for APPROVED and Not picked up by with Expired for EXPIRED
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/my-requests.test.tsx (9 tests) 309ms
+stderr | tests/request-edit-cancel.test.tsx > TEST-79 (AC-79): Edit and Cancel on the Borrower's request > TEST-79 (a): the Borrower's PENDING request shows the right controls
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/ReturnDialog.test.tsx (4 tests) 354ms
+stderr | tests/catalog-search.test.tsx > TEST-148 (AC-148): search, category and available only > TEST-148 (a) to (c): each control narrows the list, calls the API once and goes into the URL
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/LoansPage.test.tsx > TEST-101 (AC-101) (d): loans pages > TEST-101 (d): My loans shows Loading… first, then the rows with item type, asset tag, request and dates
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/inventory-report.test.tsx > TEST-163 (AC-163): Reports page > TEST-163 (a): rows, a bold totals row and Generated time; a Reports link
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/AllRequestsPage.test.tsx > TEST-88 (AC-88): All requests page > TEST-88 (a): shows Loading… while the list loads
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/ManageUnitsPage.test.tsx > TEST-121 (AC-121): units of an item type > TEST-121 (e): Loading…, then the header and every unit with its state; actions only where allowed
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/ManageCatalogPage.test.tsx > TEST-121 (AC-121): Manage catalog page > TEST-121 (a): Loading…, then the empty text
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/NewRequestPage.test.tsx > TEST-71 (AC-71): new request form > TEST-71 (a): ?itemTypeId=3 starts with Arduino × 1, loan length 14, quantities 1 to 2
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/ItemTypePage.test.tsx > TEST-63 (AC-63): item type detail > TEST-63 (a), (b): Loading…, then the name, category, description, limits, count and the Request link
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/request-decision.test.tsx (7 tests) 536ms
+ ✓ tests/LoansPage.test.tsx (4 tests) 392ms
+ ✓ tests/inventory-report.test.tsx (6 tests) 424ms
+ ✓ tests/ItemTypePage.test.tsx (5 tests) 455ms
+ ✓ tests/AllRequestsPage.test.tsx (6 tests) 502ms
+ ✓ tests/App.test.tsx (10 tests) 565ms
+ ✓ tests/expiry.test.tsx (7 tests) 583ms
+ ✓ tests/CheckoutDialog.test.tsx (15 tests) 894ms
+ ✓ tests/ManageUnitsPage.test.tsx (7 tests) 718ms
+ ✓ tests/request-edit-cancel.test.tsx (11 tests) 732ms
+ ✓ tests/ManageCatalogPage.test.tsx (9 tests) 796ms
+ ✓ tests/NewRequestPage.test.tsx (8 tests) 972ms
+ ❯ tests/catalog-search.test.tsx (9 tests | 8 failed) 4349ms
+   × TEST-148 (AC-148): search, category and available only > TEST-148 (a) to (c): each control narrows the list, calls the API once and goes into the URL 1177ms
+     → Unable to find a label with the text of: Search item types
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+   × TEST-148 (AC-148): search, category and available only > TEST-148 (d): filters in the URL prefill the controls and give one call with both 28ms
+     → Unable to find a label with the text of: Search item types
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+   × TEST-149 (AC-149): states, Clear filters and invalid URL values > TEST-149 (a): Loading… while the filtered list is on its way 9ms
+     → expect(element).toBeInTheDocument()
+
+element could not be found in the document
+   × TEST-149 (AC-149): states, Clear filters and invalid URL values > TEST-149 (b): an error shows the message, and Try again calls again 1013ms
+     → Unable to find an element with the text: Something went wrong.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+   × TEST-149 (AC-149): states, Clear filters and invalid URL values > TEST-149 (c): no match shows the message; Clear filters resets the controls, the URL and the list 1008ms
+     → Unable to find an element with the text: No item types match these filters.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+   × TEST-149 (AC-149): states, Clear filters and invalid URL values > TEST-149 (d): invalid values in the URL are ignored: defaults and the unfiltered catalog 29ms
+     → Unable to find a label with the text of: Category
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+   × TEST-149 (AC-149): states, Clear filters and invalid URL values > TEST-149 (e): an unknown category from the URL shows the API's 404 with Clear filters 1006ms
+     → Unable to find an element with the text: Category 999 does not exist.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+   × TEST-149 (AC-149): states, Clear filters and invalid URL values > TEST-149: the three controls have labels 45ms
+     → Unable to find an accessible element with the role "search"
+
+Here are the accessible roles:
+
+  navigation:
+
+  Name "Main":
+  <nav
+    aria-label="Main"
+    class="kh-nav"
+  />
+
+  --------------------------------------------------
+  link:
+
+  Name "KitHub":
+  <a
+    aria-current="page"
+    class="kh-brand active"
+    href="/catalog"
+  />
+
+  Name "Catalog":
+  <a
+    aria-current="page"
+    class="kh-nav-link active"
+    href="/catalog"
+  />
+
+  Name "New request":
+  <a
+    class="kh-nav-link"
+    href="/requests/new"
+  />
+
+  Name "My requests":
+  <a
+    class="kh-nav-link"
+    href="/requests"
+  />
+
+  Name "My loans":
+  <a
+    class="kh-nav-link"
+    href="/loans"
+  />
+
+  Name "Arduino Uno R3":
+  <a
+    href="/catalog/item-types/3"
+  />
+
+  Name "ESP32 DevKitC":
+  <a
+    href="/catalog/item-types/4"
+  />
+
+  Name "HC-SR04 ultrasonic sensor":
+  <a
+    href="/catalog/item-types/7"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul
+    class="kh-nav-links"
+  />
+
+  Name "":
+  <ul
+    class="kh-panel kh-rows"
+  />
+
+  Name "":
+  <ul
+    class="kh-panel kh-rows"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li
+    class="kh-row kh-catalog-row"
+  />
+
+  Name "":
+  <li
+    class="kh-row kh-catalog-row"
+  />
+
+  Name "":
+  <li
+    class="kh-row kh-catalog-row"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Sign out":
+  <button
+    class="btn btn-sm kh-signout"
+    type="button"
+  />
+
+  Name "Request Arduino Uno R3":
+  <button
+    aria-label="Request Arduino Uno R3"
+    class="btn btn-primary btn-sm px-3"
+    type="button"
+  />
+
+  Name "Request ESP32 DevKitC":
+  <button
+    aria-label="Request ESP32 DevKitC"
+    class="btn btn-primary btn-sm px-3"
+    disabled=""
+    type="button"
+  />
+
+  Name "Request HC-SR04 ultrasonic sensor":
+  <button
+    aria-label="Request HC-SR04 ultrasonic sensor"
+    class="btn btn-primary btn-sm px-3"
+    type="button"
+  />
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  <main
+    class="container kh-main"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Catalog":
+  <h1
+    class="kh-page-title kh-page-title-row"
+  />
+
+  Name "Microcontroller boards":
+  <h2
+    class="kh-section-title"
+    id="category-2"
+  />
+
+  Name "Sensors and modules":
+  <h2
+    class="kh-section-title"
+    id="category-5"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "Microcontroller boards":
+  <section
+    aria-labelledby="category-2"
+    class="kh-category"
+  />
+
+  Name "Sensors and modules":
+  <section
+    aria-labelledby="category-5"
+    class="kh-category"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/catalog-search.test.tsx > TEST-148 (AC-148): search, category and available only > TEST-148 (a) to (c): each control narrows the list, calls the API once and goes into the URL
+TestingLibraryElementError: Unable to find a label with the text of: Search item types
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/catalog-search.test.tsx:80:35
+     78| 
+     79|     // (a) typing waits 300 ms, then one call.
+     80|     fireEvent.change(await screen.findByLabelText("Search item types")…
+       |                                   ^
+     81|     await waitFor(() => expect(itemTypeCalls()).toEqual(["GET /api/ite…
+     82|     await waitFor(() => expect(screen.queryByText("ESP32 DevKitC")).no…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/catalog-search.test.tsx > TEST-148 (AC-148): search, category and available only > TEST-148 (d): filters in the URL prefill the controls and give one call with both
+TestingLibraryElementError: Unable to find a label with the text of: Search item types
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ searchBox tests/catalog-search.test.tsx:66:32
+     64| 
+     65| const itemTypeCalls = () => stub.calls.filter((c) => c.startsWith("GET…
+     66| const searchBox = () => screen.getByLabelText("Search item types");
+       |                                ^
+     67| const categorySelect = () => screen.getByLabelText("Category");
+     68| const availableOnly = () => screen.getByLabelText("Available only");
+ ❯ tests/catalog-search.test.tsx:104:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/catalog-search.test.tsx > TEST-149 (AC-149): states, Clear filters and invalid URL values > TEST-149 (a): Loading… while the filtered list is on its way
+Error: expect(element).toBeInTheDocument()
+
+element could not be found in the document
+ ❯ tests/catalog-search.test.tsx:123:49
+    121|     const slow = deferred<{ status: number; body?: unknown }>();
+    122|     renderCatalog("/catalog?q=ard", { "GET /api/item-types?search=ard"…
+    123|     expect(await screen.findByText("Loading…")).toBeInTheDocument();
+       |                                                 ^
+    124|     slow.resolve({ status: 200, body: { items: [arduino] } });
+    125|     expect(await screen.findByRole("link", { name: "Arduino Uno R3" })…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/catalog-search.test.tsx > TEST-149 (AC-149): states, Clear filters and invalid URL values > TEST-149 (b): an error shows the message, and Try again calls again
+TestingLibraryElementError: Unable to find an element with the text: Something went wrong.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/catalog-search.test.tsx:135:25
+    133|       ],
+    134|     });
+    135|     expect(await screen.findByText("Something went wrong.")).toBeInThe…
+       |                         ^
+    136|     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    137|     expect(await screen.findByRole("link", { name: "Arduino Uno R3" })…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/catalog-search.test.tsx > TEST-149 (AC-149): states, Clear filters and invalid URL values > TEST-149 (c): no match shows the message; Clear filters resets the controls, the URL and the list
+TestingLibraryElementError: Unable to find an element with the text: No item types match these filters.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/catalog-search.test.tsx:145:25
+    143|       "GET /api/item-types?search=zzz&categoryId=5&available=true": [{…
+    144|     });
+    145|     expect(await screen.findByText("No item types match these filters.…
+       |                         ^
+    146|     fireEvent.click(screen.getByRole("button", { name: "Clear filters"…
+    147| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/catalog-search.test.tsx > TEST-149 (AC-149): states, Clear filters and invalid URL values > TEST-149 (d): invalid values in the URL are ignored: defaults and the unfiltered catalog
+TestingLibraryElementError: Unable to find a label with the text of: Category
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ categorySelect tests/catalog-search.test.tsx:67:37
+     65| const itemTypeCalls = () => stub.calls.filter((c) => c.startsWith("GET…
+     66| const searchBox = () => screen.getByLabelText("Search item types");
+     67| const categorySelect = () => screen.getByLabelText("Category");
+       |                                     ^
+     68| const availableOnly = () => screen.getByLabelText("Available only");
+     69| 
+ ❯ tests/catalog-search.test.tsx:159:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/catalog-search.test.tsx > TEST-149 (AC-149): states, Clear filters and invalid URL values > TEST-149 (e): an unknown category from the URL shows the API's 404 with Clear filters
+TestingLibraryElementError: Unable to find an element with the text: Category 999 does not exist.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/catalog-search.test.tsx:170:25
+    168|       "GET /api/item-types?categoryId=999": [{ status: 404, body: erro…
+    169|     });
+    170|     expect(await screen.findByText("Category 999 does not exist.")).to…
+       |                         ^
+    171|     expect(screen.getByRole("button", { name: "Clear filters" })).toBe…
+    172|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/catalog-search.test.tsx > TEST-149 (AC-149): states, Clear filters and invalid URL values > TEST-149: the three controls have labels
+TestingLibraryElementError: Unable to find an accessible element with the role "search"
+
+Here are the accessible roles:
+
+  navigation:
+
+  Name "Main":
+  <nav
+    aria-label="Main"
+    class="kh-nav"
+  />
+
+  --------------------------------------------------
+  link:
+
+  Name "KitHub":
+  <a
+    aria-current="page"
+    class="kh-brand active"
+    href="/catalog"
+  />
+
+  Name "Catalog":
+  <a
+    aria-current="page"
+    class="kh-nav-link active"
+    href="/catalog"
+  />
+
+  Name "New request":
+  <a
+    class="kh-nav-link"
+    href="/requests/new"
+  />
+
+  Name "My requests":
+  <a
+    class="kh-nav-link"
+    href="/requests"
+  />
+
+  Name "My loans":
+  <a
+    class="kh-nav-link"
+    href="/loans"
+  />
+
+  Name "Arduino Uno R3":
+  <a
+    href="/catalog/item-types/3"
+  />
+
+  Name "ESP32 DevKitC":
+  <a
+    href="/catalog/item-types/4"
+  />
+
+  Name "HC-SR04 ultrasonic sensor":
+  <a
+    href="/catalog/item-types/7"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul
+    class="kh-nav-links"
+  />
+
+  Name "":
+  <ul
+    class="kh-panel kh-rows"
+  />
+
+  Name "":
+  <ul
+    class="kh-panel kh-rows"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li
+    class="kh-row kh-catalog-row"
+  />
+
+  Name "":
+  <li
+    class="kh-row kh-catalog-row"
+  />
+
+  Name "":
+  <li
+    class="kh-row kh-catalog-row"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Sign out":
+  <button
+    class="btn btn-sm kh-signout"
+    type="button"
+  />
+
+  Name "Request Arduino Uno R3":
+  <button
+    aria-label="Request Arduino Uno R3"
+    class="btn btn-primary btn-sm px-3"
+    type="button"
+  />
+
+  Name "Request ESP32 DevKitC":
+  <button
+    aria-label="Request ESP32 DevKitC"
+    class="btn btn-primary btn-sm px-3"
+    disabled=""
+    type="button"
+  />
+
+  Name "Request HC-SR04 ultrasonic sensor":
+  <button
+    aria-label="Request HC-SR04 ultrasonic sensor"
+    class="btn btn-primary btn-sm px-3"
+    type="button"
+  />
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  <main
+    class="container kh-main"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Catalog":
+  <h1
+    class="kh-page-title kh-page-title-row"
+  />
+
+  Name "Microcontroller boards":
+  <h2
+    class="kh-section-title"
+    id="category-2"
+  />
+
+  Name "Sensors and modules":
+  <h2
+    class="kh-section-title"
+    id="category-5"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "Microcontroller boards":
+  <section
+    aria-labelledby="category-2"
+    class="kh-category"
+  />
+
+  Name "Sensors and modules":
+  <section
+    aria-labelledby="category-5"
+    class="kh-category"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          aria-current="page"
+          class="kh-brand active"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Catalog
+      </h1>
+      <section
+        aria-labelledby="category-2"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-2"
+        >
+          Microcontroller boards
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/3"
+              >
+                Arduino Uno R3
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              2 available
+            </span>
+            <button
+              aria-label="Request Arduino Uno R3"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/4"
+              >
+                ESP32 DevKitC
+              </a>
+            </span>
+            <span
+              class="kh-available text-body-secondary"
+            >
+              None available
+            </span>
+            <button
+              aria-label="Request ESP32 DevKitC"
+              class="btn btn-primary btn-sm px-3"
+              disabled=""
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="category-5"
+        class="kh-category"
+      >
+        <h2
+          class="kh-section-title"
+          id="category-5"
+        >
+          Sensors and modules
+        </h2>
+        <ul
+          class="kh-panel kh-rows"
+        >
+          <li
+            class="kh-row kh-catalog-row"
+          >
+            <span
+              class="kh-item-name"
+            >
+              <a
+                href="/catalog/item-types/7"
+              >
+                HC-SR04 ultrasonic sensor
+              </a>
+            </span>
+            <span
+              class="kh-available"
+            >
+              1 available
+            </span>
+            <button
+              aria-label="Request HC-SR04 ultrasonic sensor"
+              class="btn btn-primary btn-sm px-3"
+              type="button"
+            >
+              Request
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/catalog-search.test.tsx:177:24
+    175|     renderCatalog("/catalog");
+    176|     await screen.findByRole("heading", { name: "Microcontroller boards…
+    177|     const bar = screen.getByRole("search");
+       |                        ^
+    178|     expect(within(bar).getByLabelText("Search item types")).toHaveAttr…
+    179|     expect(within(bar).getByLabelText("Category")).toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+ Test Files  1 failed | 16 passed (17)
+      Tests  8 failed | 121 passed (129)
+   Start at  20:18:06
+   Duration  6.81s (transform 1.58s, setup 5.70s, collect 7.78s, tests 13.03s, environment 18.20s, prepare 2.84s)
+
+npm test exit code: 1

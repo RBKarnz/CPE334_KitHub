@@ -1,0 +1,295 @@
+# RED, server: typecheck and whole suite on the pre-change code (local)
+Commit: 82da7ee47f5e329dc50f1c54430e2b077c989072 test(#109): F-12 search and filter, TEST-142 to TEST-149 (RED)
+Started: 2026-12-02T13:16:44Z | Node v24.14.0 | PostgreSQL 16 (docker container kithub-pg, database kithub_test)
+Commands: cd server && npm run typecheck && npm test
+
+
+> kithub-server@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit code: 0
+
+> kithub-server@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 E:/CPE334_KitHub/server
+
+ ✓ tests/api/checkout.test.ts (26 tests) 2776ms
+ ✓ tests/api/requests-multi.test.ts (32 tests) 2810ms
+ ✓ tests/api/requests-decide.test.ts (19 tests) 1744ms
+ ✓ tests/api/checkout-multi.test.ts (22 tests) 2112ms
+ ✓ tests/api/returns.test.ts (8 tests) 1159ms
+ ✓ tests/api/borrow-limits.test.ts (11 tests) 1680ms
+ ✓ tests/api/catalog-manage.test.ts (14 tests) 1210ms
+ ✓ tests/api/units-manage.test.ts (10 tests) 1115ms
+ ✓ tests/api/inventory-report.test.ts (5 tests) 1024ms
+ ✓ tests/api/requests-edit.test.ts (12 tests) 1414ms
+ ✓ tests/api/expiry.test.ts (4 tests) 791ms
+   ✓ TEST-123 (AC-123): an APPROVED request expires on read at its window end, once > TEST-123 (a) to (c): APPROVED 1 ms before the end, EXPIRED at it for both roles, one System entry 315ms
+ ❯ tests/api/item-types-search.test.ts (13 tests | 13 failed) 1253ms
+   × TEST-142 (AC-142): search by name > TEST-142 (a) to (e): case-insensitive substring, trimmed; % and _ match literally 238ms
+     → expected 404 to be 200 // Object.is equality
+   × TEST-143 (AC-143): filter by category > TEST-143 (a), (b): only that category's item types; an unknown category is 404 82ms
+     → expected 404 to be 200 // Object.is equality
+   × TEST-144 (AC-144): available only, with the catalog's count > TEST-144 (a), (b): Arduino with 2, not ESP32; the same counts as GET /api/categories 79ms
+     → expected 404 to be 200 // Object.is equality
+   × TEST-145 (AC-145): filters combine with AND; order > TEST-145 (a) to (c): every combination, no filter in F12-D4 order, and an empty match 82ms
+     → ?search=arduino&categoryId=1&available=true: expected 404 to be 200 // Object.is equality
+   × TEST-146 (AC-146): validation, sign-in and both roles > TEST-146 (a) a blank search is 400 naming the field 81ms
+     → expected 404 to be 400 // Object.is equality
+   × TEST-146 (AC-146): validation, sign-in and both roles > TEST-146 (b) a search of 101 characters is 400 naming the field 83ms
+     → expected 404 to be 400 // Object.is equality
+   × TEST-146 (AC-146): validation, sign-in and both roles > TEST-146 (c) a non-numeric categoryId is 400 naming the field 84ms
+     → expected 404 to be 400 // Object.is equality
+   × TEST-146 (AC-146): validation, sign-in and both roles > TEST-146 (d) categoryId 0 is 400 naming the field 85ms
+     → expected 404 to be 400 // Object.is equality
+   × TEST-146 (AC-146): validation, sign-in and both roles > TEST-146 (e) available=false is 400 naming the field 91ms
+     → expected 404 to be 400 // Object.is equality
+   × TEST-146 (AC-146): validation, sign-in and both roles > TEST-146 (f) an unknown field is 400 naming the field 86ms
+     → expected 404 to be 400 // Object.is equality
+   × TEST-146 (AC-146): validation, sign-in and both roles > TEST-146 (g), (h): no session is 401; a Borrower and a Custodian get the same body 76ms
+     → expected 404 to be 401 // Object.is equality
+   × TEST-146 (AC-146): validation, sign-in and both roles > TEST-146: a search of exactly 100 characters is accepted 109ms
+     → expected 404 to be 200 // Object.is equality
+   × TEST-147 (AC-147): each item has exactly the F04-D6 fields > TEST-147: no unit IDs or asset tags 77ms
+     → expected 404 to be 200 // Object.is equality
+ ✓ tests/api/requests-create.test.ts (19 tests) 1821ms
+ ✓ tests/api/reservations.test.ts (4 tests) 960ms
+   ✓ TEST-124 (AC-124): availableCount subtracts the quantities of APPROVED requests > TEST-124 (a) to (e): PENDING reserves nothing; approve reserves; cancel, checkout and expiry release 444ms
+ ✓ tests/api/seed.test.ts (8 tests) 1573ms
+ ✓ tests/api/auth.test.ts (14 tests) 860ms
+ ✓ tests/api/requests-access.test.ts (10 tests) 918ms
+ ✓ tests/api/schema.test.ts (6 tests) 234ms
+ ✓ tests/api/checkout-concurrency.test.ts (3 tests) 1219ms
+   ✓ TEST-22 (AC-22): two checkouts of the same unit > TEST-22 (a): two simultaneous checkouts of one unit for two requests create one loan, 5 rounds 627ms
+   ✓ TEST-47 (AC-47): two checkouts of the same request > TEST-47: two simultaneous checkouts of one request with two units create one loan, 5 rounds 513ms
+ ✓ tests/api/requests-edit-concurrency.test.ts (5 tests) 2366ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (a): two cancels: one 200, one 409; one cancel entry, 5 rounds 537ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (b): an edit and a cancel: CANCELLED; either both succeed with loanDays 7, or the edit gets 409, 5 rounds 505ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (c): an edit and an approval: APPROVED; either both succeed (loanDays 7) or the edit gets 409, 5 rounds 473ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (d): a cancel and a rejection: exactly one succeeds; one state entry, 5 rounds 410ms
+   ✓ TEST-78 (AC-78): concurrent edit, cancel and decision > TEST-78 (e): a cancel and an approval: the request ends CANCELLED, 5 rounds 440ms
+ ✓ tests/unit/error-handler.test.ts (7 tests) 57ms
+ ✓ tests/api/checkout-history.test.ts (5 tests) 623ms
+ ✓ tests/api/requests-cancel.test.ts (7 tests) 793ms
+ ✓ tests/api/overdue.test.ts (3 tests) 539ms
+ ✓ tests/api/loans.test.ts (4 tests) 463ms
+ ✓ tests/unit/config.test.ts (10 tests) 8ms
+ ✓ tests/api/due-date-preview.test.ts (5 tests) 475ms
+ ✓ tests/api/units-manage-concurrency.test.ts (4 tests) 1566ms
+   ✓ TEST-119 (AC-119): concurrent catalog management > TEST-119 (a): a retire and a checkout of the same AVAILABLE unit: exactly one wins, 5 rounds 483ms
+   ✓ TEST-119 (AC-119): concurrent catalog management > TEST-119 (b): two adds of KH-SRV-0009 to two item types: one 201, one 409 ASSET_TAG_TAKEN, 5 rounds 419ms
+   ✓ TEST-119 (AC-119): concurrent catalog management > TEST-119 (c) two creates named Robotics: one 201, one 409 NAME_TAKEN, 5 rounds 321ms
+   ✓ TEST-119 (AC-119): concurrent catalog management > TEST-119 (d) Robotics and robotics: one 201, one 409 NAME_TAKEN, 5 rounds 342ms
+ ✓ tests/api/requests-read.test.ts (6 tests) 781ms
+   ✓ TEST-13 (AC-13): a Borrower lists and opens their own requests > TEST-13: the list has only their requests, and each detail matches its list entry 303ms
+ ✓ tests/unit/request-rules.test.ts (8 tests) 3ms
+ ✓ tests/api/expiry-concurrency.test.ts (2 tests) 1403ms
+   ✓ TEST-129 (AC-129): two simultaneous reads expire a request once > TEST-129: Borrower detail and Custodian list at the window end → both EXPIRED, one entry, 5 rounds 794ms
+   ✓ TEST-130 (AC-130): two simultaneous approvals cannot over-reserve > TEST-130: 3 units, two PENDING requests of 2 → one 200 and one 409 ITEM_TYPE_UNAVAILABLE, 5 rounds 608ms
+ ✓ tests/api/checkout-access.test.ts (8 tests) 720ms
+ ✓ tests/api/returns-concurrency.test.ts (3 tests) 1897ms
+   ✓ TEST-108 (AC-108): concurrent returns > TEST-108 (a): two return-all calls give one 200 and one 409; each loan returned once, 5 rounds 718ms
+   ✓ TEST-108 (AC-108): concurrent returns > TEST-108 (b): early returns of L1 and L2 at once both succeed; exactly one ends the request, 5 rounds 679ms
+   ✓ TEST-108 (AC-108): concurrent returns > TEST-108 (c): a return-all and an early return of L1 at once: one 200, one 409 (never 400), 5 rounds 500ms
+ ✓ tests/api/errors.test.ts (9 tests) 72ms
+ ✓ tests/api/units.test.ts (6 tests) 566ms
+ ✓ tests/unit/due-date.test.ts (18 tests) 4ms
+ ✓ tests/api/item-types.test.ts (5 tests) 488ms
+ ✓ tests/api/requests-decide-concurrency.test.ts (2 tests) 1087ms
+   ✓ TEST-86 (AC-86): simultaneous decisions > TEST-86 (a): approve and approve give one 200 and one 409, 5 rounds 615ms
+   ✓ TEST-86 (AC-86): simultaneous decisions > TEST-86 (b): approve and reject give one 200 and one 409; the reason is set only when reject won, 5 rounds 471ms
+ ✓ tests/api/catalog.test.ts (2 tests) 334ms
+ ✓ tests/api/catalog-manage-access.test.ts (2 tests) 265ms
+ ✓ tests/api/requests-concurrency.test.ts (2 tests) 2154ms
+   ✓ TEST-37 (AC-37): concurrent duplicate creates > TEST-37: two parallel creates store one request, 20 runs 1708ms
+   ✓ TEST-69 (d) (AC-69): concurrent multi-line creates that share an item type > TEST-69 (d): Arduino + HC-SR04 and HC-SR04 + ESP32 at once: one 201, one 409; one request and one entry, 5 rounds 446ms
+ ✓ tests/unit/transitions.test.ts (32 tests) 5ms
+ ✓ tests/api/pending-requests.test.ts (1 test) 203ms
+ ✓ tests/api/persistence.test.ts (1 test) 269ms
+ ✓ tests/api/checkout-multi-concurrency.test.ts (1 test) 602ms
+   ✓ TEST-96 (AC-96): two checkouts that share units > TEST-96: one 201 and one 409 UNIT_NOT_AVAILABLE; the loser stays APPROVED with no loan; 5 rounds 601ms
+ ✓ tests/unit/overdue.test.ts (16 tests) 3ms
+ ✓ tests/unit/pickup-window.test.ts (11 tests) 3ms
+ ✓ tests/api/requests-decide-access.test.ts (4 tests) 436ms
+ ✓ tests/api/borrow-limits-concurrency.test.ts (1 test) 672ms
+   ✓ TEST-139 (AC-139): the limit holds under concurrency > TEST-139: 3 held + 2 + 2 at once → one 201 and one 409 BORROW_LIMIT, 5 rounds 672ms
+stderr | tests/api/health.test.ts > GET /api/ready (SDS 6.7) > returns 503 NOT_READY when the database cannot be reached
+{"time":"2026-12-02T13:17:59.046Z","level":"error","requestId":"36c9e33e-9deb-47ac-8948-c71a4ec9ce24","path":"/api/ready","error":"PrismaClientInitializationError","message":"\nInvalid `prisma.$queryRaw()` invocation:\n\n\nCan't reach database server at `127.0.0.1:1`\n\nPlease make sure your database server is running at `127.0.0.1:1`."}
+
+ ✓ tests/api/health.test.ts (4 tests) 2069ms
+   ✓ GET /api/ready (SDS 6.7) > returns 503 NOT_READY when the database cannot be reached 2016ms
+ ✓ tests/api/returns-access.test.ts (1 test) 248ms
+ ✓ tests/api/requests-history.test.ts (1 test) 224ms
+ ✓ tests/unit/checkout-errors.test.ts (3 tests) 3ms
+ ✓ tests/unit/test-db-guard.test.ts (4 tests) 3ms
+ ✓ tests/unit/password.test.ts (2 tests) 920ms
+   ✓ TEST-07 (AC-07): salted adaptive password hashes > TEST-07 (a): cost 12 hashes differ from the plain text and from each other 918ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api/item-types-search.test.ts > TEST-142 (AC-142): search by name > TEST-142 (a) to (e): case-insensitive substring, trimmed; % and _ match literally
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api/item-types-search.test.ts:47:22
+     45| 
+     46|     const a = await search("arduino");
+     47|     expect(a.status).toBe(200);
+       |                      ^
+     48|     expect(names(a)).toEqual(["Arduino Uno R3"]);
+     49|     expect(names(await search("%20SR04%20"))).toEqual(["HC-SR04 ultras…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  tests/api/item-types-search.test.ts > TEST-143 (AC-143): filter by category > TEST-143 (a), (b): only that category's item types; an unknown category is 404
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api/item-types-search.test.ts:63:22
+     61|     const b1 = await signIn(app, "borrower1");
+     62|     const a = await getAs(app, b1, `/api/item-types?categoryId=${w.boa…
+     63|     expect(a.status).toBe(200);
+       |                      ^
+     64|     expect(names(a)).toEqual(["Arduino Uno R3", "ESP32 DevKitC"]);
+     65| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  tests/api/item-types-search.test.ts > TEST-144 (AC-144): available only, with the catalog's count > TEST-144 (a), (b): Arduino with 2, not ESP32; the same counts as GET /api/categories
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api/item-types-search.test.ts:78:22
+     76|     const b1 = await signIn(app, "borrower1");
+     77|     const a = await getAs(app, b1, "/api/item-types?available=true");
+     78|     expect(a.status).toBe(200);
+       |                      ^
+     79|     const items = a.body.items as { id: number; availableCount: number…
+     80|     expect(items.find((i) => i.id === w.arduino.id)?.availableCount).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  tests/api/item-types-search.test.ts > TEST-145 (AC-145): filters combine with AND; order > TEST-145 (a) to (c): every combination, no filter in F12-D4 order, and an empty match
+AssertionError: ?search=arduino&categoryId=1&available=true: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ get tests/api/item-types-search.test.ts:106:29
+    104|     const get = async (q: string) => {
+    105|       const res = await getAs(app, b1, `/api/item-types${q}`);
+    106|       expect(res.status, q).toBe(200);
+       |                             ^
+    107|       return names(res);
+    108|     };
+ ❯ tests/api/item-types-search.test.ts:111:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  tests/api/item-types-search.test.ts > TEST-146 (AC-146): validation, sign-in and both roles > TEST-146 (a) a blank search is 400 naming the field
+ FAIL  tests/api/item-types-search.test.ts > TEST-146 (AC-146): validation, sign-in and both roles > TEST-146 (b) a search of 101 characters is 400 naming the field
+ FAIL  tests/api/item-types-search.test.ts > TEST-146 (AC-146): validation, sign-in and both roles > TEST-146 (c) a non-numeric categoryId is 400 naming the field
+ FAIL  tests/api/item-types-search.test.ts > TEST-146 (AC-146): validation, sign-in and both roles > TEST-146 (d) categoryId 0 is 400 naming the field
+ FAIL  tests/api/item-types-search.test.ts > TEST-146 (AC-146): validation, sign-in and both roles > TEST-146 (e) available=false is 400 naming the field
+ FAIL  tests/api/item-types-search.test.ts > TEST-146 (AC-146): validation, sign-in and both roles > TEST-146 (f) an unknown field is 400 naming the field
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ tests/api/item-types-search.test.ts:144:24
+    142|     await world();
+    143|     const res = await getAs(app, await signIn(app, "borrower1"), `/api…
+    144|     expect(res.status).toBe(400);
+       |                        ^
+    145|     expect(res.body.error.code).toBe("VALIDATION_FAILED");
+    146|     expect(namesField(res, field), JSON.stringify(res.body.error.detai…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  tests/api/item-types-search.test.ts > TEST-146 (AC-146): validation, sign-in and both roles > TEST-146 (g), (h): no session is 401; a Borrower and a Custodian get the same body
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ tests/api/item-types-search.test.ts:152:30
+    150|     const w = await world();
+    151|     const noSession = await getAs(app, undefined, "/api/item-types");
+    152|     expect(noSession.status).toBe(401);
+       |                              ^
+    153|     expect(noSession.body.error.code).toBe("UNAUTHENTICATED");
+    154| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  tests/api/item-types-search.test.ts > TEST-146 (AC-146): validation, sign-in and both roles > TEST-146: a search of exactly 100 characters is accepted
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api/item-types-search.test.ts:165:24
+    163|     await world();
+    164|     const res = await getAs(app, await signIn(app, "borrower1"), `/api…
+    165|     expect(res.status).toBe(200);
+       |                        ^
+    166|   });
+    167| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  tests/api/item-types-search.test.ts > TEST-147 (AC-147): each item has exactly the F04-D6 fields > TEST-147: no unit IDs or asset tags
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api/item-types-search.test.ts:173:24
+    171|     await world();
+    172|     const res = await getAs(app, await signIn(app, "borrower1"), "/api…
+    173|     expect(res.status).toBe(200);
+       |                        ^
+    174|     expect(res.body.items.length).toBeGreaterThan(0);
+    175|     for (const item of res.body.items) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ Test Files  1 failed | 54 passed (55)
+      Tests  13 failed | 432 passed (445)
+   Start at  20:16:48
+   Duration  73.81s (transform 533ms, setup 3.61s, collect 9.74s, tests 49.00s, environment 8ms, prepare 3.22s)
+
+npm test exit code: 1

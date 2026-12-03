@@ -1,0 +1,4501 @@
+# RED, client: typecheck and whole suite on the pre-change code (local)
+Commit: e6ef5f9fd416a2468309c5aa5bc4de4fb5c9ed0d test(#107): F-10 reservation and expiry, TEST-122 to TEST-131 (RED)
+Started: 2026-12-02T12:28:20Z | Node v24.14.0
+Commands: cd client && npx tsc --noEmit && npm test
+
+tsc exit code: 0
+
+> kithub-client@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 E:/CPE334_KitHub/client
+
+stderr | tests/catalog.test.tsx > TEST-17 (AC-17): catalog loading, empty and error states > TEST-17: shows Loading… until the slow response arrives
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/PendingRequestsPage.test.tsx > TEST-25 (AC-25): Ready for checkout states > TEST-25 (a): shows Loading… until the first response
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/my-requests.test.tsx > TEST-17 (AC-17): My requests loading, empty and error states > TEST-17: shows Loading…, then each request with its line, state and Bangkok time
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/ReturnDialog.test.tsx > TEST-109 (AC-109): return controls on the request detail > TEST-109: a Borrower sees no return control
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/CheckoutDialog.test.tsx > TEST-49 (AC-49): checkout dialog > TEST-49 (a): lists the AVAILABLE units of the line's item type; confirm is disabled until one is chosen
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/request-decision.test.tsx > TEST-89 (AC-89): approve and reject on the request detail > TEST-89 (a): a PENDING request shows Approve and Reject to a Custodian, with the loan length and history
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/catalog.test.tsx (7 tests) 233ms
+ ✓ tests/PendingRequestsPage.test.tsx (5 tests) 200ms
+stderr | tests/App.test.tsx > F-01 UI > a first visit with no session opens the sign-in page with no message
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/expiry.test.tsx > TEST-131 (AC-131) (a): Borrower My requests and request detail > TEST-131 (a): My requests shows Pick up by for APPROVED and Not picked up by with Expired for EXPIRED
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/request-edit-cancel.test.tsx > TEST-79 (AC-79): Edit and Cancel on the Borrower's request > TEST-79 (a): the Borrower's PENDING request shows the right controls
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/ReturnDialog.test.tsx (4 tests) 346ms
+ ✓ tests/my-requests.test.tsx (9 tests) 349ms
+stderr | tests/inventory-report.test.tsx > TEST-163 (AC-163): Reports page > TEST-163 (a): rows, a bold totals row and Generated time; a Reports link
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/NewRequestPage.test.tsx > TEST-71 (AC-71): new request form > TEST-71 (a): ?itemTypeId=3 starts with Arduino × 1, loan length 14, quantities 1 to 2
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/ManageCatalogPage.test.tsx > TEST-121 (AC-121): Manage catalog page > TEST-121 (a): Loading…, then the empty text
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/ItemTypePage.test.tsx > TEST-63 (AC-63): item type detail > TEST-63 (a), (b): Loading…, then the name, category, description, limits, count and the Request link
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/AllRequestsPage.test.tsx > TEST-88 (AC-88): All requests page > TEST-88 (a): shows Loading… while the list loads
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/ManageUnitsPage.test.tsx > TEST-121 (AC-121): units of an item type > TEST-121 (e): Loading…, then the header and every unit with its state; actions only where allowed
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/LoansPage.test.tsx > TEST-101 (AC-101) (d): loans pages > TEST-101 (d): My loans shows Loading… first, then the rows with item type, asset tag, request and dates
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/request-decision.test.tsx (7 tests) 423ms
+ ✓ tests/ItemTypePage.test.tsx (5 tests) 417ms
+ ✓ tests/LoansPage.test.tsx (4 tests) 442ms
+ ✓ tests/inventory-report.test.tsx (6 tests) 441ms
+ ✓ tests/AllRequestsPage.test.tsx (6 tests) 488ms
+ ✓ tests/App.test.tsx (10 tests) 554ms
+ ✓ tests/CheckoutDialog.test.tsx (15 tests) 874ms
+ ✓ tests/ManageUnitsPage.test.tsx (7 tests) 666ms
+ ✓ tests/request-edit-cancel.test.tsx (11 tests) 707ms
+ ✓ tests/ManageCatalogPage.test.tsx (9 tests) 757ms
+ ✓ tests/NewRequestPage.test.tsx (8 tests) 1041ms
+ ❯ tests/expiry.test.tsx (7 tests | 7 failed) 5569ms
+   × TEST-131 (AC-131) (a): Borrower My requests and request detail > TEST-131 (a): My requests shows Pick up by for APPROVED and Not picked up by with Expired for EXPIRED 142ms
+     → Unable to find an element with the text: Pick up by 8 Dec 2026, 15:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<a
+  class="kh-row kh-request-row"
+  href="/requests/12"
+>
+  <strong
+    class="kh-request-id"
+  >
+    Request #
+    12
+  </strong>
+  <div
+    class="kh-request-lines"
+  >
+    <div>
+      Arduino Uno R3
+       × 
+      1
+    </div>
+    <small
+      class="text-body-secondary"
+    >
+      4 Dec 2026, 14:00
+       · 7 days
+    </small>
+  </div>
+  <span
+    class="kh-status kh-status-approved"
+  >
+    <i
+      aria-hidden="true"
+      class="bi bi-check2"
+    />
+    Approved
+  </span>
+</a>
+   × TEST-131 (AC-131) (a): Borrower My requests and request detail > TEST-131 (a): the detail shows Pick up by for an APPROVED request 1010ms
+     → Unable to find an element with the text: Pick up by 8 Dec 2026, 15:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          class="kh-brand"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Request #
+        12
+         
+        <span
+          class="kh-status kh-status-approved"
+        >
+          <i
+            aria-hidden="true"
+            class="bi bi-check2"
+          />
+          Approved
+        </span>
+      </h1>
+      <p
+        class="kh-meta"
+      >
+        Created 
+        4 Dec 2026, 14:00
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Loan length: 
+        7
+         day
+        s
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Approved 4 Dec 2026, 15:00
+      </p>
+      <div
+        class="d-flex gap-2 mb-3"
+      >
+        <button
+          class="btn btn-outline-danger"
+          type="button"
+        >
+          Cancel request
+        </button>
+      </div>
+      <ul
+        class="kh-panel kh-rows"
+      >
+        <li
+          class="kh-row d-block"
+        >
+          <span
+            class="fw-semibold"
+          >
+            Arduino Uno R3
+             × 
+            1
+          </span>
+        </li>
+      </ul>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          class="kh-brand"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Request #
+        12
+         
+        <span
+          class="kh-status kh-status-approved"
+        >
+          <i
+            aria-hidden="true"
+            class="bi bi-check2"
+          />
+          Approved
+        </span>
+      </h1>
+      <p
+        class="kh-meta"
+      >
+        Created 
+        4 Dec 2026, 14:00
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Loan length: 
+        7
+         day
+        s
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Approved 4 Dec 2026, 15:00
+      </p>
+      <div
+        class="d-flex gap-2 mb-3"
+      >
+        <button
+          class="btn btn-outline-danger"
+          type="button"
+        >
+          Cancel request
+        </button>
+      </div>
+      <ul
+        class="kh-panel kh-rows"
+      >
+        <li
+          class="kh-row d-block"
+        >
+          <span
+            class="fw-semibold"
+          >
+            Arduino Uno R3
+             × 
+            1
+          </span>
+        </li>
+      </ul>
+    </main>
+  </div>
+</body>
+   × TEST-131 (AC-131) (a): Borrower My requests and request detail > TEST-131 (a): the detail shows Expired and Not picked up by for an EXPIRED request 1012ms
+     → Unable to find an element with the text: Not picked up by 2 Dec 2026, 10:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          class="kh-brand"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Request #
+        11
+         
+        <span
+          class="kh-status kh-status-expired"
+        >
+          <i
+            aria-hidden="true"
+            class="bi bi-clock-history"
+          />
+          Expired
+        </span>
+      </h1>
+      <p
+        class="kh-meta"
+      >
+        Created 
+        30 Nov 2026, 09:00
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Loan length: 
+        7
+         day
+        s
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Approved 30 Nov 2026, 10:00
+      </p>
+      <ul
+        class="kh-panel kh-rows"
+      >
+        <li
+          class="kh-row d-block"
+        >
+          <span
+            class="fw-semibold"
+          >
+            Arduino Uno R3
+             × 
+            1
+          </span>
+        </li>
+      </ul>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          class="kh-brand"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Request #
+        11
+         
+        <span
+          class="kh-status kh-status-expired"
+        >
+          <i
+            aria-hidden="true"
+            class="bi bi-clock-history"
+          />
+          Expired
+        </span>
+      </h1>
+      <p
+        class="kh-meta"
+      >
+        Created 
+        30 Nov 2026, 09:00
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Loan length: 
+        7
+         day
+        s
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Approved 30 Nov 2026, 10:00
+      </p>
+      <ul
+        class="kh-panel kh-rows"
+      >
+        <li
+          class="kh-row d-block"
+        >
+          <span
+            class="fw-semibold"
+          >
+            Arduino Uno R3
+             × 
+            1
+          </span>
+        </li>
+      </ul>
+    </main>
+  </div>
+</body>
+   × TEST-131 (AC-131) (b): Custodian All requests and request detail > TEST-131 (b): All requests shows both lines in the State column 124ms
+     → Unable to find an element with the text: Pick up by 8 Dec 2026, 15:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<tr
+  role="row"
+>
+  <td
+    data-label="Request"
+    role="cell"
+  >
+    <a
+      href="/requests/12"
+    >
+      #
+      12
+    </a>
+  </td>
+  <td
+    data-label="Borrower"
+    role="cell"
+  >
+    Borrower One
+     
+    <span
+      class="text-body-secondary"
+    >
+      (
+      borrower1
+      )
+    </span>
+  </td>
+  <td
+    data-label="Items"
+    role="cell"
+  >
+    <div>
+      Arduino Uno R3
+       × 
+      1
+    </div>
+  </td>
+  <td
+    data-label="State"
+    role="cell"
+  >
+    <span
+      class="kh-status kh-status-approved"
+    >
+      <i
+        aria-hidden="true"
+        class="bi bi-check2"
+      />
+      Approved
+    </span>
+  </td>
+  <td
+    data-label="Created"
+    role="cell"
+  >
+    4 Dec 2026, 14:00
+  </td>
+</tr>
+   × TEST-131 (AC-131) (b): Custodian All requests and request detail > TEST-131 (b): the Custodian detail shows Not picked up by and the System history entry 1010ms
+     → Unable to find an element with the text: Not picked up by 2 Dec 2026, 10:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          class="kh-brand"
+          href="/pending"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/pending"
+            >
+              Ready for checkout
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/requests"
+            >
+              All requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              Loans
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/manage"
+            >
+              Manage catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/reports/inventory"
+            >
+              Reports
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Custodian One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Custodian
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Request #
+        11
+         
+        <span
+          class="kh-status kh-status-expired"
+        >
+          <i
+            aria-hidden="true"
+            class="bi bi-clock-history"
+          />
+          Expired
+        </span>
+      </h1>
+      <p
+        class="kh-meta"
+      >
+        Created 
+        30 Nov 2026, 09:00
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Loan length: 
+        7
+         day
+        s
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Approved by Custodian One, 30 Nov 2026, 10:00
+      </p>
+      <ul
+        class="kh-panel kh-rows"
+      >
+        <li
+          class="kh-row d-block"
+        >
+          <span
+            class="fw-semibold"
+          >
+            Arduino Uno R3
+             × 
+            1
+          </span>
+        </li>
+      </ul>
+      <section
+        class="mt-4"
+      >
+        <h2
+          class="h5"
+        >
+          History
+        </h2>
+        <div
+          class="kh-panel"
+        >
+          <div
+            class="table-responsive"
+          >
+            <table
+              class="table align-middle kh-table"
+              role="table"
+            >
+              <thead
+                role="rowgroup"
+              >
+                <tr
+                  role="row"
+                >
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Time
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    By
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    What
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                role="rowgroup"
+              >
+                <tr
+                  role="row"
+                >
+                  <td
+                    role="cell"
+                  >
+                    30 Nov 2026, 09:00
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Borrower One
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Created
+                  </td>
+                </tr>
+                <tr
+                  role="row"
+                >
+                  <td
+                    role="cell"
+                  >
+                    30 Nov 2026, 10:00
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Custodian One
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Request PENDING → APPROVED
+                  </td>
+                </tr>
+                <tr
+                  role="row"
+                >
+                  <td
+                    role="cell"
+                  >
+                    2 Dec 2026, 10:00
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    System
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Request APPROVED → EXPIRED
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          class="kh-brand"
+          href="/pending"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/pending"
+            >
+              Ready for checkout
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/requests"
+            >
+              All requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              Loans
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/manage"
+            >
+              Manage catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/reports/inventory"
+            >
+              Reports
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Custodian One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Custodian
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Request #
+        11
+         
+        <span
+          class="kh-status kh-status-expired"
+        >
+          <i
+            aria-hidden="true"
+            class="bi bi-clock-history"
+          />
+          Expired
+        </span>
+      </h1>
+      <p
+        class="kh-meta"
+      >
+        Created 
+        30 Nov 2026, 09:00
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Loan length: 
+        7
+         day
+        s
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Approved by Custodian One, 30 Nov 2026, 10:00
+      </p>
+      <ul
+        class="kh-panel kh-rows"
+      >
+        <li
+          class="kh-row d-block"
+        >
+          <span
+            class="fw-semibold"
+          >
+            Arduino Uno R3
+             × 
+            1
+          </span>
+        </li>
+      </ul>
+      <section
+        class="mt-4"
+      >
+        <h2
+          class="h5"
+        >
+          History
+        </h2>
+        <div
+          class="kh-panel"
+        >
+          <div
+            class="table-responsive"
+          >
+            <table
+              class="table align-middle kh-table"
+              role="table"
+            >
+              <thead
+                role="rowgroup"
+              >
+                <tr
+                  role="row"
+                >
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Time
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    By
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    What
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                role="rowgroup"
+              >
+                <tr
+                  role="row"
+                >
+                  <td
+                    role="cell"
+                  >
+                    30 Nov 2026, 09:00
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Borrower One
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Created
+                  </td>
+                </tr>
+                <tr
+                  role="row"
+                >
+                  <td
+                    role="cell"
+                  >
+                    30 Nov 2026, 10:00
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Custodian One
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Request PENDING → APPROVED
+                  </td>
+                </tr>
+                <tr
+                  role="row"
+                >
+                  <td
+                    role="cell"
+                  >
+                    2 Dec 2026, 10:00
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    System
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Request APPROVED → EXPIRED
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+   × TEST-131 (AC-131) (c), (d): F-10 rejections in the dialogs > TEST-131 (c): 409 REQUEST_EXPIRED is the checkout dialog's alert; the dialog stays open; closing it reloads 1210ms
+     → expected 1 to be greater than or equal to 2
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <nav
+        aria-label="Main"
+        class="kh-nav"
+      >
+        <div
+          class="container kh-nav-inner"
+        >
+          <a
+            aria-current="page"
+            class="kh-brand active"
+            href="/pending"
+          >
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              height="30"
+              viewBox="0 0 32 32"
+              width="30"
+            >
+              <g
+                fill="#b8bec8"
+              >
+                <g>
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="8"
+                    y="1"
+                  />
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="8"
+                    y="26"
+                  />
+                </g>
+                <g>
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="13"
+                    y="1"
+                  />
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="13"
+                    y="26"
+                  />
+                </g>
+                <g>
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="18"
+                    y="1"
+                  />
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="18"
+                    y="26"
+                  />
+                </g>
+                <g>
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="23"
+                    y="1"
+                  />
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="23"
+                    y="26"
+                  />
+                </g>
+              </g>
+              <rect
+                fill="#f2a7c3"
+                height="22"
+                width="26"
+                x="3"
+                y="5"
+              />
+              <circle
+                cx="7.5"
+                cy="9.5"
+                fill="#23262e"
+                r="1.6"
+              />
+              <path
+                d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+                fill="none"
+                stroke="#23262e"
+                stroke-linecap="square"
+                stroke-width="2.8"
+              />
+            </svg>
+            KitHub
+          </a>
+          <ul
+            class="kh-nav-links"
+          >
+            <li>
+              <a
+                aria-current="page"
+                class="kh-nav-link active"
+                href="/pending"
+              >
+                Ready for checkout
+              </a>
+            </li>
+            <li>
+              <a
+                class="kh-nav-link"
+                href="/requests"
+              >
+                All requests
+              </a>
+            </li>
+            <li>
+              <a
+                class="kh-nav-link"
+                href="/loans"
+              >
+                Loans
+              </a>
+            </li>
+            <li>
+              <a
+                class="kh-nav-link"
+                href="/catalog"
+              >
+                Catalog
+              </a>
+            </li>
+            <li>
+              <a
+                class="kh-nav-link"
+                href="/manage"
+              >
+                Manage catalog
+              </a>
+            </li>
+            <li>
+              <a
+                class="kh-nav-link"
+                href="/reports/inventory"
+              >
+                Reports
+              </a>
+            </li>
+          </ul>
+          <span
+            class="kh-nav-user"
+          >
+            <span>
+              Custodian One
+            </span>
+             
+            <span
+              class="badge kh-role"
+            >
+              Custodian
+            </span>
+          </span>
+          <button
+            class="btn btn-sm kh-signout"
+            type="button"
+          >
+            Sign out
+          </button>
+        </div>
+      </nav>
+      <div
+        aria-hidden="true"
+        class="kh-foam kh-foam-strip mb-2"
+      />
+      <main
+        class="container kh-main"
+      >
+        <h1
+          class="kh-page-title kh-page-title-row"
+        >
+          Ready for checkout
+        </h1>
+        <div
+          class="kh-panel"
+        >
+          <div
+            class="table-responsive"
+          >
+            <table
+              class="table align-middle kh-table kh-table-cards"
+              role="table"
+            >
+              <thead
+                role="rowgroup"
+              >
+                <tr
+                  role="row"
+                >
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Request
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Borrower
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Items
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Loan length
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Approved
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Action
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                role="rowgroup"
+              >
+                <tr
+                  role="row"
+                >
+                  <td
+                    role="cell"
+                  >
+                    <a
+                      class="fw-bold"
+                      href="/requests/12"
+                    >
+                      #
+                      12
+                    </a>
+                  </td>
+                  <td
+                    data-label="Borrower"
+                    role="cell"
+                  >
+                    Borrower One
+                     
+                    <span
+                      class="text-body-secondary"
+                    >
+                      (
+                      borrower1
+                      )
+                    </span>
+                  </td>
+                  <td
+                    class="fw-semibold"
+                    data-label="Items"
+                    role="cell"
+                  >
+                    Arduino Uno R3 × 1
+                  </td>
+                  <td
+                    data-label="Loan length"
+                    role="cell"
+                  >
+                    7 days
+                  </td>
+                  <td
+                    data-label="Approved"
+                    role="cell"
+                  >
+                    4 Dec 2026, 15:00
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    <button
+                      class="btn btn-primary btn-sm px-3"
+                      type="button"
+                    >
+                      Check out
+                      <span
+                        class="visually-hidden"
+                      >
+                         Request #
+                        12
+                      </span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × TEST-131 (AC-131) (c), (d): F-10 rejections in the dialogs > TEST-131 (d): 409 ITEM_TYPE_UNAVAILABLE is the approve dialog's alert; the dialog stays open 1060ms
+     → Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+<div
+  aria-labelledby=":r2:"
+  aria-modal="true"
+  class="modal d-block"
+  role="dialog"
+  tabindex="-1"
+>
+  <div
+    class="modal-dialog"
+  >
+    <div
+      class="modal-content"
+    >
+      <div
+        class="modal-header"
+      >
+        <h2
+          class="modal-title h5"
+          id=":r2:"
+        >
+          Approve Request #13 for Borrower One?
+        </h2>
+        <button
+          aria-label="Close"
+          class="btn-close"
+          disabled=""
+          type="button"
+        />
+      </div>
+      <div
+        class="modal-footer"
+      >
+        <button
+          class="btn btn-outline-secondary"
+          disabled=""
+          type="button"
+        >
+          Cancel
+        </button>
+        <button
+          class="btn btn-primary"
+          disabled=""
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="spinner-border spinner-border-sm me-1"
+          />
+          Approve Request #13
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+Ignored nodes: comments, script, style
+<div
+  aria-labelledby=":r2:"
+  aria-modal="true"
+  class="modal d-block"
+  role="dialog"
+  tabindex="-1"
+>
+  <div
+    class="modal-dialog"
+  >
+    <div
+      class="modal-content"
+    >
+      <div
+        class="modal-header"
+      >
+        <h2
+          class="modal-title h5"
+          id=":r2:"
+        >
+          Approve Request #13 for Borrower One?
+        </h2>
+        <button
+          aria-label="Close"
+          class="btn-close"
+          disabled=""
+          type="button"
+        />
+      </div>
+      <div
+        class="modal-footer"
+      >
+        <button
+          class="btn btn-outline-secondary"
+          disabled=""
+          type="button"
+        >
+          Cancel
+        </button>
+        <button
+          class="btn btn-primary"
+          disabled=""
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="spinner-border spinner-border-sm me-1"
+          />
+          Approve Request #13
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/expiry.test.tsx > TEST-131 (AC-131) (a): Borrower My requests and request detail > TEST-131 (a): My requests shows Pick up by for APPROVED and Not picked up by with Expired for EXPIRED
+TestingLibraryElementError: Unable to find an element with the text: Pick up by 8 Dec 2026, 15:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<a
+  class="kh-row kh-request-row"
+  href="/requests/12"
+>
+  <strong
+    class="kh-request-id"
+  >
+    Request #
+    12
+  </strong>
+  <div
+    class="kh-request-lines"
+  >
+    <div>
+      Arduino Uno R3
+       × 
+      1
+    </div>
+    <small
+      class="text-body-secondary"
+    >
+      4 Dec 2026, 14:00
+       · 7 days
+    </small>
+  </div>
+  <span
+    class="kh-status kh-status-approved"
+  >
+    <i
+      aria-hidden="true"
+      class="bi bi-check2"
+    />
+    Approved
+  </span>
+</a>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/expiry.test.tsx:100:32
+     98|     renderApp(borrower, "/requests", { "GET /api/requests": [{ status:…
+     99|     const approvedRow = (await screen.findByText("Request #12")).close…
+    100|     expect(within(approvedRow).getByText(PICK_UP)).toBeInTheDocument();
+       |                                ^
+    101|     const expiredRow = screen.getByText("Request #11").closest("a")!;
+    102|     expect(within(expiredRow).getByText("Expired")).toBeInTheDocument(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/expiry.test.tsx > TEST-131 (AC-131) (a): Borrower My requests and request detail > TEST-131 (a): the detail shows Pick up by for an APPROVED request
+TestingLibraryElementError: Unable to find an element with the text: Pick up by 8 Dec 2026, 15:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          class="kh-brand"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Request #
+        12
+         
+        <span
+          class="kh-status kh-status-approved"
+        >
+          <i
+            aria-hidden="true"
+            class="bi bi-check2"
+          />
+          Approved
+        </span>
+      </h1>
+      <p
+        class="kh-meta"
+      >
+        Created 
+        4 Dec 2026, 14:00
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Loan length: 
+        7
+         day
+        s
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Approved 4 Dec 2026, 15:00
+      </p>
+      <div
+        class="d-flex gap-2 mb-3"
+      >
+        <button
+          class="btn btn-outline-danger"
+          type="button"
+        >
+          Cancel request
+        </button>
+      </div>
+      <ul
+        class="kh-panel kh-rows"
+      >
+        <li
+          class="kh-row d-block"
+        >
+          <span
+            class="fw-semibold"
+          >
+            Arduino Uno R3
+             × 
+            1
+          </span>
+        </li>
+      </ul>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          class="kh-brand"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Request #
+        12
+         
+        <span
+          class="kh-status kh-status-approved"
+        >
+          <i
+            aria-hidden="true"
+            class="bi bi-check2"
+          />
+          Approved
+        </span>
+      </h1>
+      <p
+        class="kh-meta"
+      >
+        Created 
+        4 Dec 2026, 14:00
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Loan length: 
+        7
+         day
+        s
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Approved 4 Dec 2026, 15:00
+      </p>
+      <div
+        class="d-flex gap-2 mb-3"
+      >
+        <button
+          class="btn btn-outline-danger"
+          type="button"
+        >
+          Cancel request
+        </button>
+      </div>
+      <ul
+        class="kh-panel kh-rows"
+      >
+        <li
+          class="kh-row d-block"
+        >
+          <span
+            class="fw-semibold"
+          >
+            Arduino Uno R3
+             × 
+            1
+          </span>
+        </li>
+      </ul>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/expiry.test.tsx:108:25
+    106|   it("TEST-131 (a): the detail shows Pick up by for an APPROVED reques…
+    107|     renderApp(borrower, "/requests/12", { "GET /api/requests/12": [{ s…
+    108|     expect(await screen.findByText(PICK_UP)).toBeInTheDocument();
+       |                         ^
+    109|   });
+    110| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/expiry.test.tsx > TEST-131 (AC-131) (a): Borrower My requests and request detail > TEST-131 (a): the detail shows Expired and Not picked up by for an EXPIRED request
+TestingLibraryElementError: Unable to find an element with the text: Not picked up by 2 Dec 2026, 10:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          class="kh-brand"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Request #
+        11
+         
+        <span
+          class="kh-status kh-status-expired"
+        >
+          <i
+            aria-hidden="true"
+            class="bi bi-clock-history"
+          />
+          Expired
+        </span>
+      </h1>
+      <p
+        class="kh-meta"
+      >
+        Created 
+        30 Nov 2026, 09:00
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Loan length: 
+        7
+         day
+        s
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Approved 30 Nov 2026, 10:00
+      </p>
+      <ul
+        class="kh-panel kh-rows"
+      >
+        <li
+          class="kh-row d-block"
+        >
+          <span
+            class="fw-semibold"
+          >
+            Arduino Uno R3
+             × 
+            1
+          </span>
+        </li>
+      </ul>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          class="kh-brand"
+          href="/catalog"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/requests/new"
+            >
+              New request
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/requests"
+            >
+              My requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              My loans
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Borrower One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Borrower
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Request #
+        11
+         
+        <span
+          class="kh-status kh-status-expired"
+        >
+          <i
+            aria-hidden="true"
+            class="bi bi-clock-history"
+          />
+          Expired
+        </span>
+      </h1>
+      <p
+        class="kh-meta"
+      >
+        Created 
+        30 Nov 2026, 09:00
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Loan length: 
+        7
+         day
+        s
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Approved 30 Nov 2026, 10:00
+      </p>
+      <ul
+        class="kh-panel kh-rows"
+      >
+        <li
+          class="kh-row d-block"
+        >
+          <span
+            class="fw-semibold"
+          >
+            Arduino Uno R3
+             × 
+            1
+          </span>
+        </li>
+      </ul>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/expiry.test.tsx:113:25
+    111|   it("TEST-131 (a): the detail shows Expired and Not picked up by for …
+    112|     renderApp(borrower, "/requests/11", { "GET /api/requests/11": [{ s…
+    113|     expect(await screen.findByText(NOT_PICKED_UP)).toBeInTheDocument();
+       |                         ^
+    114|     expect(screen.getByRole("heading", { level: 1 })).toHaveTextConten…
+    115|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/expiry.test.tsx > TEST-131 (AC-131) (b): Custodian All requests and request detail > TEST-131 (b): All requests shows both lines in the State column
+TestingLibraryElementError: Unable to find an element with the text: Pick up by 8 Dec 2026, 15:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<tr
+  role="row"
+>
+  <td
+    data-label="Request"
+    role="cell"
+  >
+    <a
+      href="/requests/12"
+    >
+      #
+      12
+    </a>
+  </td>
+  <td
+    data-label="Borrower"
+    role="cell"
+  >
+    Borrower One
+     
+    <span
+      class="text-body-secondary"
+    >
+      (
+      borrower1
+      )
+    </span>
+  </td>
+  <td
+    data-label="Items"
+    role="cell"
+  >
+    <div>
+      Arduino Uno R3
+       × 
+      1
+    </div>
+  </td>
+  <td
+    data-label="State"
+    role="cell"
+  >
+    <span
+      class="kh-status kh-status-approved"
+    >
+      <i
+        aria-hidden="true"
+        class="bi bi-check2"
+      />
+      Approved
+    </span>
+  </td>
+  <td
+    data-label="Created"
+    role="cell"
+  >
+    4 Dec 2026, 14:00
+  </td>
+</tr>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/expiry.test.tsx:122:32
+    120|     renderApp(custodian, "/requests", { "GET /api/requests": [{ status…
+    121|     const approvedRow = (await screen.findByRole("link", { name: "#12"…
+    122|     expect(within(approvedRow).getByText(PICK_UP)).toBeInTheDocument();
+       |                                ^
+    123|     const expiredRow = screen.getByRole("link", { name: "#11" }).close…
+    124|     expect(within(expiredRow).getByText("Expired")).toBeInTheDocument(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/expiry.test.tsx > TEST-131 (AC-131) (b): Custodian All requests and request detail > TEST-131 (b): the Custodian detail shows Not picked up by and the System history entry
+TestingLibraryElementError: Unable to find an element with the text: Not picked up by 2 Dec 2026, 10:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          class="kh-brand"
+          href="/pending"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/pending"
+            >
+              Ready for checkout
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/requests"
+            >
+              All requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              Loans
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/manage"
+            >
+              Manage catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/reports/inventory"
+            >
+              Reports
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Custodian One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Custodian
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Request #
+        11
+         
+        <span
+          class="kh-status kh-status-expired"
+        >
+          <i
+            aria-hidden="true"
+            class="bi bi-clock-history"
+          />
+          Expired
+        </span>
+      </h1>
+      <p
+        class="kh-meta"
+      >
+        Created 
+        30 Nov 2026, 09:00
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Loan length: 
+        7
+         day
+        s
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Approved by Custodian One, 30 Nov 2026, 10:00
+      </p>
+      <ul
+        class="kh-panel kh-rows"
+      >
+        <li
+          class="kh-row d-block"
+        >
+          <span
+            class="fw-semibold"
+          >
+            Arduino Uno R3
+             × 
+            1
+          </span>
+        </li>
+      </ul>
+      <section
+        class="mt-4"
+      >
+        <h2
+          class="h5"
+        >
+          History
+        </h2>
+        <div
+          class="kh-panel"
+        >
+          <div
+            class="table-responsive"
+          >
+            <table
+              class="table align-middle kh-table"
+              role="table"
+            >
+              <thead
+                role="rowgroup"
+              >
+                <tr
+                  role="row"
+                >
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Time
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    By
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    What
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                role="rowgroup"
+              >
+                <tr
+                  role="row"
+                >
+                  <td
+                    role="cell"
+                  >
+                    30 Nov 2026, 09:00
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Borrower One
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Created
+                  </td>
+                </tr>
+                <tr
+                  role="row"
+                >
+                  <td
+                    role="cell"
+                  >
+                    30 Nov 2026, 10:00
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Custodian One
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Request PENDING → APPROVED
+                  </td>
+                </tr>
+                <tr
+                  role="row"
+                >
+                  <td
+                    role="cell"
+                  >
+                    2 Dec 2026, 10:00
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    System
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Request APPROVED → EXPIRED
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <nav
+      aria-label="Main"
+      class="kh-nav"
+    >
+      <div
+        class="container kh-nav-inner"
+      >
+        <a
+          class="kh-brand"
+          href="/pending"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="30"
+            viewBox="0 0 32 32"
+            width="30"
+          >
+            <g
+              fill="#b8bec8"
+            >
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="8"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="13"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="18"
+                  y="26"
+                />
+              </g>
+              <g>
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="1"
+                />
+                <rect
+                  height="5"
+                  width="2.4"
+                  x="23"
+                  y="26"
+                />
+              </g>
+            </g>
+            <rect
+              fill="#f2a7c3"
+              height="22"
+              width="26"
+              x="3"
+              y="5"
+            />
+            <circle
+              cx="7.5"
+              cy="9.5"
+              fill="#23262e"
+              r="1.6"
+            />
+            <path
+              d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+              fill="none"
+              stroke="#23262e"
+              stroke-linecap="square"
+              stroke-width="2.8"
+            />
+          </svg>
+          KitHub
+        </a>
+        <ul
+          class="kh-nav-links"
+        >
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/pending"
+            >
+              Ready for checkout
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="kh-nav-link active"
+              href="/requests"
+            >
+              All requests
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/loans"
+            >
+              Loans
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/catalog"
+            >
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/manage"
+            >
+              Manage catalog
+            </a>
+          </li>
+          <li>
+            <a
+              class="kh-nav-link"
+              href="/reports/inventory"
+            >
+              Reports
+            </a>
+          </li>
+        </ul>
+        <span
+          class="kh-nav-user"
+        >
+          <span>
+            Custodian One
+          </span>
+           
+          <span
+            class="badge kh-role"
+          >
+            Custodian
+          </span>
+        </span>
+        <button
+          class="btn btn-sm kh-signout"
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </nav>
+    <div
+      aria-hidden="true"
+      class="kh-foam kh-foam-strip mb-2"
+    />
+    <main
+      class="container kh-main"
+    >
+      <h1
+        class="kh-page-title kh-page-title-row"
+      >
+        Request #
+        11
+         
+        <span
+          class="kh-status kh-status-expired"
+        >
+          <i
+            aria-hidden="true"
+            class="bi bi-clock-history"
+          />
+          Expired
+        </span>
+      </h1>
+      <p
+        class="kh-meta"
+      >
+        Created 
+        30 Nov 2026, 09:00
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Loan length: 
+        7
+         day
+        s
+      </p>
+      <p
+        class="kh-meta"
+      >
+        Approved by Custodian One, 30 Nov 2026, 10:00
+      </p>
+      <ul
+        class="kh-panel kh-rows"
+      >
+        <li
+          class="kh-row d-block"
+        >
+          <span
+            class="fw-semibold"
+          >
+            Arduino Uno R3
+             × 
+            1
+          </span>
+        </li>
+      </ul>
+      <section
+        class="mt-4"
+      >
+        <h2
+          class="h5"
+        >
+          History
+        </h2>
+        <div
+          class="kh-panel"
+        >
+          <div
+            class="table-responsive"
+          >
+            <table
+              class="table align-middle kh-table"
+              role="table"
+            >
+              <thead
+                role="rowgroup"
+              >
+                <tr
+                  role="row"
+                >
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Time
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    By
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    What
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                role="rowgroup"
+              >
+                <tr
+                  role="row"
+                >
+                  <td
+                    role="cell"
+                  >
+                    30 Nov 2026, 09:00
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Borrower One
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Created
+                  </td>
+                </tr>
+                <tr
+                  role="row"
+                >
+                  <td
+                    role="cell"
+                  >
+                    30 Nov 2026, 10:00
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Custodian One
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Request PENDING → APPROVED
+                  </td>
+                </tr>
+                <tr
+                  role="row"
+                >
+                  <td
+                    role="cell"
+                  >
+                    2 Dec 2026, 10:00
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    System
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    Request APPROVED → EXPIRED
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/expiry.test.tsx:130:25
+    128|   it("TEST-131 (b): the Custodian detail shows Not picked up by and th…
+    129|     renderApp(custodian, "/requests/11", { "GET /api/requests/11": [{ …
+    130|     expect(await screen.findByText(NOT_PICKED_UP)).toBeInTheDocument();
+       |                         ^
+    131|     const rows = screen.getAllByRole("row");
+    132|     const systemRow = rows.find((row) => within(row).queryByText("Syst…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/expiry.test.tsx > TEST-131 (AC-131) (c), (d): F-10 rejections in the dialogs > TEST-131 (c): 409 REQUEST_EXPIRED is the checkout dialog's alert; the dialog stays open; closing it reloads
+AssertionError: expected 1 to be greater than or equal to 2
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <nav
+        aria-label="Main"
+        class="kh-nav"
+      >
+        <div
+          class="container kh-nav-inner"
+        >
+          <a
+            aria-current="page"
+            class="kh-brand active"
+            href="/pending"
+          >
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              height="30"
+              viewBox="0 0 32 32"
+              width="30"
+            >
+              <g
+                fill="#b8bec8"
+              >
+                <g>
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="8"
+                    y="1"
+                  />
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="8"
+                    y="26"
+                  />
+                </g>
+                <g>
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="13"
+                    y="1"
+                  />
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="13"
+                    y="26"
+                  />
+                </g>
+                <g>
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="18"
+                    y="1"
+                  />
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="18"
+                    y="26"
+                  />
+                </g>
+                <g>
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="23"
+                    y="1"
+                  />
+                  <rect
+                    height="5"
+                    width="2.4"
+                    x="23"
+                    y="26"
+                  />
+                </g>
+              </g>
+              <rect
+                fill="#f2a7c3"
+                height="22"
+                width="26"
+                x="3"
+                y="5"
+              />
+              <circle
+                cx="7.5"
+                cy="9.5"
+                fill="#23262e"
+                r="1.6"
+              />
+              <path
+                d="M12.5 10v12M12.5 16.5l7-6.5M15 14.5l5 7.5"
+                fill="none"
+                stroke="#23262e"
+                stroke-linecap="square"
+                stroke-width="2.8"
+              />
+            </svg>
+            KitHub
+          </a>
+          <ul
+            class="kh-nav-links"
+          >
+            <li>
+              <a
+                aria-current="page"
+                class="kh-nav-link active"
+                href="/pending"
+              >
+                Ready for checkout
+              </a>
+            </li>
+            <li>
+              <a
+                class="kh-nav-link"
+                href="/requests"
+              >
+                All requests
+              </a>
+            </li>
+            <li>
+              <a
+                class="kh-nav-link"
+                href="/loans"
+              >
+                Loans
+              </a>
+            </li>
+            <li>
+              <a
+                class="kh-nav-link"
+                href="/catalog"
+              >
+                Catalog
+              </a>
+            </li>
+            <li>
+              <a
+                class="kh-nav-link"
+                href="/manage"
+              >
+                Manage catalog
+              </a>
+            </li>
+            <li>
+              <a
+                class="kh-nav-link"
+                href="/reports/inventory"
+              >
+                Reports
+              </a>
+            </li>
+          </ul>
+          <span
+            class="kh-nav-user"
+          >
+            <span>
+              Custodian One
+            </span>
+             
+            <span
+              class="badge kh-role"
+            >
+              Custodian
+            </span>
+          </span>
+          <button
+            class="btn btn-sm kh-signout"
+            type="button"
+          >
+            Sign out
+          </button>
+        </div>
+      </nav>
+      <div
+        aria-hidden="true"
+        class="kh-foam kh-foam-strip mb-2"
+      />
+      <main
+        class="container kh-main"
+      >
+        <h1
+          class="kh-page-title kh-page-title-row"
+        >
+          Ready for checkout
+        </h1>
+        <div
+          class="kh-panel"
+        >
+          <div
+            class="table-responsive"
+          >
+            <table
+              class="table align-middle kh-table kh-table-cards"
+              role="table"
+            >
+              <thead
+                role="rowgroup"
+              >
+                <tr
+                  role="row"
+                >
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Request
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Borrower
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Items
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Loan length
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Approved
+                  </th>
+                  <th
+                    role="columnheader"
+                    scope="col"
+                  >
+                    Action
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                role="rowgroup"
+              >
+                <tr
+                  role="row"
+                >
+                  <td
+                    role="cell"
+                  >
+                    <a
+                      class="fw-bold"
+                      href="/requests/12"
+                    >
+                      #
+                      12
+                    </a>
+                  </td>
+                  <td
+                    data-label="Borrower"
+                    role="cell"
+                  >
+                    Borrower One
+                     
+                    <span
+                      class="text-body-secondary"
+                    >
+                      (
+                      borrower1
+                      )
+                    </span>
+                  </td>
+                  <td
+                    class="fw-semibold"
+                    data-label="Items"
+                    role="cell"
+                  >
+                    Arduino Uno R3 × 1
+                  </td>
+                  <td
+                    data-label="Loan length"
+                    role="cell"
+                  >
+                    7 days
+                  </td>
+                  <td
+                    data-label="Approved"
+                    role="cell"
+                  >
+                    4 Dec 2026, 15:00
+                  </td>
+                  <td
+                    role="cell"
+                  >
+                    <button
+                      class="btn btn-primary btn-sm px-3"
+                      type="button"
+                    >
+                      Check out
+                      <span
+                        class="visually-hidden"
+                      >
+                         Request #
+                        12
+                      </span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ tests/expiry.test.tsx:163:90
+    161|     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeI…
+    162|     await waitFor(() =>
+    163|       expect(stub.calls.filter((c) => c === "GET /api/requests?status=…
+       |                                                                                          ^
+    164|     );
+    165|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/expiry.test.tsx > TEST-131 (AC-131) (c), (d): F-10 rejections in the dialogs > TEST-131 (d): 409 ITEM_TYPE_UNAVAILABLE is the approve dialog's alert; the dialog stays open
+TestingLibraryElementError: Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+<div
+  aria-labelledby=":r2:"
+  aria-modal="true"
+  class="modal d-block"
+  role="dialog"
+  tabindex="-1"
+>
+  <div
+    class="modal-dialog"
+  >
+    <div
+      class="modal-content"
+    >
+      <div
+        class="modal-header"
+      >
+        <h2
+          class="modal-title h5"
+          id=":r2:"
+        >
+          Approve Request #13 for Borrower One?
+        </h2>
+        <button
+          aria-label="Close"
+          class="btn-close"
+          disabled=""
+          type="button"
+        />
+      </div>
+      <div
+        class="modal-footer"
+      >
+        <button
+          class="btn btn-outline-secondary"
+          disabled=""
+          type="button"
+        >
+          Cancel
+        </button>
+        <button
+          class="btn btn-primary"
+          disabled=""
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="spinner-border spinner-border-sm me-1"
+          />
+          Approve Request #13
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+Ignored nodes: comments, script, style
+<div
+  aria-labelledby=":r2:"
+  aria-modal="true"
+  class="modal d-block"
+  role="dialog"
+  tabindex="-1"
+>
+  <div
+    class="modal-dialog"
+  >
+    <div
+      class="modal-content"
+    >
+      <div
+        class="modal-header"
+      >
+        <h2
+          class="modal-title h5"
+          id=":r2:"
+        >
+          Approve Request #13 for Borrower One?
+        </h2>
+        <button
+          aria-label="Close"
+          class="btn-close"
+          disabled=""
+          type="button"
+        />
+      </div>
+      <div
+        class="modal-footer"
+      >
+        <button
+          class="btn btn-outline-secondary"
+          disabled=""
+          type="button"
+        >
+          Cancel
+        </button>
+        <button
+          class="btn btn-primary"
+          disabled=""
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="spinner-border spinner-border-sm me-1"
+          />
+          Approve Request #13
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/expiry.test.tsx:179:33
+    177|     fireEvent.click(within(dialog).getByRole("button", { name: "Approv…
+    178| 
+    179|     expect(await within(dialog).findByRole("alert")).toHaveTextContent…
+       |                                 ^
+    180|     expect(screen.getByRole("dialog")).toBeInTheDocument();
+    181|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+ Test Files  1 failed | 15 passed (16)
+      Tests  7 failed | 113 passed (120)
+   Start at  19:28:23
+   Duration  7.85s (transform 1.23s, setup 4.81s, collect 6.69s, tests 13.51s, environment 15.69s, prepare 2.71s)
+
+npm test exit code: 1

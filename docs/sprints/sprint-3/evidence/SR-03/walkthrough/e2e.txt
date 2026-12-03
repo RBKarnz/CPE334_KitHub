@@ -1,0 +1,16 @@
+
+> kithub-e2e@0.1.0 test:e2e
+> playwright test
+
+
+Running 7 tests using 1 worker
+
+  ok 1 [chromium] › e2e\forbidden.spec.ts:9:1 › TEST-32: a Borrower sees the Forbidden page at /pending and the API refuses checkout with 403 (1.9s)
+  ok 2 [chromium] › e2e\journey.spec.ts:13:1 › TEST-30: Borrower requests, Custodian checks out, Borrower sees Checked out (4.7s)
+  ok 3 [chromium] › e2e\narrow-screens.spec.ts:60:1 › TEST-53: Check out is reachable at 640 and 760 px and Sign out is visible at 600 px (3.6s)
+  ok 4 [chromium] › e2e\narrow-screens.spec.ts:122:1 › TEST-170: Sprint 3 pages have no page-level horizontal scroll at 320, 768 and 1440 px (6.4s)
+  ok 5 [chromium] › e2e\rejection.spec.ts:9:1 › TEST-31: a second request for an item type with an open request is refused with the BR-04 message (1.9s)
+  ok 6 [chromium] › e2e\sprint2-walkthrough.spec.ts:21:1 › MT-20 to MT-30: Sprint 2 walkthrough on the demo seed (10.8s)
+  ok 7 [chromium] › e2e\sprint3-walkthrough.spec.ts:20:1 › TEST-170: Sprint 3 walkthrough: search, reserve, check out, overdue, report, histories (4.7s)
+
+  7 passed (1.1m)

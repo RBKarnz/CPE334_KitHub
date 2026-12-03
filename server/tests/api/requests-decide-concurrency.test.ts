@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { createTestApp, prisma } from "../helpers/app.js";
 import { signIn } from "../helpers/auth.js";
 import { resetDb } from "../helpers/db.js";
-import { createBorrower, createCustodian, createItemType, createRequest } from "../helpers/factories.js";
+import { createBorrower, createCustodian, createItemType, createRequest, createUnit } from "../helpers/factories.js";
 import { postDecision } from "../helpers/requests.js";
 
 const ROUNDS = 5;
@@ -16,6 +16,8 @@ async function setup() {
   const c2 = await createCustodian(prisma, { username: "custodian2" });
   const a = await createBorrower(prisma, { username: "borrower1" });
   const t = await createItemType(prisma);
+  // F-10 (AC-126): approval needs an available unit for the line.
+  await createUnit(prisma, { itemTypeId: t.id });
   const r = await createRequest(prisma, { borrowerId: a.id, itemTypeId: t.id });
   return { c1, c2, r, cookies: [await signIn(app, "custodian1"), await signIn(app, "custodian2")] };
 }

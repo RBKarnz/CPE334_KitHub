@@ -20,12 +20,25 @@ const UNIT_STATUS: Record<UnitStatus, { label: string; className: string; icon: 
   RETIRED: { label: "Retired", className: "kh-status-cancelled", icon: "slash-circle" },
 };
 
+/** The badge's word for a unit state, for history sentences such as "On loan → Maintenance" (F-13 4.4). */
+export const unitStatusLabel = (status: UnitStatus): string | undefined => UNIT_STATUS[status]?.label;
+
 export function UnitStatusBadge({ status }: { status: UnitStatus }) {
   const { label, className, icon } = UNIT_STATUS[status];
   return (
     <span className={`kh-status ${className}`}>
       <i className={`bi bi-${icon}`} aria-hidden="true" />
       {label}
+    </span>
+  );
+}
+
+/** "Overdue" next to the Checked out badge (contract F-11 4.2): an icon and the word, never color alone. */
+export function OverdueMarker() {
+  return (
+    <span className="kh-status kh-status-overdue">
+      <i className="bi bi-exclamation-triangle-fill" aria-hidden="true" />
+      Overdue
     </span>
   );
 }
