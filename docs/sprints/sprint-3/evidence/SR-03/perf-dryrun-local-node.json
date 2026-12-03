@@ -1,0 +1,133 @@
+{
+  "label": "dryrun-local-node",
+  "baseUrl": "http://localhost:3200",
+  "startedAt": "2026-12-02T13:45:38.436Z",
+  "finishedAt": "2026-12-02T13:45:43.007Z",
+  "node": "v24.14.0",
+  "commit": "6dd387a-wip",
+  "image": null,
+  "revision": null,
+  "method": "5 warm-up and 30 timed GET calls per endpoint, one after another; p95 = nearest rank (29th of 30); target ≤ 2000 ms",
+  "busiestBorrowerId": 3,
+  "results": [
+    {
+      "id": "categories",
+      "role": "borrower",
+      "path": "/categories",
+      "why": "Catalog (NFR-11 catalog)",
+      "skipped": false,
+      "statuses": [
+        200
+      ],
+      "bytes": 19399,
+      "minMs": 7.9,
+      "medianMs": 12.3,
+      "p95Ms": 15,
+      "maxMs": 27.8,
+      "pass": true
+    },
+    {
+      "id": "search",
+      "role": "borrower",
+      "path": "/item-types?search=Sensor&available=true",
+      "why": "Catalog search (F-12)",
+      "skipped": false,
+      "statuses": [
+        200
+      ],
+      "bytes": 2464,
+      "minMs": 9,
+      "medianMs": 11.1,
+      "p95Ms": 14.5,
+      "maxMs": 15.6,
+      "pass": true
+    },
+    {
+      "id": "loans-custodian",
+      "role": "custodian",
+      "path": "/loans",
+      "why": "Loan list (NFR-11 loan lists)",
+      "skipped": false,
+      "statuses": [
+        200
+      ],
+      "bytes": 21025,
+      "minMs": 10.7,
+      "medianMs": 11.7,
+      "p95Ms": 13.2,
+      "maxMs": 14.4,
+      "pass": true
+    },
+    {
+      "id": "loans-borrower",
+      "role": "borrower",
+      "path": "/loans",
+      "why": "Own loans",
+      "skipped": false,
+      "statuses": [
+        200
+      ],
+      "bytes": 509,
+      "minMs": 6.1,
+      "medianMs": 7.1,
+      "p95Ms": 10,
+      "maxMs": 10.1,
+      "pass": true
+    },
+    {
+      "id": "requests-custodian",
+      "role": "custodian",
+      "path": "/requests",
+      "why": "All requests",
+      "skipped": false,
+      "statuses": [
+        200
+      ],
+      "bytes": 197875,
+      "minMs": 35.1,
+      "medianMs": 46,
+      "p95Ms": 94.1,
+      "maxMs": 101.5,
+      "pass": true
+    },
+    {
+      "id": "overdue",
+      "role": "custodian",
+      "path": "/requests?overdue=true",
+      "why": "Overdue list (F-11)",
+      "skipped": false,
+      "statuses": [
+        200
+      ],
+      "bytes": 7564,
+      "minMs": 6.7,
+      "medianMs": 8.7,
+      "p95Ms": 19.4,
+      "maxMs": 19.8,
+      "pass": true
+    },
+    {
+      "id": "report",
+      "role": "custodian",
+      "path": "/reports/inventory",
+      "why": "Inventory report (F-14)",
+      "skipped": false,
+      "statuses": [
+        200
+      ],
+      "bytes": 23580,
+      "minMs": 8.3,
+      "medianMs": 18.1,
+      "p95Ms": 33.5,
+      "maxMs": 34.4,
+      "pass": true
+    },
+    {
+      "id": "history",
+      "role": "custodian",
+      "path": "/history?borrowerId=3",
+      "why": "Borrower history (F-13)",
+      "skipped": true
+    }
+  ]
+}

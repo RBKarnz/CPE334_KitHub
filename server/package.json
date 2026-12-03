@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:seed": "tsx prisma/seed.ts"
+    "prisma:seed": "tsx prisma/seed.ts",
+    "perf:seed": "tsx scripts/perf-seed.ts",
+    "perf:measure": "tsx scripts/perf-measure.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
