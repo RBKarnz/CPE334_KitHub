@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.23 |
+| Version | 1.24 |
 | Date | 2026-12-03 |
 | Source requirements | `docs/srs.md` v1.7 |
-| Features and AC/TEST definitions | `docs/features.md` v1.21 |
+| Features and AC/TEST definitions | `docs/features.md` v1.22 |
 | Feature and SR IDs | Same as `docs/sprints/plan.md` section 3 |
 | Authors | Teerakarn Noiruksa (67070501062), Methipat Mansap (67070501071) |
 
@@ -156,3 +156,4 @@ None. Notes on three rows:
 | 2026-12-02 | F-13 history views (#110): TEST-150 to TEST-157 fail on the tests-only commit `6128d9c` (server 6 failed / 411 passed, every API call `404`; client 11 failed / 122 passed, no History page or links) and pass on `f947c04` (server 417, client 133 and E2E 5 passed). `ebb5969` corrects the TEST-155 check, which read the loan's final condition on its checkout entry too. FR-27 and FR-28 move from Specified to Implemented; AC-150 to AC-157 are Implemented in `features.md` v1.19. F13-D5 (expiry before the Borrower history) is added after F-10 (#107) is merged into the branch (`4f6e872`): the new TEST-152 (F13-D5) case fails on `e8599c8` (server 1 failed / 438 passed) and passes on `73bf551` (server 439, client 140, E2E 5 passed). Evidence in `docs/sprints/sprint-3/evidence/F-13/`, screenshots in `docs/sprints/sprint-3/img/f13/` | Sprint 3 feature for the final release | #110 |
 | 2026-12-02 | F-12 search and filter (#109), stacked on F-10 (#107): AC-142 to AC-149 fail on the tests-only commit `82da7ee` (server 13 failed / 432 passed, client 8 failed / 121 passed, all assertions or `404` for the missing route) and pass on `a8a2b09` (server 445 passed, client 129 passed, E2E 5 passed). FR-06 moves to Implemented. Evidence in `docs/sprints/sprint-3/evidence/F-12/` | Sprint 3 feature | #109 |
 | 2026-12-02 | SR-03 part of Teerakarn Noiruksa (#112, plan v1.10), stacked on F-12 (#109): access regression with the SR03-D4 route-list guard (TEST-166 to TEST-168) and the error shape suite (TEST-169) pass on `64b8e66` (server 467 passed); the NFR-11 scripts `perf-seed.ts` (refuses a database not ending `_perf`) and `perf-measure.ts` are in, with a dry run on a local build. TEST-164 on the release image and TEST-165 on the deployed revision run at the release candidate. F-13 routes join the route list when #110 merges. Evidence in `docs/sprints/sprint-3/evidence/SR-03/` | Sprint 3 hardening | #112 |
+| 2026-12-03 | SR-03 walkthrough, Methipat Mansap's part (#112): TEST-170 (`e2e/sprint3-walkthrough.spec.ts`, and the Sprint 3 pages at 320, 768 and 1440 px in `e2e/narrow-screens.spec.ts`) passes on `951ce57`, which is `staging` after #128 and #129 plus this branch (E2E 7 passed). It covers F-10 to F-14 in one browser run. AC-170 is Implemented in `features.md` v1.22. Evidence in `docs/sprints/sprint-3/evidence/SR-03/walkthrough/` | Sprint 3 hardening | #112 |
