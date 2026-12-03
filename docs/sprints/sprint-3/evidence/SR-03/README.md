@@ -8,6 +8,7 @@ Plan v1.10 splits SR-03 as follows. Teerakarn Noiruksa builds the measurement sc
 | `server-suite-f13.txt` | `19d78fe` | Server typecheck and whole suite after `staging` with F-13 (#126) came in through F-12, with the two history routes added | Typecheck clean; 60 files, 474 passed, 0 failed, 0 skipped |
 | `client-suite.txt` | `64b8e66` | Client whole suite (no client change here) | 129 passed |
 | `perf-dryrun-local-node.md`, `.json` | `6dd387a` plus the scripts, before they were committed | **Dry run only**: `perf-measure.ts` against a local `node dist/index.js` on `kithub_perf`, with the F-13 row skipped | Every measured row 200; highest p95 94.1 ms (`GET /api/requests`, Custodian) |
+| `perf-release-image-rc1.md`, `.json` | `4006f4e` (release `v1.0.0-rc1`, deployed as `kithub-00014-7sm`) | **TEST-164**: `perf-measure.ts` against the server image built from `4006f4e`, on `kithub_perf` | **Pass**: all 8 rows `200`; highest p95 48.3 ms (`GET /api/requests`, Custodian) |
 
 Commits on `feature/112-sr03-regression-perf` (stacked on F-12, #128, which is stacked on F-10, #127):
 
@@ -54,6 +55,11 @@ The scripts are ready, and the dry run above shows they work. The measurements t
    - `PERF_COMMIT`
    - `PERF_IMAGE=<digest>`
 5. It writes `perf-release-image-rc1.md` and `.json` here and exits with 1 on a failure.
+
+**TEST-164 result (2026-12-03): pass.**
+- **Image:** `server/` of `4006f4e` (the merge of #132 on `main`), exported with `git archive` and built locally as `kithub-server:rc1-4006f4e`, image ID `sha256:819abe02…6899`. The deployed image of the same commit has the digest `sha256:64d79e7a…91f8`; both are written in the JSON. A local build has its own ID, but the source is the same commit.
+- **How it ran:** the image ran on its own with `docker run` (`NODE_ENV=production`, `TZ=Asia/Bangkok`), with `DATABASE_URL` pointing at `kithub_perf` on the development PostgreSQL. Compose was not used, because its `db` service is a separate database and its `migrate` service seeds the normal accounts. The migrations were applied and `perf:seed` ran first. `PERF_PASSWORD` was a random value made in that shell only.
+- **Result:** every row answered `200` on all 30 timed calls. The highest p95 was 48.3 ms (`GET /api/requests` as a Custodian, 197,875 bytes), and the target is 2,000 ms. No row was skipped.
 
 **TEST-165: the deployed revision.**
 - A student runs the script in their own shell with one account per role: `PERF_PASSWORD_BORROWER` and `PERF_PASSWORD_CUSTODIAN` (the deployed accounts have different passwords), `PERF_REVISION` and `PERF_LABEL=deployed-rc1`.

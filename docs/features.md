@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.22 |
+| Version | 1.23 |
 | Date | 2026-12-03 |
 | Source requirements | `docs/srs.md` v1.7 (FR-01 to FR-30, BR-01 to BR-17, NFR-01 to NFR-12) |
 | Traceability | `docs/traceability.md` |
@@ -506,7 +506,7 @@ TEST-164 and TEST-165 are measurements recorded as evidence files, and TEST-171 
 
 | AC | Expected outcome | Requirements | Tests | Status |
 | --- | --- | --- | --- | --- |
-| AC-164 | With the performance data set (3.2) and the release's Docker image, every endpoint of 3.4 answers `200` with a 95th percentile of 30 calls at most 2,000 ms; the table and JSON are recorded with the image digest and the commit | NFR-11, D-24 | TEST-164 | Scripts ready (`64b8e66`); dry run on a local build passed; the measurement on the `v1.0.0-rc1` image is pending |
+| AC-164 | With the performance data set (3.2) and the release's Docker image, every endpoint of 3.4 answers `200` with a 95th percentile of 30 calls at most 2,000 ms; the table and JSON are recorded with the image digest and the commit | NFR-11, D-24 | TEST-164 | Implemented: passed on the `v1.0.0-rc1` image built from `4006f4e` with `kithub_perf` (every row `200`; highest p95 48.3 ms, `GET /api/requests` as a Custodian); `evidence/SR-03/perf-release-image-rc1.md` |
 | AC-165 | On the deployed service, the same endpoints, called with `GET` only, answer `200` with a 95th percentile at most 2,000 ms; the result is recorded with the Cloud Run revision; nothing in the deployed database changes except the measurement's own sessions and the D-23 expiry of requests whose window has ended (`APPROVED` → `EXPIRED`, one System entry each) | NFR-11, D-24, SR03-D3 | TEST-165 | Script ready (`64b8e66`); runs on the deployed `v1.0.0-rc1` revision |
 | AC-166 | Every protected API route, without a session, answers `401 UNAUTHENTICATED` and no record data; the guard test fails if a registered route is missing from the route list | NFR-01, SR03-D4 | TEST-166 | **Implemented**: pass on `64b8e66` (regression suite, guard included); with the F-13 history routes and B2's history list, pass on `19d78fe` (server 474 passed) |
 | AC-167 | Every route restricted to one role answers `403 FORBIDDEN` to the other role, and nothing changes in the database | NFR-02, BR-17 | TEST-167 | **Implemented**: pass on `64b8e66` (regression suite, guard included); with the F-13 history routes and B2's history list, pass on `19d78fe` (server 474 passed) |
