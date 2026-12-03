@@ -230,6 +230,33 @@ describe("TEST-157 (AC-157): Custodian history pages and the links to them", () 
     expect(within(history[4]).getByRole("cell", { name: "Unit added" })).toBeInTheDocument();
   });
 
+  it("TEST-157 (a): an ACTIVE loan's Condition says Not returned yet, never an empty cell", async () => {
+    const active = {
+      ...unitHistory.loans[1],
+      id: 33,
+      status: "ACTIVE",
+      request: { id: 18 },
+      checkedOutAt: "2026-12-01T03:00:00.000Z",
+      dueAt: "2026-12-04T10:00:00.000Z",
+      returnedAt: null,
+      returnedBy: null,
+      returnCondition: null,
+    };
+    open(custodian, "/units/7/history", {
+      "GET /api/units/7/history": [
+        { status: 200, body: { ...unitHistory, unit: { ...unitHistory.unit, status: "ON_LOAN" }, loans: [active, ...unitHistory.loans] } },
+      ],
+    });
+    await screen.findByRole("heading", { level: 1 });
+    const loans = rowsUnder("Loans");
+    expect(loans).toHaveLength(3);
+    const cells = within(loans[0]).getAllByRole("cell");
+    expect(cells.at(-2)).toHaveTextContent(/^On loan$/);
+    expect(cells.at(-1)).toHaveTextContent(/^Not returned yet$/);
+    // A returned loan still shows its condition.
+    expect(within(loans[1]).getAllByRole("cell").at(-1)).toHaveTextContent(/^Damaged$/);
+  });
+
   it("TEST-157 (a): the empty tables say No loans yet. and No history yet.", async () => {
     open(custodian, "/units/7/history", {
       "GET /api/units/7/history": [{ status: 200, body: { unit: { ...unitHistory.unit, status: "AVAILABLE" }, loans: [], entries: [] } }],

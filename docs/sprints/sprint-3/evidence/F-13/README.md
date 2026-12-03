@@ -40,3 +40,14 @@ Notes:
 
 - `GET /api/history` now runs `expireEndedRequests` and the read in one transaction (default isolation, as the F-10 reads). `GET /api/units/:id/history` does not expire anything; the same test checks that the request stays `APPROVED` after it.
 - `docs/sprints/sprint-3/img/f13/merge-*` show My requests and All requests with an overdue request (Checked out + Overdue) and an approved one (Approved, "Pick up by …") at 375, 768 and 1280 px; 0 px horizontal overflow.
+
+## Unit history: Condition of an ACTIVE loan (after #126)
+
+At 320 px the TEST-170 screenshots of `/units/:id/history` (PR #130) showed a loan card ending in a bare "Condition:" label. An `ACTIVE` loan has no `returnCondition`, and the cell was empty. Contract 4.3 names the column but not its empty value, so the cell now says "Not returned yet" in secondary text, in the same style as "On loan" in the Returned column. A returned loan still shows "Good" or "Damaged".
+
+| File | Commit | What | Result |
+| --- | --- | --- | --- |
+| `red-client-condition.txt` | `268595e` (test only) | Client typecheck and whole suite with the new TEST-157 (a) case | Typecheck clean; 1 failed / 150 passed: the Condition cell of the `ACTIVE` loan was empty |
+| `green-client-condition.txt` | `7157d4c` | Client typecheck, whole suite and production build | 151 passed; build OK |
+
+No server change. CI runs the server and E2E suites on the PR.
