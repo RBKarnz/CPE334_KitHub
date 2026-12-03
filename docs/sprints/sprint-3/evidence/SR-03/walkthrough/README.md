@@ -7,7 +7,7 @@ The suite ran locally against the test database `kithub_test` (PostgreSQL 16 in 
 | File | Commit | What | Result |
 | --- | --- | --- | --- |
 | `e2e.txt` | `951ce57` (`staging` after #128 and #129, plus this branch) | Whole E2E suite | 7 passed, 0 failed, 0 skipped |
-| `e2e-review.txt` | the review fix on #130 (commit below) | Whole E2E suite after the history pages get rows | 7 passed, 0 failed, 0 skipped |
+| `e2e-review.txt` | `a4998a9` (review fix on #130) | Whole E2E suite after the history pages get rows | 7 passed, 0 failed, 0 skipped |
 
 ## What TEST-170 covers
 
