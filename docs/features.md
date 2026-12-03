@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.21 |
+| Version | 1.22 |
 | Date | 2026-12-03 |
 | Source requirements | `docs/srs.md` v1.7 (FR-01 to FR-30, BR-01 to BR-17, NFR-01 to NFR-12) |
 | Traceability | `docs/traceability.md` |
@@ -512,5 +512,5 @@ TEST-164 and TEST-165 are measurements recorded as evidence files, and TEST-171 
 | AC-167 | Every route restricted to one role answers `403 FORBIDDEN` to the other role, and nothing changes in the database | NFR-02, BR-17 | TEST-167 | **Implemented**: pass on `64b8e66` (regression suite, guard included); with the F-13 history routes and B2's history list, pass on `19d78fe` (server 474 passed) |
 | AC-168 | Every route that returns or acts on a Borrower-owned record answers `404 NOT_FOUND` to another Borrower (detail, edit, cancel), or leaves the record out of the list (requests, loans, overdue, history), with none of its fields | NFR-02, BR-05, DD-06 | TEST-168 | **Implemented**: pass on `64b8e66` (regression suite, guard included); with the F-13 history routes and B2's history list, pass on `19d78fe` (server 474 passed) |
 | AC-169 | Every error status the API produces (`400`, `401`, `403`, `404`, `409`, `415`, `500`, and `404` for an unknown `/api` path) has the SR03-D5 shape, the `requestId` of the `X-Request-Id` header, and no internal detail | NFR-08 | TEST-169 | **Implemented**: pass on `64b8e66` (regression suite, guard included); with the F-13 history routes and B2's history list, pass on `19d78fe` (server 474 passed) |
-| AC-170 | In a real browser on the built app: a Borrower searches the catalog and sends a request; a Custodian approves it and sees "Pick up by …", checks it out, opens Overdue (a prepared overdue request is listed), the inventory report and the unit history; the Borrower opens History and sees the steps. The Sprint 3 pages have no page-level horizontal scroll at 320, 768 and 1440 px | FR-06, FR-15, FR-22, FR-27 to FR-29, SDS 5.3 | TEST-170 | Planned |
+| AC-170 | In a real browser on the built app: a Borrower searches the catalog and sends a request; a Custodian approves it and sees "Pick up by …", checks it out, opens Overdue (a prepared overdue request is listed), the inventory report and the unit history; the Borrower opens History and sees the steps. The Sprint 3 pages have no page-level horizontal scroll at 320, 768 and 1440 px | FR-06, FR-15, FR-22, FR-27 to FR-29, SDS 5.3 | TEST-170 | **Implemented**: pass on `951ce57` (written after F-10 to F-14, no RED, contract 8.1) |
 | AC-171 | On the final release candidate: the Sprint 3 UAT cases are run (3.7), every High and Medium finding is fixed with a regression test, the whole server, client and E2E suites pass, CI is green, and the post-deploy check (health, ready, sign in as each role, one request from creation to return) passes on the deployed revision; all recorded in the release checklist | NFR-01 to NFR-12 (regression), SR03-D6 to SR03-D8 | TEST-171 | Planned |

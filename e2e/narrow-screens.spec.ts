@@ -4,7 +4,7 @@
 // and from 576 to 636 px Sign out sat past the right edge of the navigation bar.
 // F-07 (F07-D8): the list is now Ready for checkout, so the requests are created APPROVED.
 import type { Locator, Page } from "@playwright/test";
-import { createBorrower, createCustodian, createRequest } from "./support/db.js";
+import { createBorrower, createCustodian, createOverdueRequest, createRequest } from "./support/db.js";
 import { evidence, expect, signIn, test } from "./support/fixtures.js";
 import { createStockedItemType } from "./support/world.js";
 
@@ -115,4 +115,61 @@ test("TEST-53: Check out is reachable at 640 and 760 px and Sign out is visible 
 
   // Nothing was checked out: the dialogs were only opened and cancelled.
   expect(await db.loan.count()).toBe(0);
+});
+
+// TEST-170 (AC-170, SR-03 3.6), second part: the Sprint 3 pages never scroll sideways at 320, 768
+// and 1440 px. Tables may scroll inside their own panel (SDS 5.3); the page itself may not.
+test("TEST-170: Sprint 3 pages have no page-level horizontal scroll at 320, 768 and 1440 px", async ({ page, db }, testInfo) => {
+  test.setTimeout(180_000);
+  const custodian = await createCustodian(db, { username: "custodian1", displayName: "Custodian One" });
+  const borrower = await createBorrower(db, { username: "borrower1", displayName: "Borrower One" });
+  let overdueUnitId = 0;
+  for (const [category, name, prefix] of ITEM_TYPES) {
+    const { itemType } = await createStockedItemType(db, { category, name, prefix, units: 1 });
+    // The longest name is on loan and overdue, with its history, so Overdue, the report and the
+    // histories have rows; the history tables carry the longest event text.
+    if (prefix === "KH-DHT") {
+      const overdue = await createOverdueRequest(db, {
+        borrowerId: borrower.id,
+        custodianId: custodian.id,
+        itemTypeId: itemType.id,
+        assetTag: "KH-DHT-0002",
+        dueAt: new Date(Date.now() - 2 * 86_400_000),
+        withHistory: true,
+      });
+      overdueUnitId = overdue.unit.id;
+    }
+  }
+
+  // A history page is measured with its rows: the longest event text must be on the page.
+  const lent = "KH-DHT-0002 (DHT22 temperature and humidity sensor) lent";
+  const pages: [user: string, path: string, heading: RegExp, row?: string][] = [
+    ["borrower1", "/catalog?q=sensor", /Catalog/],
+    ["borrower1", "/history", /My history/, lent],
+    ["custodian1", "/overdue", /Overdue/],
+    ["custodian1", "/reports/inventory", /Inventory report/],
+    ["custodian1", `/history?borrowerId=${borrower.id}`, /History of Borrower One/, lent],
+    ["custodian1", `/units/${overdueUnitId}/history`, /KH-DHT-0002/, lent],
+  ];
+  let signedInAs = "";
+  for (const [user, path, heading, row] of pages) {
+    if (user !== signedInAs) {
+      if (signedInAs) await page.context().clearCookies();
+      await signIn(page, user);
+      await expect(page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Sign out" })).toBeVisible();
+      signedInAs = user;
+    }
+    for (const width of [320, 768, 1440]) {
+      await test.step(`${path} at ${width} px`, async () => {
+        await page.setViewportSize({ width, height: HEIGHT });
+        await page.goto(path);
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+        await expect(page.getByText("Loading…")).toHaveCount(0);
+        // Below 768 px the rows are cards and a cell's name starts with its label ("Event: …").
+        if (row) await expect(page.getByRole("cell").filter({ hasText: row })).toBeVisible();
+        await expectNoPageHorizontalScroll(page);
+        if (width === 320) await evidence(page, testInfo, `TEST-170 ${path} 320 px`);
+      });
+    }
+  }
 });
