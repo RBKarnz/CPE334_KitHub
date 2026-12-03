@@ -1,0 +1,20 @@
+# GREEN, E2E: Playwright (local)
+Commit: a8a2b094725e1a149de3b6f5a1d6267220e4f51e feat(#109): F-12 GET /api/item-types with search, categoryId and available; Catalog filter bar kept in the URL (GREEN)
+Started: 2026-12-02T13:21:49Z
+Command: npm run test:e2e
+
+
+> kithub-e2e@0.1.0 test:e2e
+> playwright test
+
+
+Running 5 tests using 1 worker
+
+  ok 1 [chromium] › e2e\forbidden.spec.ts:9:1 › TEST-32: a Borrower sees the Forbidden page at /pending and the API refuses checkout with 403 (624ms)
+  ok 2 [chromium] › e2e\journey.spec.ts:13:1 › TEST-30: Borrower requests, Custodian checks out, Borrower sees Checked out (2.2s)
+  ok 3 [chromium] › e2e\narrow-screens.spec.ts:60:1 › TEST-53: Check out is reachable at 640 and 760 px and Sign out is visible at 600 px (1.9s)
+  ok 4 [chromium] › e2e\rejection.spec.ts:9:1 › TEST-31: a second request for an item type with an open request is refused with the BR-04 message (977ms)
+  ok 5 [chromium] › e2e\sprint2-walkthrough.spec.ts:21:1 › MT-20 to MT-30: Sprint 2 walkthrough on the demo seed (6.5s)
+
+  5 passed (21.3s)
+test:e2e exit code: 0

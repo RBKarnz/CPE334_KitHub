@@ -389,6 +389,29 @@ a.kh-row:focus-visible {
 }
 
 /* catalog */
+/* F-12: the Catalog filter bar (contract F-12 4.2); the three controls stack below 768 px */
+.kh-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+}
+.kh-filters .form-label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.kh-filter-available {
+  margin-bottom: 0.4rem;
+}
+@media (max-width: 767.98px) {
+  .kh-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kh-filter-available {
+    margin-bottom: 0;
+  }
+}
 .kh-category {
   margin-bottom: 1.5rem;
 }

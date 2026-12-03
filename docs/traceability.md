@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.21 |
-| Date | 2026-12-02 |
+| Version | 1.22 |
+| Date | 2026-12-03 |
 | Source requirements | `docs/srs.md` v1.7 |
-| Features and AC/TEST definitions | `docs/features.md` v1.19 |
+| Features and AC/TEST definitions | `docs/features.md` v1.20 |
 | Feature and SR IDs | Same as `docs/sprints/plan.md` section 3 |
 | Authors | Teerakarn Noiruksa (67070501062), Methipat Mansap (67070501071) |
 
@@ -31,7 +31,7 @@ Sprint 1 rows link to planned AC and tests from `docs/features.md`. Sprint 2 and
 | FR-03 | Show current user and role | F-01 | 1 | AC-01 | TEST-01 | Verified (`7828473`) |
 | FR-04 | Browse categories and item types with availability | F-02 | 1 | AC-08 | TEST-08 | Verified (`dd36f2e`) |
 | FR-05 | Item type details | F-04 | 2 | AC-62 to AC-63 | TEST-62 to TEST-63 | Verified on `v0.2.0` (`61c521a`); implemented (F-04: RED `f67788e`, GREEN `7ba81fb`) |
-| FR-06 | Search and filter item types | F-12 | 3 | AC-142 to AC-149 | TEST-142 to TEST-149 | Specified (contract #109); tests Planned |
+| FR-06 | Search and filter item types | F-12 | 3 | AC-142 to AC-149 | TEST-142 to TEST-149 | Implemented (F-12: RED `82da7ee`, GREEN `a8a2b09`); Verified after the Sprint 3 release |
 | FR-07 | Borrower requests one unit of one item type | F-02 | 1 | AC-09, AC-34, AC-35, AC-40 | TEST-09, TEST-30, TEST-34, TEST-35, TEST-40 | Verified (TEST-09, TEST-34, TEST-35, TEST-40 on `dd36f2e`, TEST-30 on `16fdb7f`) |
 | FR-08 | Borrower lists and opens own requests | F-02 | 1 | AC-13, AC-26, AC-39 | TEST-13, TEST-26, TEST-30, TEST-39 | Verified (TEST-13, TEST-39 on `dd36f2e`, TEST-26 on `1891aa0`, TEST-30 on `16fdb7f`) |
 | FR-09 | Custodian lists pending requests | F-03 | 1 | AC-18 | TEST-18 | Verified (`1891aa0`) |
@@ -154,3 +154,4 @@ None. Notes on three rows:
 | 2026-12-02 | F-11 AC-140 (#108): TEST-140 fails on the tests-only commit `392a000` (client 8 failed / 114 passed, all assertions: no "Overdue" marker, no `/overdue` page) and passes on `c04cbb5` (client 122 passed; server 411 and E2E 5 passed on the same code). FR-22 moves from partly implemented to Implemented; AC-140 is Implemented in `features.md` v1.17. The Overdue page and nav link follow SDS 5.2; SDS v1.16 5.3 records the "Overdue" chip and the Custodian's two-row navigation bar below 1400 px (seven links). Evidence in `docs/sprints/sprint-3/evidence/F-11/` (`*-ac140.txt`), screenshots in `docs/sprints/sprint-3/img/f11-ac140/` | Last F-11 AC | #108 |
 | 2026-12-02 | F-10 reservation and expiry (#107): AC-122 to AC-131 fail on the tests-only commit `e6ef5f9` (server 20 failed / 412 passed, client 7 failed / 113 passed, all assertions) and pass on `a9ce42c` (code `4ccd16e`; server 432 passed, client 120 passed, E2E 5 passed). FR-15 and BR-13 move to Implemented; BR-01, NFR-05 and NFR-09 keep their status (F-10 adds tests, no change to the earlier ACs). Older tests revised under contract F-10 8.3 (TEST-09, TEST-18, TEST-26, TEST-80 to TEST-86). Evidence in `docs/sprints/sprint-3/evidence/F-10/` | Sprint 3 feature | #107 |
 | 2026-12-02 | F-13 history views (#110): TEST-150 to TEST-157 fail on the tests-only commit `6128d9c` (server 6 failed / 411 passed, every API call `404`; client 11 failed / 122 passed, no History page or links) and pass on `f947c04` (server 417, client 133 and E2E 5 passed). `ebb5969` corrects the TEST-155 check, which read the loan's final condition on its checkout entry too. FR-27 and FR-28 move from Specified to Implemented; AC-150 to AC-157 are Implemented in `features.md` v1.19. F13-D5 (expiry before the Borrower history) is added after F-10 (#107) is merged into the branch (`4f6e872`): the new TEST-152 (F13-D5) case fails on `e8599c8` (server 1 failed / 438 passed) and passes on `73bf551` (server 439, client 140, E2E 5 passed). Evidence in `docs/sprints/sprint-3/evidence/F-13/`, screenshots in `docs/sprints/sprint-3/img/f13/` | Sprint 3 feature for the final release | #110 |
+| 2026-12-02 | F-12 search and filter (#109), stacked on F-10 (#107): AC-142 to AC-149 fail on the tests-only commit `82da7ee` (server 13 failed / 432 passed, client 8 failed / 121 passed, all assertions or `404` for the missing route) and pass on `a8a2b09` (server 445 passed, client 129 passed, E2E 5 passed). FR-06 moves to Implemented. Evidence in `docs/sprints/sprint-3/evidence/F-12/` | Sprint 3 feature | #109 |
