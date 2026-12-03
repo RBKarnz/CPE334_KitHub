@@ -5,6 +5,7 @@ Plan v1.10 splits SR-03 as follows. Teerakarn Noiruksa builds the measurement sc
 | File | Commit | What | Result |
 | --- | --- | --- | --- |
 | `server-suite.txt` | `64b8e66` | Server typecheck and whole suite, with `tests/api/regression/` and `tests/unit/perf-lib.test.ts` | Typecheck clean; 58 files, 467 passed, 0 failed, 0 skipped |
+| `server-suite-f13.txt` | `19d78fe` | Server typecheck and whole suite after `staging` with F-13 (#126) came in through F-12, with the two history routes added | Typecheck clean; 60 files, 474 passed, 0 failed, 0 skipped |
 | `client-suite.txt` | `64b8e66` | Client whole suite (no client change here) | 129 passed |
 | `perf-dryrun-local-node.md`, `.json` | `6dd387a` plus the scripts, before they were committed | **Dry run only**: `perf-measure.ts` against a local `node dist/index.js` on `kithub_perf`, with the F-13 row skipped | Every measured row 200; highest p95 94.1 ms (`GET /api/requests`, Custodian) |
 
@@ -14,20 +15,24 @@ Commits on `feature/112-sr03-regression-perf` (stacked on F-12, #128, which is s
 | --- | --- |
 | `af98d36` | TEST-166 to TEST-168 (`regression/routes.ts`, `regression/access.test.ts`), TEST-169 (`regression/errors.test.ts`), unit test of the script helpers |
 | `64b8e66` | `server/scripts/perf-lib.ts`, `perf-seed.ts`, `perf-measure.ts`; `tsconfig.json` includes `scripts`; npm scripts `perf:seed`, `perf:measure` |
+| `19d78fe` | F-13 rows in `routes.ts`, the history check in TEST-168 (after #126 merged) |
 
 ## TEST-166 to TEST-169: regression over existing behaviour
 
 Contract 8.1 expects these to pass on the first run, and they did: no defect was found, so no Issue was opened.
 
-- `routes.ts` lists 29 routes. 4 are public: health, ready, login, logout. 7 need any signed-in user. 15 are Custodian only and 3 are Borrower only. `GET /requests` is listed twice, once for the normal list and once for `?overdue=true`.
+- `routes.ts` lists 31 routes. 4 are public: health, ready, login, logout. 8 need any signed-in user. 16 are Custodian only and 3 are Borrower only. `GET /requests` is listed twice, once for the normal list and once for `?overdue=true`.
 - **Guard (SR03-D4).** It walks the Express router stack of the test app and compares the registered "METHOD /path" set with `routes.ts`, in both directions. As a check, I deleted the `GET /reports/inventory` row by hand and the guard failed with `+ "GET /reports/inventory"`. Then I restored the file (not committed).
 - **TEST-167.** Every Custodian-only route is called as a Borrower and every Borrower-only route as a Custodian, and each gives `403`. A snapshot of every table except `sessions` is equal before and after (signing in writes sessions).
 - **TEST-168.** For every row marked `owned: "record"`, B2 gets `404` on both of B1's requests, with no name or item type of B1's in the body. For every `owned: "list"` row, the same list as a Custodian contains B1's request (so the check is not empty), and B2's list does not. Nothing changes.
 - **TEST-169.** It makes one call per status: `400` (malformed JSON and a schema failure), `401`, `403`, `404`, `409`, `415`, `500` and `404` for an unknown `/api` path. Each body has exactly `code`, `message`, `requestId` and optionally `details`. `requestId` equals `X-Request-Id`, and the body has no stack, Prisma, SQL or file path. The `500` route throws an error whose message contains all of those words, so the check is not empty.
 
-**To do when F-13 (#110, PR #126) merges:**
-- Add `GET /history` (signed-in, `owned: "list"`) and `GET /units/:id/history` (Custodian) to `routes.ts`. The guard will fail until they are there.
-- In TEST-168, read the request IDs of the history list from its entries.
+**After F-13 (#110, PR #126) merged (`19d78fe`):**
+- When `staging` with F-13 came in, the guard failed and named the two new routes, `GET /history` and `GET /units/:id/history`. This is what SR03-D4 is for. Both routes are now in `routes.ts`:
+  - `GET /units/:id/history` is Custodian only, so it is in TEST-166 and TEST-167.
+  - `GET /history` needs a signed-in user and is an `owned: "list"` row. Its request IDs are read from `entries[].request.id`.
+- A Custodian must send `borrowerId` to `GET /history`, and a Borrower must not send it (F13-D3). So the row has a `custodianUrl`, `/history?borrowerId=<B1>`, for the Custodian's half of TEST-168.
+- The test data now has one history entry on each of B1's two requests, because the factories write none. A Custodian's list of B1's history therefore holds both requests. B2's `GET /history` gives `200` and holds neither, and nothing changes.
 
 ## TEST-164 and TEST-165: NFR-11 (D-24)
 
