@@ -4,7 +4,7 @@
 | --- | --- |
 | Product | KitHub, a web-based inventory and borrowing system |
 | Course | CPE 334, Final Delivery: independent acceptance of the final product |
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-02 |
 | Authors | Methipat Mansap (67070501071), Teerakarn Noiruksa (67070501062), Section 1, team TH-037 "FREE ROBUX" |
 | Testers | Inside the team, by the student who did not build the feature (SR03-D6, plan v1.10): Methipat Mansap runs the F-10 and F-12 cases; Teerakarn Noiruksa runs the F-11, F-13 and F-14 cases. Partner team TH-051 "string a, b" (LECTRA) re-tests the Sprint 3 cases and the Lab 6 cases of section 5 as independent acceptance |
@@ -18,6 +18,7 @@
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-02 | Methipat Mansap | First version (AC-171 preparation, #112): cases UAT3-01 to UAT3-10, one or more per Sprint 3 AC group; re-test list of the Lab 6 cases; recording template. Expected texts are taken from the contracts; they are checked against the release candidate before UAT starts (section 1) |
 | 1.1 | 2026-12-04 | Methipat Mansap | UAT3-09 step 6 lists `borrower2`'s other overdue requests too (review of #134). Two corrections from Teerakarn Noiruksa's run of 4 Dec on `v1.0.0-rc1` (`4006f4e`, `kithub-00014-7sm`), where the expected text did not fit the shared data (not defects): UAT3-05 steps 1 and 4 allow the due time stored on loans checked out before the 17:00 rule (Request #4: "Due 24 Nov 2026, 01:42 · Overdue") and other overdue requests of `borrower2` on the page; UAT3-06 steps 2 and 3 use item types `borrower1` has no open request for, each line within its per-request limit; UAT3-02 uses HC-SR04 ultrasonic sensor instead of Digital multimeter, whose per-request limit of 1 cannot reserve its 2 available units (found in Methipat Mansap's run of 4 Dec, before any record was made). Results already recorded with the inputs used stay valid |
+| 1.2 | 2026-12-04 | Teerakarn Noiruksa | Section 6: results of UAT3-05 to UAT3-09 on `v1.0.0-rc1` (`4006f4e`, `kithub-00014-7sm`), all PASS, with evidence IDs UAT3-E01 to UAT3-E31 |
 
 ## 1. How to use these cases
 
@@ -270,11 +271,11 @@ One row per case run. Write what the screen showed, not the expected text. A Spr
 | UAT3-04 |  |  |  |  |  |  |  |  |
 | UAT3-01 |  |  |  |  |  |  |  |  |
 | UAT3-02 |  |  |  |  |  |  |  |  |
-| UAT3-05 |  |  |  |  |  |  |  |  |
-| UAT3-06 |  |  |  |  |  |  |  |  |
-| UAT3-07 |  |  |  |  |  |  |  |  |
-| UAT3-08 |  |  |  |  |  |  |  |  |
-| UAT3-09 |  |  |  |  |  |  |  |  |
+| UAT3-05 | Teerakarn Noiruksa | 4 Dec 2026, 03:00 to 03:11 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | Request #4 | Overdue page: rows for #2 and #4 of Borrower Two (borrower2), earliest due first; #4 "KH-DMM-0001 Digital multimeter", due 24 Nov 2026, 01:42, "10 days overdue"; #2 "KH-ESP-0001 ESP32 DevKitC", due 4 Dec 2026, 00:32, "Overdue since 00:32 today". All requests: #2 and #4 Checked out with the Overdue marker, other requests without it. #4 as `custodian1` and as `borrower2`: "Due 24 Nov 2026, 01:42 · Overdue"; `borrower2` has no Overdue link | PASS | UAT3-E01 to E03, E07, E08 | None. The 01:42 due time and the row for #2 fit v1.1 of the case (loans from before the 17:00 rule) |
+| UAT3-06 | Teerakarn Noiruksa | 4 Dec 2026, 03:11 to 03:36 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | H = 1 (Request #1, USB-A to USB-B cable × 1, Pending); L = 15. Lines of step 2: Transistor kit × 3 and DHT22 × 2 | Step 1 (`borrower2`, USB cable × 1): "You cannot make a new request while Request #4 is overdue. Return every unit of it first.", form kept. Step 2: "You can hold at most 5 units. You hold 1 and asked for 5.", both lines kept. Step 3 (DHT22 lowered to 1): "Request #15 submitted." Step 4: "Request #15 cancelled." | PASS | UAT3-E09 to E14; afterwards: E29 (no request of `borrower2` after #6), E17 (only #15 for `borrower1`) | None. Inputs as in v1.1 of the case; USB cable × 5 cannot be entered (limit 4, and Request #1 is open for it, E11) |
+| UAT3-07 | Teerakarn Noiruksa | 4 Dec 2026, 15:20 to 15:21 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | P = 16, U = KH-ESP-0003 | `/history`: "Open a Borrower's history from one of their requests." with All requests. History of Borrower One (borrower1): #16 Request created, Approved, Checked out, "KH-ESP-0003 (ESP32 DevKitC) lent", "KH-ESP-0003 returned, good", All units returned, By "Borrower One" and "Custodian One". Unit page `/units/8/history`: KH-ESP-0003, ESP32 DevKitC, Available; Loans: Request #16, Borrower One, checked out 4 Dec 15:13, due 7 Dec 17:00, returned 15:13, Good; History newest first: On loan → Available, returned good, lent, Available → On loan. **History** from Manage catalog opens the same page | PASS | UAT3-E15 to E20 | None |
+| UAT3-08 | Teerakarn Noiruksa | 4 Dec 2026, 03:05 to 03:06 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | none | Report with one row per item type and a bold Total row: Available 32, On loan 5, Maintenance 1, Retired 1, Total units 39, Active loans 5, Overdue requests 2. Arduino Uno R3: 5 Available, 1 Retired, Total 6, the same as its units page. Overdue requests 2 = the 2 rows of the Overdue page. Refresh: "Generated" 03:05 → 03:06 | PASS | UAT3-E04 to E06, E01 | None |
+| UAT3-09 | Teerakarn Noiruksa | 4 Dec 2026, 15:21 to 15:23 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | P = 16, X = 8 | Signed out: `/api/history` and `/api/requests?overdue=true` 401 `UNAUTHENTICATED`, no data. As `borrower2`: `/overdue`, `/reports/inventory`, `/units/8/history` show Forbidden "You do not have permission to do this."; `/api/reports/inventory` and `/api/units/8/history` 403 `FORBIDDEN`; `/api/history?borrowerId=3` 400 `VALIDATION_FAILED`, field `query.borrowerId`, no entry; My history lists only #2 to #6, By "You" or "A Custodian", no #16; `/api/requests?overdue=true` lists #4 and #2, both `borrower2`'s; `/requests/16` shows "Request not found." | PASS | UAT3-E21 to E31; protected records: E16, E18 (#16 and unit 8, read just before; every rejected call is a read) | None |
 | UAT3-03 |  |  |  |  |  |  |  |  |
 | UAT3-10 |  |  |  |  |  |  |  |  |
 | UAT-06 (re-test) |  |  |  |  |  |  |  |  |
@@ -285,3 +286,5 @@ One row per case run. Write what the screen showed, not the expected text. A Spr
 | UAT-05 (re-test) |  |  |  |  |  |  |  |  |
 
 For a rejected operation (UAT3-02 step 4, UAT3-06 steps 1 and 2, UAT3-09), keep two pieces of evidence: the rejection, and the protected record afterwards showing that it did not change.
+
+Evidence IDs UAT3-E01 to UAT3-E31 are the numbered screenshots of Teerakarn Noiruksa's run (`01-UAT3-05-s1-overdue-page.jpg` is UAT3-E01), kept in the team's evidence folder.
