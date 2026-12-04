@@ -4,7 +4,7 @@
 | --- | --- |
 | Product | KitHub, a web-based inventory and borrowing system |
 | Course | CPE 334, Final Delivery: independent acceptance of the final product |
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | 2026-12-02 |
 | Authors | Methipat Mansap (67070501071), Teerakarn Noiruksa (67070501062), Section 1, team TH-037 "FREE ROBUX" |
 | Testers | Inside the team, by the student who did not build the feature (SR03-D6, plan v1.10): Methipat Mansap runs the F-10 and F-12 cases; Teerakarn Noiruksa runs the F-11, F-13 and F-14 cases. Partner team TH-051 "string a, b" (LECTRA) re-tests the Sprint 3 cases and the Lab 6 cases of section 5 as independent acceptance |
@@ -17,6 +17,7 @@
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-02 | Methipat Mansap | First version (AC-171 preparation, #112): cases UAT3-01 to UAT3-10, one or more per Sprint 3 AC group; re-test list of the Lab 6 cases; recording template. Expected texts are taken from the contracts; they are checked against the release candidate before UAT starts (section 1) |
+| 1.1 | 2026-12-04 | Methipat Mansap | UAT3-09 step 6 lists `borrower2`'s other overdue requests too (review of #134). Two corrections from Teerakarn Noiruksa's run of 4 Dec on `v1.0.0-rc1` (`4006f4e`, `kithub-00014-7sm`), where the expected text did not fit the shared data (not defects): UAT3-05 steps 1 and 4 allow the due time stored on loans checked out before the 17:00 rule (Request #4: "Due 24 Nov 2026, 01:42 · Overdue") and other overdue requests of `borrower2` on the page; UAT3-06 steps 2 and 3 use item types `borrower1` has no open request for, each line within its per-request limit; UAT3-02 uses HC-SR04 ultrasonic sensor instead of Digital multimeter, whose per-request limit of 1 cannot reserve its 2 available units (found in Methipat Mansap's run of 4 Dec, before any record was made). Results already recorded with the inputs used stay valid |
 
 ## 1. How to use these cases
 
@@ -77,17 +78,17 @@ The four Lab 6 categories are covered: normal journey (UAT3-01, UAT3-05), busine
 | Reference | F-10 AC-124, AC-125, AC-126 (BR-01, BR-13, F10-D2, F10-D5) |
 | Purpose | Units of an approved request cannot be requested or approved for someone else; cancelling releases them |
 | Roles | Borrower (`borrower1`), Custodian (`custodian1`) |
-| Preconditions | Digital multimeter shows M available, 1 ≤ M ≤ 2 (if it shows 3, `borrower1` uses quantity 2 in step 1 and the counts below shift by one); `borrower1` has no open Digital multimeter request |
-| Synthetic inputs | Item type "Digital multimeter" (Instruments, at most 3 days) |
+| Preconditions | HC-SR04 ultrasonic sensor shows M available, and M fits in one request: M is at most its per-request limit (4, the Quantity list on New request), and the H units `borrower1` already holds plus M is at most 5. `borrower1` has no open HC-SR04 request |
+| Synthetic inputs | Item type "HC-SR04 ultrasonic sensor" (Sensors and modules, at most 14 days) |
 
 | Step | Action | Expected result |
 | --- | --- | --- |
-| 1 | As `borrower1`, request Digital multimeter × M, loan length 3 | "Request #A submitted." Write down A |
+| 1 | As `borrower1`, request HC-SR04 ultrasonic sensor × M, loan length 3 | "Request #A submitted." Write down A |
 | 2 | As `custodian1`, approve #A | "Request #A approved."; "Pick up by …" |
-| 3 | Open Catalog | Digital multimeter: "None available" |
-| 4 | As `borrower1`, open New request and try Digital multimeter × 1 | The item type cannot be requested: it shows 0 available, or Submit gives the alert "Digital multimeter has no available units." Nothing is created |
+| 3 | Open Catalog | HC-SR04 ultrasonic sensor: "None available" |
+| 4 | As `borrower1`, open New request and try HC-SR04 ultrasonic sensor × 1 | The item type cannot be requested: it shows 0 available, or Submit gives an alert ("HC-SR04 ultrasonic sensor has no available units.", or the open-request rule naming #A). Nothing is created |
 | 5 | As `borrower1`, open #A and press **Cancel request**, confirm | "Request #A cancelled." |
-| 6 | Open Catalog | Digital multimeter shows M available again |
+| 6 | Open Catalog | HC-SR04 ultrasonic sensor shows M available again |
 
 ### UAT3-03 Expiry: an approved request not picked up within 48 business hours
 
@@ -136,15 +137,15 @@ The four Lab 6 categories are covered: normal journey (UAT3-01, UAT3-05), busine
 | Reference | F-11 AC-132, AC-133, AC-140 (FR-22, F11-D8, F11-D9) |
 | Purpose | A request past its due date is marked "Overdue" for both roles and listed on the Custodian Overdue page |
 | Roles | Borrower (`borrower2`), Custodian (`custodian1`) |
-| Preconditions | Request #4 of `borrower2` is checked out and past its due date (handoff section 3) |
+| Preconditions | Request #4 of `borrower2` is checked out and past its due date (handoff section 3). Other loans of `borrower2` may be past due too and are listed as well |
 | Synthetic inputs | Request #4 |
 
 | Step | Action | Expected result |
 | --- | --- | --- |
-| 1 | Sign in as `custodian1`; press **Overdue** in the navigation bar | Page "Overdue": a row for #4 with "Borrower Two (borrower2)", each unit not returned as asset tag and item type, its due date, and "n days overdue" (n whole days since the due date; "1 day overdue" for one) |
+| 1 | Sign in as `custodian1`; press **Overdue** in the navigation bar | Page "Overdue": a row for #4 with "Borrower Two (borrower2)", each unit not returned as asset tag and item type, its due date, and "n days overdue" (n whole days since the due date; "1 day overdue" for one; on the due day itself "Overdue since <time> today"). Other overdue requests of `borrower2` (handoff section 3) may be listed too |
 | 2 | Check the order of the rows | Earliest due date first |
 | 3 | Open All requests | #4 shows **Checked out** and an **Overdue** marker; requests that are not overdue have no marker |
-| 4 | Open #4 | The due line reads "Due <date>, 17:00 · Overdue" |
+| 4 | Open #4 | The due line reads "Due <date>, <time> · Overdue". Loans checked out from Lab 7 on are due at 17:00; Request #4 was checked out before that rule, so it reads "Due 24 Nov 2026, 01:42 · Overdue" |
 | 5 | Sign out; sign in as `borrower2`; open My requests, then #4 | The same Overdue marker and due line; the navigation bar has no Overdue link |
 
 ### UAT3-06 Overdue block and the 5-unit limit
@@ -154,14 +155,14 @@ The four Lab 6 categories are covered: normal journey (UAT3-01, UAT3-05), busine
 | Reference | F-11 AC-134, AC-136, AC-141 (BR-14, BR-15, D-20, F11-D4, F11-D5) |
 | Purpose | An overdue Borrower cannot request; a Borrower can hold at most 5 units; the form keeps what was entered |
 | Roles | Borrower (`borrower2`), Borrower (`borrower1`) |
-| Preconditions | Request #4 of `borrower2` is overdue; `borrower1` holds H units (Checked out plus Pending and Approved quantities on My requests), H ≤ 3, and has no overdue request |
-| Synthetic inputs | `borrower2`: USB-A to USB-B cable × 1. `borrower1`: USB-A to USB-B cable × (6 − H) |
+| Preconditions | Request #4 of `borrower2` is overdue; `borrower1` holds H units (Checked out plus Pending and Approved quantities on My requests), H ≤ 3, and has no overdue request. Write down two or more item types that `borrower1` has no open (Pending, Approved or Checked out) request for, and the most each allows per request (the Quantity list on New request) |
+| Synthetic inputs | `borrower2`: USB-A to USB-B cable × 1. `borrower1`: lines of those item types, 6 − H units in total, each line within its item type's per-request limit (for example with H = 1: Transistor kit × 3 and DHT22 temperature and humidity sensor × 2) |
 
 | Step | Action | Expected result |
 | --- | --- | --- |
 | 1 | As `borrower2`, New request: USB-A to USB-B cable × 1, loan length 3, **Submit** | Alert "You cannot make a new request while Request #4 is overdue. Return every unit of it first."; the line and loan length stay as entered; nothing in My requests |
-| 2 | As `borrower1`, New request: USB-A to USB-B cable × (6 − H), **Submit** | Alert "You can hold at most 5 units. You hold H and asked for 6 − H." (the two numbers); the form keeps the line |
-| 3 | Change the quantity to 5 − H, **Submit** | "Request #L submitted." (exactly 5 is allowed). Write down L |
+| 2 | As `borrower1`, New request: the lines above, 6 − H units in total, **Submit** | Alert "You can hold at most 5 units. You hold H and asked for 6 − H." (the two numbers); the form keeps the lines |
+| 3 | Lower one quantity so the total is 5 − H, **Submit** | "Request #L submitted." (exactly 5 is allowed). Write down L |
 | 4 | Cancel #L | "Request #L cancelled." |
 
 ### UAT3-07 History of a Borrower and of a unit
@@ -217,7 +218,7 @@ The four Lab 6 categories are covered: normal journey (UAT3-01, UAT3-05), busine
 | 3 | Open `<URL>/api/reports/inventory` and `<URL>/api/units/X/history` | Each: JSON 403 with `"code": "FORBIDDEN"` |
 | 4 | Open `<URL>/api/history?borrowerId=3` | JSON 400 with `"code": "VALIDATION_FAILED"` naming `borrowerId`; no entry |
 | 5 | Open **History** | Only `borrower2`'s own requests; Request #P does not appear |
-| 6 | Open `<URL>/api/requests?overdue=true` | Only `borrower2`'s own overdue requests (#4); no request of `borrower1` |
+| 6 | Open `<URL>/api/requests?overdue=true` | Only `borrower2`'s own overdue requests (#4, and any other of handoff section 3 whose due time has passed); no request of `borrower1` |
 | 7 | Open `<URL>/requests/P` | "Request not found."; nothing of P is shown |
 
 ### UAT3-10 The Sprint 3 data is still there after a redeploy
