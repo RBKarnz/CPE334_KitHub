@@ -17,7 +17,7 @@
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-02 | Methipat Mansap | First version (AC-171 preparation, #112): cases UAT3-01 to UAT3-10, one or more per Sprint 3 AC group; re-test list of the Lab 6 cases; recording template. Expected texts are taken from the contracts; they are checked against the release candidate before UAT starts (section 1) |
-| 1.1 | 2026-12-04 | Methipat Mansap | Two corrections from Teerakarn Noiruksa's run of 4 Dec on `v1.0.0-rc1` (`4006f4e`, `kithub-00014-7sm`), where the expected text did not fit the shared data (not defects): UAT3-05 steps 1 and 4 allow the due time stored on loans checked out before the 17:00 rule (Request #4: "Due 24 Nov 2026, 01:42 · Overdue") and other overdue requests of `borrower2` on the page; UAT3-06 steps 2 and 3 use item types `borrower1` has no open request for, each line within its per-request limit. Results already recorded with the inputs used stay valid |
+| 1.1 | 2026-12-04 | Methipat Mansap | Two corrections from Teerakarn Noiruksa's run of 4 Dec on `v1.0.0-rc1` (`4006f4e`, `kithub-00014-7sm`), where the expected text did not fit the shared data (not defects): UAT3-05 steps 1 and 4 allow the due time stored on loans checked out before the 17:00 rule (Request #4: "Due 24 Nov 2026, 01:42 · Overdue") and other overdue requests of `borrower2` on the page; UAT3-06 steps 2 and 3 use item types `borrower1` has no open request for, each line within its per-request limit; UAT3-02 uses HC-SR04 ultrasonic sensor instead of Digital multimeter, whose per-request limit of 1 cannot reserve its 2 available units (found in Methipat Mansap's run of 4 Dec, before any record was made). Results already recorded with the inputs used stay valid |
 
 ## 1. How to use these cases
 
@@ -78,17 +78,17 @@ The four Lab 6 categories are covered: normal journey (UAT3-01, UAT3-05), busine
 | Reference | F-10 AC-124, AC-125, AC-126 (BR-01, BR-13, F10-D2, F10-D5) |
 | Purpose | Units of an approved request cannot be requested or approved for someone else; cancelling releases them |
 | Roles | Borrower (`borrower1`), Custodian (`custodian1`) |
-| Preconditions | Digital multimeter shows M available, 1 ≤ M ≤ 2 (if it shows 3, `borrower1` uses quantity 2 in step 1 and the counts below shift by one); `borrower1` has no open Digital multimeter request |
-| Synthetic inputs | Item type "Digital multimeter" (Instruments, at most 3 days) |
+| Preconditions | HC-SR04 ultrasonic sensor shows M available, and M fits in one request: M is at most its per-request limit (4, the Quantity list on New request), and the H units `borrower1` already holds plus M is at most 5. `borrower1` has no open HC-SR04 request |
+| Synthetic inputs | Item type "HC-SR04 ultrasonic sensor" (Sensors and modules, at most 14 days) |
 
 | Step | Action | Expected result |
 | --- | --- | --- |
-| 1 | As `borrower1`, request Digital multimeter × M, loan length 3 | "Request #A submitted." Write down A |
+| 1 | As `borrower1`, request HC-SR04 ultrasonic sensor × M, loan length 3 | "Request #A submitted." Write down A |
 | 2 | As `custodian1`, approve #A | "Request #A approved."; "Pick up by …" |
-| 3 | Open Catalog | Digital multimeter: "None available" |
-| 4 | As `borrower1`, open New request and try Digital multimeter × 1 | The item type cannot be requested: it shows 0 available, or Submit gives the alert "Digital multimeter has no available units." Nothing is created |
+| 3 | Open Catalog | HC-SR04 ultrasonic sensor: "None available" |
+| 4 | As `borrower1`, open New request and try HC-SR04 ultrasonic sensor × 1 | The item type cannot be requested: it shows 0 available, or Submit gives an alert ("HC-SR04 ultrasonic sensor has no available units.", or the open-request rule naming #A). Nothing is created |
 | 5 | As `borrower1`, open #A and press **Cancel request**, confirm | "Request #A cancelled." |
-| 6 | Open Catalog | Digital multimeter shows M available again |
+| 6 | Open Catalog | HC-SR04 ultrasonic sensor shows M available again |
 
 ### UAT3-03 Expiry: an approved request not picked up within 48 business hours
 
