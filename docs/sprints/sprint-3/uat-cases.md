@@ -17,7 +17,7 @@
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-02 | Methipat Mansap | First version (AC-171 preparation, #112): cases UAT3-01 to UAT3-10, one or more per Sprint 3 AC group; re-test list of the Lab 6 cases; recording template. Expected texts are taken from the contracts; they are checked against the release candidate before UAT starts (section 1) |
-| 1.1 | 2026-12-04 | Methipat Mansap | Two corrections from Teerakarn Noiruksa's run of 4 Dec on `v1.0.0-rc1` (`4006f4e`, `kithub-00014-7sm`), where the expected text did not fit the shared data (not defects): UAT3-05 steps 1 and 4 allow the due time stored on loans checked out before the 17:00 rule (Request #4: "Due 24 Nov 2026, 01:42 · Overdue") and other overdue requests of `borrower2` on the page; UAT3-06 steps 2 and 3 use item types `borrower1` has no open request for, each line within its per-request limit; UAT3-02 uses HC-SR04 ultrasonic sensor instead of Digital multimeter, whose per-request limit of 1 cannot reserve its 2 available units (found in Methipat Mansap's run of 4 Dec, before any record was made). Results already recorded with the inputs used stay valid |
+| 1.1 | 2026-12-04 | Methipat Mansap | UAT3-09 step 6 lists `borrower2`'s other overdue requests too (review of #134). Two corrections from Teerakarn Noiruksa's run of 4 Dec on `v1.0.0-rc1` (`4006f4e`, `kithub-00014-7sm`), where the expected text did not fit the shared data (not defects): UAT3-05 steps 1 and 4 allow the due time stored on loans checked out before the 17:00 rule (Request #4: "Due 24 Nov 2026, 01:42 · Overdue") and other overdue requests of `borrower2` on the page; UAT3-06 steps 2 and 3 use item types `borrower1` has no open request for, each line within its per-request limit; UAT3-02 uses HC-SR04 ultrasonic sensor instead of Digital multimeter, whose per-request limit of 1 cannot reserve its 2 available units (found in Methipat Mansap's run of 4 Dec, before any record was made). Results already recorded with the inputs used stay valid |
 
 ## 1. How to use these cases
 
@@ -218,7 +218,7 @@ The four Lab 6 categories are covered: normal journey (UAT3-01, UAT3-05), busine
 | 3 | Open `<URL>/api/reports/inventory` and `<URL>/api/units/X/history` | Each: JSON 403 with `"code": "FORBIDDEN"` |
 | 4 | Open `<URL>/api/history?borrowerId=3` | JSON 400 with `"code": "VALIDATION_FAILED"` naming `borrowerId`; no entry |
 | 5 | Open **History** | Only `borrower2`'s own requests; Request #P does not appear |
-| 6 | Open `<URL>/api/requests?overdue=true` | Only `borrower2`'s own overdue requests (#4); no request of `borrower1` |
+| 6 | Open `<URL>/api/requests?overdue=true` | Only `borrower2`'s own overdue requests (#4, and any other of handoff section 3 whose due time has passed); no request of `borrower1` |
 | 7 | Open `<URL>/requests/P` | "Request not found."; nothing of P is shown |
 
 ### UAT3-10 The Sprint 3 data is still there after a redeploy
