@@ -4,10 +4,10 @@
 | --- | --- |
 | Product | KitHub, a web-based inventory and borrowing system (Theme 2, Inventory and Borrowing System) |
 | Course | CPE 334, Final Delivery: independent acceptance of the final product |
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-04 |
 | Product Team | Section 1, TH-037 "FREE ROBUX": Teerakarn Noiruksa (67070501062), Methipat Mansap (67070501071) |
-| Testers | Methipat Mansap (F-10, F-12 cases), Teerakarn Noiruksa (F-11, F-13, F-14 cases), SR03-D6; partner team TH-051 "string a, b" (LECTRA), independent re-test of all cases |
+| Testers | Methipat Mansap (F-10, F-12 cases), Teerakarn Noiruksa (F-11, F-13, F-14 cases), SR03-D6; Lab 6 re-test list by Methipat Mansap. Partner team TH-051 "string a, b" (LECTRA) was planned as an extra independent re-test and is not booked before the 8 Dec 2026 delivery |
 | Cases | [uat-cases.md](uat-cases.md): UAT3-01 to UAT3-10 and the Lab 6 re-test list (section 5) |
 
 ## Revision history
@@ -16,6 +16,7 @@
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-02 | Methipat Mansap | First version (AC-171 preparation, #112): release under test, accounts, data rules, deploy notice and how to report findings. The commit, revision and digest of section 1 are filled in when `v1.0.0-rc1` is deployed |
 | 1.1 | 2026-12-04 | Methipat Mansap | Section 1: the deployed build of `v1.0.0-rc1` (commit, Deploy demo run, revision, image digest). Section 3: the other loans of `borrower2` and when each becomes overdue (Request #2 has been overdue since 4 Dec, 00:32), from Teerakarn Noiruksa's UAT3-05 run; Request #18 held for UAT3-03 until 8 Dec 2026, 15:23 (review of #134) |
+| 1.2 | 2026-12-05 | Methipat Mansap | Testers and section 6: the Lab 6 re-test list runs inside the team; the LECTRA re-test is not booked before the 8 Dec 2026 delivery |
 
 ## 1. Release under test
 
@@ -90,4 +91,4 @@ The Lab 6 severities map as Critical → High, Major → High or Medium, Minor �
 
 1. The account passwords for the roles of their cases (direct message only).
 2. The filled section 1 of this file (commit, revision, digest) and the counts of section 3.
-3. The cases to run: Methipat Mansap UAT3-01 to UAT3-04 and UAT3-10; Teerakarn Noiruksa UAT3-05 to UAT3-09; LECTRA every UAT3 case and the Lab 6 re-test list.
+3. The cases to run: Methipat Mansap UAT3-01 to UAT3-04 and UAT3-10; Teerakarn Noiruksa UAT3-05 to UAT3-09; Methipat Mansap the Lab 6 re-test list. LECTRA, if booked later: every UAT3 case and the Lab 6 re-test list.
