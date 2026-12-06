@@ -4,8 +4,8 @@
 | --- | --- |
 | Product | KitHub, a web-based inventory and borrowing system |
 | Course | CPE 334, Final Delivery |
-| Version | 0.1 (draft) |
-| Date | 2026-12-05 |
+| Version | 0.2 (draft) |
+| Date | 2026-12-06 |
 | Authors | Methipat Mansap (67070501071), Teerakarn Noiruksa (67070501062), Section 1, team TH-037 "FREE ROBUX" |
 | Purpose | The final release check, AC-171 and TEST-171 of [SR-03](SR-03-hardening.md) (SR03-D8): the commit, the CI run and the deployed revision, with the evidence for each item in one place |
 | Status | Draft. The items for `v1.0.0-rc1` are filled in. UAT3-03, UAT3-10 and the final release are recorded on 8 Dec 2026 |
@@ -15,6 +15,7 @@
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-05 | Methipat Mansap | Draft (#112): release identity and AC-171 items for `v1.0.0-rc1`; open items for 8 Dec 2026 |
+| 0.2 | 2026-12-06 | Methipat Mansap | Review of #138: item 1 lists the screenshots UAT3-E01 to UAT3-E31 of the UAT3-05 to UAT3-09 run; section 4 names both forms of evidence |
 
 ## 1. What TEST-171 needs
 
@@ -43,7 +44,7 @@ Status: **Done** (evidence recorded), **Open** (to be done, with owner and date)
 
 | # | Item (AC-171) | Evidence | Status |
 | --- | --- | --- | --- |
-| 1 | Sprint 3 UAT cases run on the release candidate, each by the student who did not build the feature (SR03-D6) | [uat-cases.md](uat-cases.md) section 6: UAT3-01, UAT3-02, UAT3-04 (Methipat Mansap, #136) and UAT3-05 to UAT3-09 (Teerakarn Noiruksa, #135), all PASS on `kithub-00014-7sm` | Done for 8 of 10 |
+| 1 | Sprint 3 UAT cases run on the release candidate, each by the student who did not build the feature (SR03-D6) | [uat-cases.md](uat-cases.md) section 6: UAT3-01, UAT3-02, UAT3-04 (Methipat Mansap, #136) and UAT3-05 to UAT3-09 (Teerakarn Noiruksa, #135), all PASS on `kithub-00014-7sm`. References for UAT3-05 to UAT3-09: screenshots UAT3-E01 to UAT3-E31 in the team's evidence folder (uat-cases.md section 6) | Done for 8 of 10 |
 | 1a | UAT3-03, expiry after 48 business hours | Request #18 (HC-SR04 ultrasonic sensor × 1), approved so that its window ends on 8 Dec 2026, 15:23. Steps 1 to 5 run after that time | Open: Methipat Mansap, 8 Dec 2026 after 15:23 |
 | 1b | UAT3-10, persistence after a redeploy | Same-image redeploy of `4006f4e` through Deploy demo (`workflow_dispatch`, `image_tag`), then the second session with P = 16, U = KH-ESP-0003 | Open: Methipat Mansap, 8 Dec 2026 after UAT3-03 |
 | 2 | Lab 6 cases re-tested on the release candidate | [uat-cases.md](uat-cases.md) section 5: UAT-01 to UAT-06 all PASS on `kithub-00014-7sm`, run inside the team (#137) | Done when #137 is merged |
@@ -61,6 +62,8 @@ Status: **Done** (evidence recorded), **Open** (to be done, with owner and date)
 ## 4. Notes
 
 - **Production data.** Request #4 stays overdue on purpose for UAT3-05, UAT3-06 and UAT3-09. Request #18 is not checked out or cancelled before it expires. No check in this list changes either.
-- **Evidence form.** UAT rows cite the request numbers, texts and times seen on the deployed service, not screenshots. UAT3-02 step 4 (the rejected request) has its outcome in text only.
+- **Evidence form.** The evidence takes two forms:
+  - The UAT3-01, UAT3-02 and UAT3-04 rows and the Lab 6 re-tests cite the request numbers, texts and times seen on the deployed service, not screenshots. UAT3-02 step 4 (the rejected request) has its outcome in text only.
+  - The UAT3-05 to UAT3-09 rows cite the numbered screenshots UAT3-E01 to UAT3-E31 of Teerakarn Noiruksa's run, kept in the team's evidence folder (`01-UAT3-05-s1-overdue-page.jpg` is UAT3-E01).
 - **Final release content.** Between `4006f4e` and the final release, `staging` gets docs only (UAT pack, results, this checklist). If any app code changes, the suites of items 4 to 6 run again on that commit and the counts here are updated.
 - **No secrets.** No password, connection string or `DATABASE_URL` appears in this file. Test accounts are shared through the private course channel only.
