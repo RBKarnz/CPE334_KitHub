@@ -15,7 +15,7 @@
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-05 | Methipat Mansap | Draft (#112): release identity and AC-171 items for `v1.0.0-rc1`; open items for 8 Dec 2026 |
-| 0.2 | 2026-12-06 | Methipat Mansap | Review of #138: item 1 lists the screenshots UAT3-E01 to UAT3-E31 of the UAT3-05 to UAT3-09 run; section 4 names both forms of evidence |
+| 0.2 | 2026-12-06 | Methipat Mansap | Review of #138: item 1 lists the screenshots UAT3-E01 to UAT3-E31 of the UAT3-05 to UAT3-09 run; section 4 names both forms of evidence; item 2 Done after #137 was merged |
 
 ## 1. What TEST-171 needs
 
@@ -47,7 +47,7 @@ Status: **Done** (evidence recorded), **Open** (to be done, with owner and date)
 | 1 | Sprint 3 UAT cases run on the release candidate, each by the student who did not build the feature (SR03-D6) | [uat-cases.md](uat-cases.md) section 6: UAT3-01, UAT3-02, UAT3-04 (Methipat Mansap, #136) and UAT3-05 to UAT3-09 (Teerakarn Noiruksa, #135), all PASS on `kithub-00014-7sm`. References for UAT3-05 to UAT3-09: screenshots UAT3-E01 to UAT3-E31 in the team's evidence folder (uat-cases.md section 6) | Done for 8 of 10 |
 | 1a | UAT3-03, expiry after 48 business hours | Request #18 (HC-SR04 ultrasonic sensor × 1), approved so that its window ends on 8 Dec 2026, 15:23. Steps 1 to 5 run after that time | Open: Methipat Mansap, 8 Dec 2026 after 15:23 |
 | 1b | UAT3-10, persistence after a redeploy | Same-image redeploy of `4006f4e` through Deploy demo (`workflow_dispatch`, `image_tag`), then the second session with P = 16, U = KH-ESP-0003 | Open: Methipat Mansap, 8 Dec 2026 after UAT3-03 |
-| 2 | Lab 6 cases re-tested on the release candidate | [uat-cases.md](uat-cases.md) section 5: UAT-01 to UAT-06 all PASS on `kithub-00014-7sm`, run inside the team (#137) | Done when #137 is merged |
+| 2 | Lab 6 cases re-tested on the release candidate | [uat-cases.md](uat-cases.md) section 5: UAT-01 to UAT-06 all PASS on `kithub-00014-7sm`, run inside the team (#137, merged as `f177c82`) | Done |
 | 3 | Every High and Medium finding fixed with a regression test (SR03-D7) | No finding was raised in any UAT run so far: no Issue with High, Medium or Low severity. Corrections to case inputs (uat-cases.md v1.1) were not defects | Done so far; checked again after 1a and 1b |
 | 4 | Server suite passes | 474 passed (SR-03 evidence in `evidence/SR-03/`, #129); #130 and #131 changed no server code, and CI run 47084532625 ran the suite on the release head | Done |
 | 5 | Client suite passes | 151 passed (#131 evidence) | Done |
