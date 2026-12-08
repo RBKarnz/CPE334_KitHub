@@ -4,11 +4,11 @@
 | --- | --- |
 | Product | KitHub, a web-based inventory and borrowing system |
 | Course | CPE 334, Final Delivery |
-| Version | 0.3 (draft) |
+| Version | 1.0 |
 | Date | 2026-12-08 |
 | Authors | Methipat Mansap (67070501071), Teerakarn Noiruksa (67070501062), Section 1, team TH-037 "FREE ROBUX" |
 | Purpose | The final release check, AC-171 and TEST-171 of [SR-03](SR-03-hardening.md) (SR03-D8): the commit, the CI run and the deployed revision, with the evidence for each item in one place |
-| Status | Draft. All ten Sprint 3 UAT cases are run on `v1.0.0-rc1`. The final release column and item 12 are filled after the release PR into `main` is merged and deployed |
+| Status | All items for `v1.0.0-rc1` are Done; all ten Sprint 3 UAT cases PASS. The `v1.0.0` column and item 12 can only be known after this file is released: they are recorded in a comment on the `v1.0.0` release PR and in Part D of the final report, so the tagged commit is not changed afterwards |
 
 ## Revision history
 
@@ -17,6 +17,7 @@
 | 0.1 | 2026-12-05 | Methipat Mansap | Draft (#112): release identity and AC-171 items for `v1.0.0-rc1`; open items for 8 Dec 2026 |
 | 0.2 | 2026-12-06 | Methipat Mansap | Review of #138: item 1 lists the screenshots UAT3-E01 to UAT3-E31 of the UAT3-05 to UAT3-09 run; section 4 names both forms of evidence; item 2 Done after #137 was merged |
 | 0.3 | 2026-12-08 | Methipat Mansap | Items 1, 1a, 1b and 3 Done: UAT3-03 and UAT3-10 PASS (#139); rollback target of the final release is `kithub-00015-wwd`; section 4 names UAT3-03 and UAT3-10 in the evidence forms and records #18's expiry |
+| 1.0 | 2026-12-08 | Methipat Mansap | Ready for the `v1.0.0` release: status says where the final-release column and item 12 are recorded |
 
 ## 1. What TEST-171 needs
 
