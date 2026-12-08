@@ -4,11 +4,11 @@
 | --- | --- |
 | Product | KitHub, a web-based inventory and borrowing system |
 | Course | CPE 334, Final Delivery |
-| Version | 0.2 (draft) |
-| Date | 2026-12-06 |
+| Version | 0.3 (draft) |
+| Date | 2026-12-08 |
 | Authors | Methipat Mansap (67070501071), Teerakarn Noiruksa (67070501062), Section 1, team TH-037 "FREE ROBUX" |
 | Purpose | The final release check, AC-171 and TEST-171 of [SR-03](SR-03-hardening.md) (SR03-D8): the commit, the CI run and the deployed revision, with the evidence for each item in one place |
-| Status | Draft. The items for `v1.0.0-rc1` are filled in. UAT3-03, UAT3-10 and the final release are recorded on 8 Dec 2026 |
+| Status | Draft. All ten Sprint 3 UAT cases are run on `v1.0.0-rc1`. The final release column and item 12 are filled after the release PR into `main` is merged and deployed |
 
 ## Revision history
 
@@ -16,6 +16,7 @@
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-05 | Methipat Mansap | Draft (#112): release identity and AC-171 items for `v1.0.0-rc1`; open items for 8 Dec 2026 |
 | 0.2 | 2026-12-06 | Methipat Mansap | Review of #138: item 1 lists the screenshots UAT3-E01 to UAT3-E31 of the UAT3-05 to UAT3-09 run; section 4 names both forms of evidence; item 2 Done after #137 was merged |
+| 0.3 | 2026-12-08 | Methipat Mansap | Items 1, 1a, 1b and 3 Done: UAT3-03 and UAT3-10 PASS (#139); rollback target of the final release is `kithub-00015-wwd` |
 
 ## 1. What TEST-171 needs
 
@@ -36,7 +37,7 @@ TEST-171 passes when every item of section 3 is ticked with its evidence and no 
 | Digest | `sha256:64d79e7a9fdeac4b569c1be22f36feb62f3a151a6b53b97f81e7c1dae48591f8` | `<digest>` |
 | Cloud Run revision | `kithub-00014-7sm`, 100% of traffic | `<revision>` |
 | Migration | None in this release (`server/prisma` unchanged) | `<none or name>` |
-| Rollback target | `a208f7a`, revision `kithub-00013-wxj` | `4006f4e`, revision `kithub-00014-7sm` |
+| Rollback target | `a208f7a`, revision `kithub-00013-wxj` | `4006f4e`, revision `kithub-00015-wwd` (same image as `kithub-00014-7sm`) |
 
 ## 3. Checklist
 
@@ -44,11 +45,11 @@ Status: **Done** (evidence recorded), **Open** (to be done, with owner and date)
 
 | # | Item (AC-171) | Evidence | Status |
 | --- | --- | --- | --- |
-| 1 | Sprint 3 UAT cases run on the release candidate, each by the student who did not build the feature (SR03-D6) | [uat-cases.md](uat-cases.md) section 6: UAT3-01, UAT3-02, UAT3-04 (Methipat Mansap, #136) and UAT3-05 to UAT3-09 (Teerakarn Noiruksa, #135), all PASS on `kithub-00014-7sm`. References for UAT3-05 to UAT3-09: screenshots UAT3-E01 to UAT3-E31 in the team's evidence folder (uat-cases.md section 6) | Done for 8 of 10 |
-| 1a | UAT3-03, expiry after 48 business hours | Request #18 (HC-SR04 ultrasonic sensor × 1), approved so that its window ends on 8 Dec 2026, 15:23. Steps 1 to 5 run after that time | Open: Methipat Mansap, 8 Dec 2026 after 15:23 |
-| 1b | UAT3-10, persistence after a redeploy | Same-image redeploy of `4006f4e` through Deploy demo (`workflow_dispatch`, `image_tag`), then the second session with P = 16, U = KH-ESP-0003 | Open: Methipat Mansap, 8 Dec 2026 after UAT3-03 |
+| 1 | Sprint 3 UAT cases run on the release candidate, each by the student who did not build the feature (SR03-D6) | [uat-cases.md](uat-cases.md) section 6: UAT3-01, UAT3-02, UAT3-04 (Methipat Mansap, #136), UAT3-05 to UAT3-09 (Teerakarn Noiruksa, #135) and UAT3-03, UAT3-10 (Methipat Mansap, #139), all PASS. References for UAT3-05 to UAT3-09: screenshots UAT3-E01 to UAT3-E31 in the team's evidence folder (uat-cases.md section 6) | Done (10 of 10) |
+| 1a | UAT3-03, expiry after 48 business hours | Request #18 (HC-SR04 ultrasonic sensor × 1) read as Expired, "Not picked up by 8 Dec 2026, 15:23", with one System entry "Request APPROVED → EXPIRED" at 15:23; HC-SR04 back to 3 available. Run 8 Dec 2026, 16:33 to 16:36 on `kithub-00014-7sm` (#139) | Done |
+| 1b | UAT3-10, persistence after a redeploy | Same-image redeploy: Deploy demo run [48031236169](https://github.com/RBKarnz/CPE334_KitHub/actions/runs/48031236169), `image_tag` `4006f4e`, revision `kithub-00015-wwd`, smoke test passed. Request #16's loan and history and Overdue #4 unchanged, 8 Dec 2026, 16:37 to 16:39 (#139) | Done |
 | 2 | Lab 6 cases re-tested on the release candidate | [uat-cases.md](uat-cases.md) section 5: UAT-01 to UAT-06 all PASS on `kithub-00014-7sm`, run inside the team (#137, merged as `f177c82`) | Done |
-| 3 | Every High and Medium finding fixed with a regression test (SR03-D7) | No finding was raised in any UAT run so far: no Issue with High, Medium or Low severity. Corrections to case inputs (uat-cases.md v1.1) were not defects | Done so far; checked again after 1a and 1b |
+| 3 | Every High and Medium finding fixed with a regression test (SR03-D7) | No finding was raised in any UAT run, including UAT3-03 and UAT3-10: no Issue with High, Medium or Low severity. Corrections to case inputs (uat-cases.md v1.1) were not defects | Done |
 | 4 | Server suite passes | 474 passed (SR-03 evidence in `evidence/SR-03/`, #129); #130 and #131 changed no server code, and CI run 47084532625 ran the suite on the release head | Done |
 | 5 | Client suite passes | 151 passed (#131 evidence) | Done |
 | 6 | E2E suite passes | 7 passed, including TEST-170 walkthrough and narrow-screen check (#130, `evidence/SR-03/walkthrough/e2e.txt`) | Done |
