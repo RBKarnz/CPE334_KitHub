@@ -4,10 +4,10 @@
 | --- | --- |
 | Product | KitHub, a web-based inventory and borrowing system |
 | Course | CPE 334, Final Delivery: independent acceptance of the final product |
-| Version | 1.0 |
+| Version | 1.5 |
 | Date | 2026-12-02 |
 | Authors | Methipat Mansap (67070501071), Teerakarn Noiruksa (67070501062), Section 1, team TH-037 "FREE ROBUX" |
-| Testers | Inside the team, by the student who did not build the feature (SR03-D6, plan v1.10): Methipat Mansap runs the F-10 and F-12 cases; Teerakarn Noiruksa runs the F-11, F-13 and F-14 cases. Partner team TH-051 "string a, b" (LECTRA) re-tests the Sprint 3 cases and the Lab 6 cases of section 5 as independent acceptance |
+| Testers | Inside the team, by the student who did not build the feature (SR03-D6, plan v1.10): Methipat Mansap runs the F-10 and F-12 cases; Teerakarn Noiruksa runs the F-11, F-13 and F-14 cases. The Lab 6 cases of section 5 are re-run inside the team. Partner team TH-051 "string a, b" (LECTRA) was planned as an extra independent re-test; it is not booked before the 8 Dec 2026 delivery |
 | Scope | Sprint 3 contracts: [F-10](F-10-reservation-expiry.md), [F-11](F-11-overdue-limits.md), [F-12](F-12-search-filter.md), [F-13](F-13-history-views.md), [F-14](F-14-inventory-report.md), [SR-03](SR-03-hardening.md) 3.7; AC IDs from [features.md](../../features.md) section 6 |
 | Handoff | [uat-handoff.md](uat-handoff.md): URL, version under test, accounts, data rules and how to report findings |
 | Format | The columns and rules of the Lab 6 cases ([`docs/labs/lab-06/uat-cases.md`](../../labs/lab-06/uat-cases.md)), which stay unchanged as the Lab 6 record |
@@ -17,6 +17,11 @@
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-02 | Methipat Mansap | First version (AC-171 preparation, #112): cases UAT3-01 to UAT3-10, one or more per Sprint 3 AC group; re-test list of the Lab 6 cases; recording template. Expected texts are taken from the contracts; they are checked against the release candidate before UAT starts (section 1) |
+| 1.1 | 2026-12-04 | Methipat Mansap | UAT3-09 step 6 lists `borrower2`'s other overdue requests too (review of #134). Two corrections from Teerakarn Noiruksa's run of 4 Dec on `v1.0.0-rc1` (`4006f4e`, `kithub-00014-7sm`), where the expected text did not fit the shared data (not defects): UAT3-05 steps 1 and 4 allow the due time stored on loans checked out before the 17:00 rule (Request #4: "Due 24 Nov 2026, 01:42 · Overdue") and other overdue requests of `borrower2` on the page; UAT3-06 steps 2 and 3 use item types `borrower1` has no open request for, each line within its per-request limit; UAT3-02 uses HC-SR04 ultrasonic sensor instead of Digital multimeter, whose per-request limit of 1 cannot reserve its 2 available units (found in Methipat Mansap's run of 4 Dec, before any record was made). Results already recorded with the inputs used stay valid |
+| 1.2 | 2026-12-04 | Teerakarn Noiruksa | Section 6: results of UAT3-05 to UAT3-09 on `v1.0.0-rc1` (`4006f4e`, `kithub-00014-7sm`), all PASS, with evidence IDs UAT3-E01 to UAT3-E31 |
+| 1.3 | 2026-12-04 | Methipat Mansap | Section 6: results of UAT3-01, UAT3-02 and UAT3-04 on `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm`, all PASS. UAT3-02 ran on v1.1 of the case (HC-SR04). UAT3-03 step 0 is done (E = 18, W = 8 Dec 2026, 15:23, H = 2); its row is filled when the case finishes |
+| 1.4 | 2026-12-05 | Methipat Mansap | Section 6: Lab 6 re-test results (UAT-01 to UAT-06) on `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm`, all PASS, with `borrower1` for R, S and T and DHT22 for S. Header: the Lab 6 re-tests run inside the team; the LECTRA re-test is not booked before the 8 Dec 2026 delivery |
+| 1.5 | 2026-12-08 | Methipat Mansap | Section 6: results of UAT3-03 (expiry of Request #18 at 8 Dec 2026, 15:23) and UAT3-10 (after the same-image redeploy to `kithub-00015-wwd`), both PASS. All ten Sprint 3 cases are now run |
 
 ## 1. How to use these cases
 
@@ -77,17 +82,17 @@ The four Lab 6 categories are covered: normal journey (UAT3-01, UAT3-05), busine
 | Reference | F-10 AC-124, AC-125, AC-126 (BR-01, BR-13, F10-D2, F10-D5) |
 | Purpose | Units of an approved request cannot be requested or approved for someone else; cancelling releases them |
 | Roles | Borrower (`borrower1`), Custodian (`custodian1`) |
-| Preconditions | Digital multimeter shows M available, 1 ≤ M ≤ 2 (if it shows 3, `borrower1` uses quantity 2 in step 1 and the counts below shift by one); `borrower1` has no open Digital multimeter request |
-| Synthetic inputs | Item type "Digital multimeter" (Instruments, at most 3 days) |
+| Preconditions | HC-SR04 ultrasonic sensor shows M available, and M fits in one request: M is at most its per-request limit (4, the Quantity list on New request), and the H units `borrower1` already holds plus M is at most 5. `borrower1` has no open HC-SR04 request |
+| Synthetic inputs | Item type "HC-SR04 ultrasonic sensor" (Sensors and modules, at most 14 days) |
 
 | Step | Action | Expected result |
 | --- | --- | --- |
-| 1 | As `borrower1`, request Digital multimeter × M, loan length 3 | "Request #A submitted." Write down A |
+| 1 | As `borrower1`, request HC-SR04 ultrasonic sensor × M, loan length 3 | "Request #A submitted." Write down A |
 | 2 | As `custodian1`, approve #A | "Request #A approved."; "Pick up by …" |
-| 3 | Open Catalog | Digital multimeter: "None available" |
-| 4 | As `borrower1`, open New request and try Digital multimeter × 1 | The item type cannot be requested: it shows 0 available, or Submit gives the alert "Digital multimeter has no available units." Nothing is created |
+| 3 | Open Catalog | HC-SR04 ultrasonic sensor: "None available" |
+| 4 | As `borrower1`, open New request and try HC-SR04 ultrasonic sensor × 1 | The item type cannot be requested: it shows 0 available, or Submit gives an alert ("HC-SR04 ultrasonic sensor has no available units.", or the open-request rule naming #A). Nothing is created |
 | 5 | As `borrower1`, open #A and press **Cancel request**, confirm | "Request #A cancelled." |
-| 6 | Open Catalog | Digital multimeter shows M available again |
+| 6 | Open Catalog | HC-SR04 ultrasonic sensor shows M available again |
 
 ### UAT3-03 Expiry: an approved request not picked up within 48 business hours
 
@@ -136,15 +141,15 @@ The four Lab 6 categories are covered: normal journey (UAT3-01, UAT3-05), busine
 | Reference | F-11 AC-132, AC-133, AC-140 (FR-22, F11-D8, F11-D9) |
 | Purpose | A request past its due date is marked "Overdue" for both roles and listed on the Custodian Overdue page |
 | Roles | Borrower (`borrower2`), Custodian (`custodian1`) |
-| Preconditions | Request #4 of `borrower2` is checked out and past its due date (handoff section 3) |
+| Preconditions | Request #4 of `borrower2` is checked out and past its due date (handoff section 3). Other loans of `borrower2` may be past due too and are listed as well |
 | Synthetic inputs | Request #4 |
 
 | Step | Action | Expected result |
 | --- | --- | --- |
-| 1 | Sign in as `custodian1`; press **Overdue** in the navigation bar | Page "Overdue": a row for #4 with "Borrower Two (borrower2)", each unit not returned as asset tag and item type, its due date, and "n days overdue" (n whole days since the due date; "1 day overdue" for one) |
+| 1 | Sign in as `custodian1`; press **Overdue** in the navigation bar | Page "Overdue": a row for #4 with "Borrower Two (borrower2)", each unit not returned as asset tag and item type, its due date, and "n days overdue" (n whole days since the due date; "1 day overdue" for one; on the due day itself "Overdue since <time> today"). Other overdue requests of `borrower2` (handoff section 3) may be listed too |
 | 2 | Check the order of the rows | Earliest due date first |
 | 3 | Open All requests | #4 shows **Checked out** and an **Overdue** marker; requests that are not overdue have no marker |
-| 4 | Open #4 | The due line reads "Due <date>, 17:00 · Overdue" |
+| 4 | Open #4 | The due line reads "Due <date>, <time> · Overdue". Loans checked out from Lab 7 on are due at 17:00; Request #4 was checked out before that rule, so it reads "Due 24 Nov 2026, 01:42 · Overdue" |
 | 5 | Sign out; sign in as `borrower2`; open My requests, then #4 | The same Overdue marker and due line; the navigation bar has no Overdue link |
 
 ### UAT3-06 Overdue block and the 5-unit limit
@@ -154,14 +159,14 @@ The four Lab 6 categories are covered: normal journey (UAT3-01, UAT3-05), busine
 | Reference | F-11 AC-134, AC-136, AC-141 (BR-14, BR-15, D-20, F11-D4, F11-D5) |
 | Purpose | An overdue Borrower cannot request; a Borrower can hold at most 5 units; the form keeps what was entered |
 | Roles | Borrower (`borrower2`), Borrower (`borrower1`) |
-| Preconditions | Request #4 of `borrower2` is overdue; `borrower1` holds H units (Checked out plus Pending and Approved quantities on My requests), H ≤ 3, and has no overdue request |
-| Synthetic inputs | `borrower2`: USB-A to USB-B cable × 1. `borrower1`: USB-A to USB-B cable × (6 − H) |
+| Preconditions | Request #4 of `borrower2` is overdue; `borrower1` holds H units (Checked out plus Pending and Approved quantities on My requests), H ≤ 3, and has no overdue request. Write down two or more item types that `borrower1` has no open (Pending, Approved or Checked out) request for, and the most each allows per request (the Quantity list on New request) |
+| Synthetic inputs | `borrower2`: USB-A to USB-B cable × 1. `borrower1`: lines of those item types, 6 − H units in total, each line within its item type's per-request limit (for example with H = 1: Transistor kit × 3 and DHT22 temperature and humidity sensor × 2) |
 
 | Step | Action | Expected result |
 | --- | --- | --- |
 | 1 | As `borrower2`, New request: USB-A to USB-B cable × 1, loan length 3, **Submit** | Alert "You cannot make a new request while Request #4 is overdue. Return every unit of it first."; the line and loan length stay as entered; nothing in My requests |
-| 2 | As `borrower1`, New request: USB-A to USB-B cable × (6 − H), **Submit** | Alert "You can hold at most 5 units. You hold H and asked for 6 − H." (the two numbers); the form keeps the line |
-| 3 | Change the quantity to 5 − H, **Submit** | "Request #L submitted." (exactly 5 is allowed). Write down L |
+| 2 | As `borrower1`, New request: the lines above, 6 − H units in total, **Submit** | Alert "You can hold at most 5 units. You hold H and asked for 6 − H." (the two numbers); the form keeps the lines |
+| 3 | Lower one quantity so the total is 5 − H, **Submit** | "Request #L submitted." (exactly 5 is allowed). Write down L |
 | 4 | Cancel #L | "Request #L cancelled." |
 
 ### UAT3-07 History of a Borrower and of a unit
@@ -217,7 +222,7 @@ The four Lab 6 categories are covered: normal journey (UAT3-01, UAT3-05), busine
 | 3 | Open `<URL>/api/reports/inventory` and `<URL>/api/units/X/history` | Each: JSON 403 with `"code": "FORBIDDEN"` |
 | 4 | Open `<URL>/api/history?borrowerId=3` | JSON 400 with `"code": "VALIDATION_FAILED"` naming `borrowerId`; no entry |
 | 5 | Open **History** | Only `borrower2`'s own requests; Request #P does not appear |
-| 6 | Open `<URL>/api/requests?overdue=true` | Only `borrower2`'s own overdue requests (#4); no request of `borrower1` |
+| 6 | Open `<URL>/api/requests?overdue=true` | Only `borrower2`'s own overdue requests (#4, and any other of handoff section 3 whose due time has passed); no request of `borrower1` |
 | 7 | Open `<URL>/requests/P` | "Request not found."; nothing of P is shown |
 
 ### UAT3-10 The Sprint 3 data is still there after a redeploy
@@ -266,21 +271,23 @@ One row per case run. Write what the screen showed, not the expected text. A Spr
 
 | Case ID | Tester | Date and time (ICT) | Tested version (tag, commit, revision) | Inputs used (P, U, N, M, A, E, W, H, L, X) | Actual result | Result (PASS / FAIL / BLOCKED) | Evidence ID | Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| UAT3-04 |  |  |  |  |  |  |  |  |
-| UAT3-01 |  |  |  |  |  |  |  |  |
-| UAT3-02 |  |  |  |  |  |  |  |  |
-| UAT3-05 |  |  |  |  |  |  |  |  |
-| UAT3-06 |  |  |  |  |  |  |  |  |
-| UAT3-07 |  |  |  |  |  |  |  |  |
-| UAT3-08 |  |  |  |  |  |  |  |  |
-| UAT3-09 |  |  |  |  |  |  |  |  |
-| UAT3-03 |  |  |  |  |  |  |  |  |
-| UAT3-10 |  |  |  |  |  |  |  |  |
-| UAT-06 (re-test) |  |  |  |  |  |  |  |  |
-| UAT-01 (re-test) |  |  |  |  |  |  |  |  |
-| UAT-02 (re-test) |  |  |  |  |  |  |  |  |
-| UAT-03 (re-test) |  |  |  |  |  |  |  |  |
-| UAT-04 (re-test) |  |  |  |  |  |  |  |  |
-| UAT-05 (re-test) |  |  |  |  |  |  |  |  |
+| UAT3-04 | Methipat Mansap | 4 Dec 2026, 15:15 to 15:17 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | none (Oscilloscope "None available" before step 1) | Step 1 `ARDUINO`: only Arduino Uno R3 (5 available). Step 2: only DHT22 temperature and humidity sensor (6) and HC-SR04 ultrasonic sensor (3), under "Sensors and modules". Step 3, after reload: the same two, box `sensor`, category selected, URL `/catalog?q=sensor&category=3`. Step 4 (`/catalog?available=1`): 8 item types, no Oscilloscope, each at least 2 available. Step 5 `%`: "No item types match these filters." with Clear filters. Step 6 `zzz`, then Clear filters: box empty, "All categories", Available only unticked, URL `/catalog`, all 9 item types. Step 7 `/catalog?category=abc`: all 9, "All categories". Step 8: `esp`, Request on ESP32 DevKitC opens New request with ESP32 DevKitC selected; left without submitting | PASS | No screenshot kept; nothing was written (`borrower1`'s open requests: only #1, before and after) | None |
+| UAT3-01 | Methipat Mansap | 4 Dec 2026, 15:11 to 15:15 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | N = 3, P = 16, U = KH-ESP-0003 (unit 8) | Step 1 `esp`: only ESP32 DevKitC, "3 available", under "Microcontroller boards". Step 2: "Request #16 submitted.", Pending. Step 3: "Request #16 approved.", "Pick up by 8 Dec 2026, 15:12" (approved Fri 4 Dec 15:12). Step 4: ESP32 DevKitC "2 available". Step 5: "Request #16 checked out: KH-ESP-0003, due 7 Dec 2026, 17:00"; no "Pick up by" line; Catalog 2. Step 6: "Request #16 returned: 1 good."; Catalog 3. Step 7: Reports ESP32 DevKitC Available 3, On loan 1 (Request #2 of `borrower2`), "Generated 4 Dec 2026, 15:13". Step 8 (`borrower1`): "My history" lists for #16, newest first, "All units returned", "KH-ESP-0003 returned, good", "KH-ESP-0003 (ESP32 DevKitC) lent", "Checked out", "Approved" (By "A Custodian") and "Request created" (By "You"); "Custodian One" does not appear | PASS | Request #16 detail history and unit 8 history (records on the deployed service). No screenshot kept | None |
+| UAT3-02 | Methipat Mansap | 4 Dec 2026, 15:17 to 15:22 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | M = 3 (HC-SR04 ultrasonic sensor, v1.1 of the case), H = 1 before step 1, A = 17 | Step 1: "Request #17 submitted." (HC-SR04 × 3, 3 days). Step 2: "Request #17 approved.", "Pick up by 8 Dec 2026, 15:18". Step 3: HC-SR04 "None available". Step 4: New request shows "0 available"; Submit gives "You already have an open request for HC-SR04 ultrasonic sensor (Request #17)."; `borrower1` has 12 requests before and after, nothing created. Step 5: "Request #17 cancelled." Step 6: HC-SR04 "3 available" | PASS | Request #17 detail (Cancelled, approved 15:18); afterwards: `borrower1`'s request list, 12 before and after step 4. No screenshot kept | None. v1.1 of the case: Digital multimeter (limit 1 per request) could not reserve its 2 units |
+| UAT3-05 | Teerakarn Noiruksa | 4 Dec 2026, 03:00 to 03:11 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | Request #4 | Overdue page: rows for #2 and #4 of Borrower Two (borrower2), earliest due first; #4 "KH-DMM-0001 Digital multimeter", due 24 Nov 2026, 01:42, "10 days overdue"; #2 "KH-ESP-0001 ESP32 DevKitC", due 4 Dec 2026, 00:32, "Overdue since 00:32 today". All requests: #2 and #4 Checked out with the Overdue marker, other requests without it. #4 as `custodian1` and as `borrower2`: "Due 24 Nov 2026, 01:42 · Overdue"; `borrower2` has no Overdue link | PASS | UAT3-E01 to E03, E07, E08 | None. The 01:42 due time and the row for #2 fit v1.1 of the case (loans from before the 17:00 rule) |
+| UAT3-06 | Teerakarn Noiruksa | 4 Dec 2026, 03:11 to 03:36 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | H = 1 (Request #1, USB-A to USB-B cable × 1, Pending); L = 15. Lines of step 2: Transistor kit × 3 and DHT22 × 2 | Step 1 (`borrower2`, USB cable × 1): "You cannot make a new request while Request #4 is overdue. Return every unit of it first.", form kept. Step 2: "You can hold at most 5 units. You hold 1 and asked for 5.", both lines kept. Step 3 (DHT22 lowered to 1): "Request #15 submitted." Step 4: "Request #15 cancelled." | PASS | UAT3-E09 to E14; afterwards: E29 (no request of `borrower2` after #6), E17 (only #15 for `borrower1`) | None. Inputs as in v1.1 of the case; USB cable × 5 cannot be entered (limit 4, and Request #1 is open for it, E11) |
+| UAT3-07 | Teerakarn Noiruksa | 4 Dec 2026, 15:20 to 15:21 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | P = 16, U = KH-ESP-0003 | `/history`: "Open a Borrower's history from one of their requests." with All requests. History of Borrower One (borrower1): #16 Request created, Approved, Checked out, "KH-ESP-0003 (ESP32 DevKitC) lent", "KH-ESP-0003 returned, good", All units returned, By "Borrower One" and "Custodian One". Unit page `/units/8/history`: KH-ESP-0003, ESP32 DevKitC, Available; Loans: Request #16, Borrower One, checked out 4 Dec 15:13, due 7 Dec 17:00, returned 15:13, Good; History newest first: On loan → Available, returned good, lent, Available → On loan. **History** from Manage catalog opens the same page | PASS | UAT3-E15 to E20 | None |
+| UAT3-08 | Teerakarn Noiruksa | 4 Dec 2026, 03:05 to 03:06 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | none | Report with one row per item type and a bold Total row: Available 32, On loan 5, Maintenance 1, Retired 1, Total units 39, Active loans 5, Overdue requests 2. Arduino Uno R3: 5 Available, 1 Retired, Total 6, the same as its units page. Overdue requests 2 = the 2 rows of the Overdue page. Refresh: "Generated" 03:05 → 03:06 | PASS | UAT3-E04 to E06, E01 | None |
+| UAT3-09 | Teerakarn Noiruksa | 4 Dec 2026, 15:21 to 15:23 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | P = 16, X = 8 | Signed out: `/api/history` and `/api/requests?overdue=true` 401 `UNAUTHENTICATED`, no data. As `borrower2`: `/overdue`, `/reports/inventory`, `/units/8/history` show Forbidden "You do not have permission to do this."; `/api/reports/inventory` and `/api/units/8/history` 403 `FORBIDDEN`; `/api/history?borrowerId=3` 400 `VALIDATION_FAILED`, field `query.borrowerId`, no entry; My history lists only #2 to #6, By "You" or "A Custodian", no #16; `/api/requests?overdue=true` lists #4 and #2, both `borrower2`'s; `/requests/16` shows "Request not found." | PASS | UAT3-E21 to E31; protected records: E16, E18 (#16 and unit 8, read just before; every rejected call is a read) | None |
+| UAT3-03 | Methipat Mansap | 4 Dec 2026, 15:23 (step 0); 8 Dec 2026, 16:33 to 16:36 (steps 1 to 5) | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | E = 18 (HC-SR04 ultrasonic sensor × 1, 7 days), W = 8 Dec 2026, 15:23, H = 2 | Step 0: "Request #18 approved.", "Pick up by 8 Dec 2026, 15:23" (approved Fri 4 Dec 15:23). Step 1 (`borrower1`): My requests shows #18 "Expired", "Not picked up by 8 Dec 2026, 15:23". Step 2: #18 Expired, "Not picked up by 8 Dec 2026, 15:23", no Cancel button. Step 3 (`custodian1`): #18 History has one expiry entry, "8 Dec 2026, 15:23", By "System", "Request APPROVED → EXPIRED"; after a reload still one. Step 4: Ready for checkout "No approved requests.". Step 5: Catalog HC-SR04 ultrasonic sensor 3 available (H + 1); Reports Available 3, On loan 3 | PASS | Request #18 detail history (record on the deployed service). No screenshot kept | None |
+| UAT3-10 | Methipat Mansap | 8 Dec 2026, 16:37 to 16:39 | `v1.0.0-rc1`, `4006f4e`, `kithub-00015-wwd` (same-image redeploy) | P = 16, U = KH-ESP-0003 (unit 8) | Step 1: Deploy demo run [48031236169](https://github.com/RBKarnz/CPE334_KitHub/actions/runs/48031236169) (`workflow_dispatch`, `image_tag` `4006f4e`, 8 Dec 2026 16:37) deployed revision `kithub-00015-wwd`, newer than `kithub-00014-7sm` of UAT3-01; smoke test passed. Step 3 (`custodian1`, run before step 2): KH-ESP-0003 "Available", one loan, Request #16, checked out and returned 4 Dec 2026, 15:13, due 7 Dec 2026, 17:00, Condition Good, and its four history entries, as in UAT3-01; Overdue still lists #4 ("24 Nov 2026, 01:42", "14 days overdue"). Step 2 (`borrower1`): "My history" still lists the six entries of #16 from UAT3-01 step 8, unchanged | PASS | Deploy demo run 48031236169; unit 8 history and `borrower1` history (records on the deployed service). No screenshot kept | None. Steps 2 and 3 ran in the opposite order (the session was already `custodian1`); the result does not depend on the order |
+| UAT-06 (re-test) | Methipat Mansap | 5 Dec 2026, about 12:58 to 13:05 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | none | Step 1 (`borrower1`, `wrong-pass-123`): "Username or password is incorrect.", username kept, password empty, still on `/login`. Step 2 (`nobody99`): the same message, nothing says the user does not exist. Step 3: Catalog, bar "Borrower One" and "Borrower". Step 4: Sign out, then `/catalog` opens the sign-in page, no catalog | PASS | No screenshot kept | None |
+| UAT-01 (re-test) | Methipat Mansap | 5 Dec 2026, 13:02 to 13:32 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | `borrower1` (section 5: `borrower2` is blocked); N = 3, R = 19, U = KH-ESP-0002 | Step 3: request form, quantity 1, 14 days: "Request #19 submitted.". Step 4: #19 at the top of My requests, Pending, "ESP32 DevKitC × 1", 5 Dec 2026, 13:02. Step 6: approved from the detail page, "Pick up by 9 Dec 2026, 00:00" (approved on Saturday); ESP32 DevKitC 2 available at approval. Steps 7 to 9: dialog "Borrower One (borrower1)", "ESP32 DevKitC — choose 1 of 3 available", only KH-ESP units; button "Check out 1 unit for Request #19"; "Request #19 checked out: KH-ESP-0002, due 21 Dec 2026, 17:00" (= the dialog's preview). Step 10: 2 available. Step 11 (`borrower1`): Checked out, KH-ESP-0002, "Checked out 5 Dec 2026, 13:26", "Due 21 Dec 2026, 17:00" | PASS | Request #19 detail history. No screenshot kept | None. Not listed in section 5 but set by F-07 (Sprint 2): the dialog shows the Borrower and "<item type> — choose n of m available" on separate lines, and the button reads "Check out 1 unit for Request #R" |
+| UAT-02 (re-test) | Methipat Mansap | 5 Dec 2026, 13:03 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | `borrower1`; S = 20 with DHT22 temperature and humidity sensor instead of HC-SR04, because `borrower1` holds the open HC-SR04 Request #18 for UAT3-03 | Step 1: Oscilloscope "None available", its Request button disabled. Step 2: "Request #20 submitted.". Step 3: alert "You already have an open request for DHT22 temperature and humidity sensor (Request #20).". Step 4: only #20 is an open DHT22 request | PASS | Request list of `borrower1` (one open DHT22 request). No screenshot kept | None |
+| UAT-03 (re-test) | Methipat Mansap | 5 Dec 2026, 13:05 to 13:31 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | R = 19, S = 20 of `borrower1` (section 5); the other Borrower is `borrower2` | Step 1 (signed out): `/api/requests` 401 `UNAUTHENTICATED`. Steps 2 to 7 as `borrower2`: `/pending` Forbidden "You do not have permission to do this."; `/requests/19` "Request not found."; `/api/requests/19` and `/api/requests/999999` 404 `NOT_FOUND`, "Request 19 does not exist." and "Request 999999 does not exist."; My requests #2 to #6 only; POST `/api/requests/20/checkout` 403 `FORBIDDEN`. Steps 8 to 10 as `custodian1`: Catalog has counts and no Request button; POST `/api/requests` 403 `FORBIDDEN`, 21 requests before and after; #19 and #20 unchanged | PASS | Request counts before and after; #19 and #20 details. No screenshot kept | None. Steps 8 to 10 ran after UAT-04, so S was already Checked out (not Pending) at step 10 |
+| UAT-04 (re-test) | Methipat Mansap | 5 Dec 2026, 13:25 to 13:32 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | S = 20 (DHT22), M = 5 after approval, V = KH-DHT-0001 | S approved first (section 5). Step 1: two tabs, both list only KH-DHT units. Step 2 (tab A): "Request #20 checked out: KH-DHT-0001, due 21 Dec 2026, 17:00". Step 3 (tab B, KH-DHT-0002): dialog stays open with "Request #20 cannot be checked out because it is CHECKED_OUT, not APPROVED."; the list behind shows #18 and #21 only. Step 4: DHT22 5 available. Step 5: #20 Checked out with KH-DHT-0001 only. Step 6: Sign out, Back, reload: sign-in page, `/api/auth/me` 401. Step 7 (first session, after sign-out and a new session as `borrower1`): #19 and #20 Checked out with U and V, due 21 Dec 2026, 17:00, on `kithub-00014-7sm` | PASS | Request #20 detail history. No screenshot kept | None. Both tabs were `custodian1` in one browser (the in-app browser shares one session), not `custodian2` in a private window. Persistence across a redeploy is UAT3-10 |
+| UAT-05 (re-test) | Methipat Mansap | 5 Dec 2026, 13:03 to 13:27 | `v1.0.0-rc1`, `4006f4e`, `kithub-00014-7sm` | `borrower1`; T = 21 | Form: 14 days shows "At most 3 days" and Submit is disabled; 3 days: "Request #21 submitted.". Checkout dialog "Due if checked out now: Thu 10 Dec 2026, 17:00"; "Request #21 checked out: KH-DMM-0002, due 10 Dec 2026, 17:00"; detail "Due 10 Dec 2026, 17:00" | PASS | Request #21 detail. No screenshot kept | None |
 
 For a rejected operation (UAT3-02 step 4, UAT3-06 steps 1 and 2, UAT3-09), keep two pieces of evidence: the rejection, and the protected record afterwards showing that it did not change.
+
+Evidence IDs UAT3-E01 to UAT3-E31 are the numbered screenshots of Teerakarn Noiruksa's run (`01-UAT3-05-s1-overdue-page.jpg` is UAT3-E01), kept in the team's evidence folder.

@@ -1,0 +1,65 @@
+Before (revision kithub-00014-7sm, commit 4006f4e)
+
+SET
+BEGIN
+           taken_at            
+-------------------------------
+ 2026-12-03 16:07:41.206102+00
+(1 row)
+
+         what         | n  
+----------------------+----
+ history entries      | 69
+ loans ACTIVE         |  5
+ loans RETURNED       |  5
+ max history id       | 69
+ requests CANCELLED   |  2
+ requests CHECKED_OUT |  5
+ requests PENDING     |  1
+ requests REJECTED    |  2
+ requests RETURNED    |  4
+ units AVAILABLE      | 32
+ units MAINTENANCE    |  1
+ units ON_LOAN        |  5
+ units RETIRED        |  1
+(13 rows)
+
+ history_id | request_id | from_status | to_status | occurred_at | request_status_now 
+------------+------------+-------------+-----------+-------------+--------------------
+(0 rows)
+
+ROLLBACK
+
+After (since_id=69)
+
+SET
+BEGIN
+           taken_at           
+------------------------------
+ 2026-12-03 16:07:57.73614+00
+(1 row)
+
+         what         | n  
+----------------------+----
+ history entries      | 69
+ loans ACTIVE         |  5
+ loans RETURNED       |  5
+ max history id       | 69
+ requests CANCELLED   |  2
+ requests CHECKED_OUT |  5
+ requests PENDING     |  1
+ requests REJECTED    |  2
+ requests RETURNED    |  4
+ units AVAILABLE      | 32
+ units MAINTENANCE    |  1
+ units ON_LOAN        |  5
+ units RETIRED        |  1
+(13 rows)
+
+ history_id | request_id | from_status | to_status | occurred_at | request_status_now 
+------------+------------+-------------+-----------+-------------+--------------------
+(0 rows)
+
+ROLLBACK
+
+Verdict: every count is equal before and after (13 rows, history entries 69 -> 69, max history id 69 -> 69); no request expired during the measurement (the APPROVED -> EXPIRED list is empty), so nothing in the deployed database changed apart from the measurement's own sessions, which are not counted.
