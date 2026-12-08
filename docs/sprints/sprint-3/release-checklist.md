@@ -16,7 +16,7 @@
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-05 | Methipat Mansap | Draft (#112): release identity and AC-171 items for `v1.0.0-rc1`; open items for 8 Dec 2026 |
 | 0.2 | 2026-12-06 | Methipat Mansap | Review of #138: item 1 lists the screenshots UAT3-E01 to UAT3-E31 of the UAT3-05 to UAT3-09 run; section 4 names both forms of evidence; item 2 Done after #137 was merged |
-| 0.3 | 2026-12-08 | Methipat Mansap | Items 1, 1a, 1b and 3 Done: UAT3-03 and UAT3-10 PASS (#139); rollback target of the final release is `kithub-00015-wwd` |
+| 0.3 | 2026-12-08 | Methipat Mansap | Items 1, 1a, 1b and 3 Done: UAT3-03 and UAT3-10 PASS (#139); rollback target of the final release is `kithub-00015-wwd`; section 4 names UAT3-03 and UAT3-10 in the evidence forms and records #18's expiry |
 
 ## 1. What TEST-171 needs
 
@@ -62,9 +62,9 @@ Status: **Done** (evidence recorded), **Open** (to be done, with owner and date)
 
 ## 4. Notes
 
-- **Production data.** Request #4 stays overdue on purpose for UAT3-05, UAT3-06 and UAT3-09. Request #18 is not checked out or cancelled before it expires. No check in this list changes either.
+- **Production data.** Request #4 stays overdue on purpose for UAT3-05, UAT3-06 and UAT3-09. Request #18 was left untouched until its pickup window ended; it expired on 8 Dec 2026, 15:23, as UAT3-03 records. No check in this list changes #4.
 - **Evidence form.** The evidence takes two forms:
-  - The UAT3-01, UAT3-02 and UAT3-04 rows and the Lab 6 re-tests cite the request numbers, texts and times seen on the deployed service, not screenshots. UAT3-02 step 4 (the rejected request) has its outcome in text only.
+  - The UAT3-01 to UAT3-04 and UAT3-10 rows and the Lab 6 re-tests cite the request numbers, texts and times seen on the deployed service, not screenshots; UAT3-10 also cites Deploy demo run 48031236169. UAT3-02 step 4 (the rejected request) has its outcome in text only.
   - The UAT3-05 to UAT3-09 rows cite the numbered screenshots UAT3-E01 to UAT3-E31 of Teerakarn Noiruksa's run, kept in the team's evidence folder (`01-UAT3-05-s1-overdue-page.jpg` is UAT3-E01).
 - **Final release content.** Between `4006f4e` and the final release, `staging` gets docs only (UAT pack, results, this checklist). If any app code changes, the suites of items 4 to 6 run again on that commit and the counts here are updated.
 - **No secrets.** No password, connection string or `DATABASE_URL` appears in this file. Test accounts are shared through the private course channel only.
